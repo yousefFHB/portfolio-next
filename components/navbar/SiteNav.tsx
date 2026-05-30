@@ -10,5 +10,5 @@ const navItems = [
 ];
 
 export default function SiteNav() {
-  return <FloatingNav navItems={navItems} />;
+  return <FloatingNav  navItems={navItems} />;
 }

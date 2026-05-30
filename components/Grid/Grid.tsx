@@ -1,11 +1,11 @@
 import React from 'react'
 import { BentoGrid, BentoGridItem } from '../ui/BentoGrid'
-import {gridItems} from "@/data"
+import { aboutGridItems } from "@/data"
 export default function Grid() {
   return (
     <section className='' id='about'>
   <BentoGrid className="w-full py-20">
-        {gridItems.map((item, i) => (
+        {aboutGridItems.map((item, i) => (
           <BentoGridItem
             id={item.id}
             key={i}
