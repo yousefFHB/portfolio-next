@@ -14,9 +14,17 @@ export default function AboutIntro() {
     if (!rootRef.current) return;
 
     const ctx = gsap.context(() => {
-      gsap
-        .timeline({ defaults: { ease: "power3.out" } })
-        .fromTo(".about-eyebrow", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 })
+      // Entrance timeline — plays when section scrolls into view
+      const tl = gsap.timeline({
+        defaults: { ease: "power3.out" },
+        scrollTrigger: {
+          trigger: rootRef.current,
+          start: "top 80%",
+          once: true,
+        },
+      });
+
+      tl.fromTo(".about-eyebrow", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 })
         .fromTo(
           ".about-title-word",
           { y: 70, opacity: 0, filter: "blur(14px)" },
@@ -24,15 +32,40 @@ export default function AboutIntro() {
           "-=0.25",
         )
         .fromTo(".about-copy", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.75 }, "-=0.45")
-        .fromTo(".about-visual", { y: 40, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 1 }, "-=0.65")
-        .fromTo(".about-chip", { y: 14, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.06, duration: 0.5 }, "-=0.45");
+        .fromTo(".about-chip", { y: 14, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.06, duration: 0.5 }, "-=0.45")
+        .fromTo(".about-cta", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5 }, "-=0.3")
+        .fromTo(
+          ".about-visual",
+          { x: -40, opacity: 0, scale: 0.94 },
+          { x: 0, opacity: 1, scale: 1, duration: 1 },
+          "-=0.7",
+        )
+        .fromTo(
+          ".about-stat",
+          { y: 14, opacity: 0 },
+          { y: 0, opacity: 1, stagger: 0.07, duration: 0.5 },
+          "-=0.6",
+        );
 
+      // Subtle parallax on the background grid
       gsap.to(".about-grid-bg", {
         yPercent: 8,
         ease: "none",
         scrollTrigger: {
           trigger: rootRef.current,
           start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+
+      // Subtle upward parallax on visual card
+      gsap.to(".about-visual", {
+        yPercent: -4,
+        ease: "none",
+        scrollTrigger: {
+          trigger: rootRef.current,
+          start: "top 60%",
           end: "bottom top",
           scrub: true,
         },
@@ -48,6 +81,7 @@ export default function AboutIntro() {
       dir="rtl"
       className="relative isolate min-h-[86vh] overflow-hidden px-6 pb-20 pt-36 text-white md:px-10 lg:px-12"
     >
+      {/* Background grid */}
       <div className="about-grid-bg absolute inset-0 -z-10 opacity-35">
         <div
           className="h-full w-full"
@@ -61,23 +95,29 @@ export default function AboutIntro() {
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_75%_20%,rgba(96,165,250,0.22),transparent_30%),radial-gradient(circle_at_15%_85%,rgba(34,211,238,0.16),transparent_28%),linear-gradient(145deg,#000233_0%,#050722_62%,#d9dde7_170%)]" />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-t from-brand-navy to-transparent" />
 
+      {/* In dir="rtl": first grid column renders on the RIGHT (text), second on the LEFT (visual) */}
       <div className="mx-auto grid min-h-[58vh] max-w-7xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
-        <div className="order-2 text-center lg:order-1 lg:text-right">
+
+        {/* Text column — renders on the right in RTL */}
+        <div className="text-right">
           <p className="about-eyebrow text-sm font-bold uppercase tracking-[0.32em] text-slate-300">
             {aboutIntro.eyebrow}
           </p>
-          <h1 className="mt-6 flex flex-wrap justify-center gap-x-3 gap-y-2 text-4xl font-black leading-tight text-white sm:text-5xl lg:justify-start lg:text-7xl">
+
+          <h1 className="mt-6 flex flex-wrap justify-end gap-x-3 gap-y-2 text-4xl font-black leading-tight text-white sm:text-5xl lg:text-7xl">
             {aboutIntro.title.split(" ").map((word) => (
               <span key={word} className="about-title-word font-rezvan inline-block">
                 {word}
               </span>
             ))}
           </h1>
-          <p className="about-copy mx-auto mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg lg:mx-0">
+
+          <p className="about-copy mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
             {aboutIntro.description}
           </p>
 
-          <div className="mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
+          {/* Role chips — start from the right edge in RTL */}
+          <div className="mt-7 flex flex-wrap justify-end gap-3">
             {aboutIntro.roles.map((role) => (
               <span
                 key={role}
@@ -88,15 +128,19 @@ export default function AboutIntro() {
             ))}
           </div>
 
-          <a
-            href="#about"
-            className="about-copy mt-9 inline-flex h-12 items-center justify-center rounded-full bg-slate-100 px-7 text-sm font-bold text-brand-navy transition hover:bg-white"
-          >
-            {aboutIntro.cta}
-          </a>
+          {/* CTA button — aligned to the right */}
+          <div className="mt-9 flex justify-end">
+            <a
+              href="#about"
+              className="about-cta inline-flex h-12 items-center justify-center rounded-full bg-slate-100 px-7 text-sm font-bold text-brand-navy transition hover:bg-white hover:-translate-y-0.5"
+            >
+              {aboutIntro.cta}
+            </a>
+          </div>
         </div>
 
-        <div className="about-visual order-1 flex justify-center lg:order-2 lg:justify-start">
+        {/* Visual column — renders on the left in RTL */}
+        <div className="about-visual flex justify-center lg:justify-start">
           <div className="relative w-full max-w-[420px] overflow-hidden rounded-[32px] border border-white/10 bg-white/[0.06] p-6 backdrop-blur-2xl">
             <div className="absolute -top-8 left-8 h-28 w-28 rounded-full bg-blue-400/20 blur-3xl" />
             <div className="absolute bottom-0 right-0 h-24 w-24 rounded-full bg-cyan-400/10 blur-3xl" />
@@ -105,10 +149,11 @@ export default function AboutIntro() {
               alt="یوسف فرح بخش"
               className="relative z-10 mx-auto h-auto w-full max-w-[320px] object-contain animate-float sm:max-w-[360px]"
             />
+            {/* Stats — numbers are LTR, labels use RTL */}
             <div className="relative z-10 mt-6 grid grid-cols-3 gap-3 text-center">
               {aboutIntro.stats.map((item) => (
-                <div key={item.label} className="rounded-2xl border border-white/10 bg-white/[0.05] p-3">
-                  <div className="text-xl font-black text-blue-300">{item.value}</div>
+                <div key={item.label} className="about-stat rounded-2xl border border-white/10 bg-white/[0.05] p-3">
+                  <div className="text-xl font-black text-blue-300" dir="ltr">{item.value}</div>
                   <div className="mt-1 text-xs leading-5 text-slate-300">{item.label}</div>
                 </div>
               ))}

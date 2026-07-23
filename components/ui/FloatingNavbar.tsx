@@ -76,47 +76,52 @@ export const FloatingNav = ({
           className,
         )}
       >
-        <div dir="rtl" className="relative flex w-full items-center justify-between gap-3">
-          
-          <div className="hidden items-center gap-3  md:flex">
-              {navItems.map((navItem, idx) => (
-                <Link
-                  key={`link=${idx}`}
-                  href={navItem.link}
-                  className="relative flex items-center space-x-1 text-neutral-600 after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-white after:transition-all hover:text-neutral-500 hover:after:w-full dark:text-neutral-50 dark:hover:text-neutral-300"
-                >
-                  <span className="text-sm">{navItem.name}</span>
-                  <span>{navItem.icon}</span>
-                </Link>
-              ))}
-            </div>
-          <div className="flex  min-w-0 items-center gap-3">
+        {/* 3-column grid: [nav-items] [centered-name] [github-btn | menu-btn] */}
+        <div className="grid w-full rtl grid-cols-[auto_1fr_auto] items-center gap-3">
+
+          {/* Left col – nav links (desktop only) */}
+          <div className="hidden items-center gap-3 md:flex" dir="rtl">
+            {navItems.map((navItem, idx) => (
+              <Link
+                key={`link=${idx}`}
+                href={navItem.link}
+                className="relative flex items-center space-x-1 text-neutral-600 after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-white after:transition-all hover:text-neutral-500 hover:after:w-full dark:text-neutral-50 dark:hover:text-neutral-300"
+              >
+                <span className="text-sm">{navItem.name}</span>
+                <span>{navItem.icon}</span>
+              </Link>
+            ))}
+          </div>
+          {/* Placeholder so center col stays when nav is hidden on mobile */}
+          <div className="md:hidden" />
+
+          {/* Center col – always centered */}
+          <div className="flex justify-center">
             <Link href="/" onClick={() => setOpen(false)}>
               <span
                 className={cn(
-                  " cursor-pointer truncate rounded-2xl px-20 text-2xl font-[pen] transition-all duration-300 sm:px-5 sm:text-3xl",
+                  "cursor-pointer truncate rounded-2xl px-4 text-2xl font-[pen] transition-all duration-300 sm:text-3xl",
                   logoClasses,
                 )}
               >
                 یوسف فرح بخش
               </span>
             </Link>
-
-            
           </div>
 
-          <div className="hidden md:block">
-            {githubButton}</div>
-
-          <button
-            type="button"
-            onClick={() => setOpen((value) => !value)}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white md:hidden"
-            aria-label="Toggle navigation menu"
-            aria-expanded={open}
-          >
-            {open ? <FiX size={22} /> : <FiMenu size={22} />}
-          </button>
+          {/* Right col – github button (desktop) or hamburger (mobile) */}
+          <div className="flex items-center justify-end">
+            <div className="hidden md:block">{githubButton}</div>
+            <button
+              type="button"
+              onClick={() => setOpen((value) => !value)}
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white md:hidden"
+              aria-label="Toggle navigation menu"
+              aria-expanded={open}
+            >
+              {open ? <FiX size={22} /> : <FiMenu size={22} />}
+            </button>
+          </div>
 
           <AnimatePresence>
             {open && (

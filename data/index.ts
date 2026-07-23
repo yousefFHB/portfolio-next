@@ -402,7 +402,7 @@ export const aboutIntro = {
   description:
     "به ساخت رابط هایی علاقه دارم که هم زیبا باشند و هم قابل استفاده؛ تجربه هایی سریع، شفاف و خوش حرکت که ایده های پیچیده را برای کاربر ساده می کنند.",
   cta: "شروع گفتگو",
-  image: "/me.png",
+  image: "/images/About-image1.webp",
   stats: [
     { value: "6+", label: "پروژه انجام شده" },
     { value: "100%", label: "طراحی واکنش گرا" },

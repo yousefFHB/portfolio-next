@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { atila, btitr, mosalas, pen, rezvan, vazirmatn } from "./font";
 import PageTransition from "@/app/page-transition";
+import Footer from "@/components/footer/Footer";
 import SiteNav from "@/components/navbar/SiteNav";
 import "./globals.css";
 
@@ -28,9 +29,12 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${vazirmatn.variable} ${btitr.variable} ${mosalas.variable} ${rezvan.variable} ${atila.variable} ${pen.variable} h-full antialiased dark`}
     >
-      <body className="min-h-screen flex flex-col">
+      <body className="min-h-screen flex flex-col ">
         <SiteNav />
-        <PageTransition>{children}</PageTransition>
+        <main>
+          <PageTransition>{children}</PageTransition>
+        </main>
+        <Footer />
       </body>
     </html>
   );
