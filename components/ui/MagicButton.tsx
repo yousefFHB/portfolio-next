@@ -23,6 +23,7 @@ const MagicButton = ({
 }) => {
   return (
     <button
+      aria-label={title}
       className="relative inline-flex h-12 w-full md:w-60 md:mt-10 overflow-hidden hover:scale-105 transition-all duration-600 rounded-lg p-px focus:outline-none"
       onClick={handleClick}
     >

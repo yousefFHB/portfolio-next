@@ -1,4 +1,4 @@
-import { FaMobileScreenButton, FaPaintbrush, FaRocket } from "react-icons/fa6";
+import { FaMobileScreenButton, FaPaintbrush, FaRocket, FaCode, FaLayerGroup, FaWandMagicSparkles } from "react-icons/fa6";
 import { FaEnvelope, FaGithub, FaLinkedinIn, FaLocationDot, FaPhone, FaTelegram, FaCircleCheck } from 'react-icons/fa6';
 import DashboardImage from "../public/images/Dashboard.png";
 import QuizImage from "../public/images/Quiz.png";
@@ -57,7 +57,8 @@ export const navItems = [
   { name: "تماس بگیرید", link: "#contact" },
 ];
 export const projects = [
-  {id:1,
+  {
+    id: 1,
     title: 'داشبورد مدیریت فروشگاه',
     category: 'React Dashboard',
     slug: 'store-dashboard',
@@ -77,7 +78,8 @@ export const projects = [
     image: DashboardImage,
 
   },
-  {id:2,
+  {
+    id: 2,
     title: 'برگزاری آزمون ',
     category: 'Quiz App',
     slug: 'quiz-app',
@@ -96,7 +98,8 @@ export const projects = [
     image: QuizImage,
 
   },
-  {id:3,
+  {
+    id: 3,
     title: 'پیش بینی وضعیت بیمار حمله قلبی',
     category: 'ML Heart Disease Prediction',
     slug: 'heart-disease-prediction',
@@ -115,7 +118,8 @@ export const projects = [
     repoLink: 'https://github.com/yousefFHB/ML-Heart-Disease-Prediction',
     image: Heart,
   },
-  {id:4,
+  {
+    id: 4,
     title: 'ویترین محصولات فروشگاهی',
     category: 'E-commerce UI',
     slug: 'ecommerce-ui',
@@ -135,7 +139,8 @@ export const projects = [
     image: cart,
 
   },
-  {id:5,
+  {
+    id: 5,
     title: 'کلون وبسایت پورشه',
     category: 'Porsche.com clone',
     slug: 'porsche-clone',
@@ -155,7 +160,8 @@ export const projects = [
     image: porsche,
 
   },
-  {id:6,
+  {
+    id: 6,
     title: 'وبسایت با bootsrap',
     category: 'Personal Brand',
     slug: 'bootstrap-website',
@@ -397,7 +403,7 @@ export const gridItems = [
 
 export const aboutIntro = {
   eyebrow: "درباره من",
-  title: "من یوسف فرح بخش هستم؛ توسعه دهنده فرانت اند",
+  title: "یوسف فرح بخش توسعه دهنده فرانت اند",
   roles: ["React", "Next.js", "TypeScript", "Responsive UI", "GSAP"],
   description:
     "به ساخت رابط هایی علاقه دارم که هم زیبا باشند و هم قابل استفاده؛ تجربه هایی سریع، شفاف و خوش حرکت که ایده های پیچیده را برای کاربر ساده می کنند.",
@@ -581,6 +587,7 @@ export const workExperience = [
     desc: "ساخت صفحه ها و کامپوننت هایی که در موبایل، تبلت و دسکتاپ ظاهر منظم و تجربه یکدست داشته باشند.",
     className: "md:col-span-2",
     thumbnail: "/exp1.svg",
+    icon: FaMobileScreenButton,
   },
   {
     id: 2,
@@ -588,6 +595,7 @@ export const workExperience = [
     desc: "پیاده سازی ساختارهای قابل نگهداری، صفحات سریع و تعامل های نرم با تمرکز روی کیفیت کد.",
     className: "md:col-span-2",
     thumbnail: "/exp2.svg",
+    icon: FaCode,
   },
   {
     id: 3,
@@ -595,6 +603,7 @@ export const workExperience = [
     desc: "تجربه در ساخت داشبورد، فروشگاه، آزمون آنلاین و رابط های تعاملی با داده واقعی و مسیر کاربر مشخص.",
     className: "md:col-span-2",
     thumbnail: "/exp3.svg",
+    icon: FaLayerGroup,
   },
   {
     id: 4,
@@ -602,6 +611,7 @@ export const workExperience = [
     desc: "استفاده از GSAP، Framer Motion و الگوهای UI برای ساخت تجربه هایی زنده، تمیز و حرفه ای.",
     className: "md:col-span-2",
     thumbnail: "/exp4.svg",
+    icon: FaWandMagicSparkles,
   },
 ];
 

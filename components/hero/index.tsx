@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -122,7 +123,7 @@ export default function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative h-[160vh] w-full bg-brand-navy text-white"
+      className="relative min-h-screen h-auto md:h-[160vh] w-full bg-brand-navy text-white"
     >
       {/* Sticky inner container */}
       <div className="sticky top-0 z-0 flex min-h-screen w-full items-center overflow-hidden bg-brand-navy">
@@ -144,7 +145,7 @@ export default function Hero() {
         {/* Main content */}
         <div
           ref={contentRef}
-          className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center gap-12 px-5 pb-8 pt-28 sm:px-8 md:flex-row md:items-center md:gap-16 md:px-10 lg:gap-20 lg:px-12"
+          className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center gap-8 px-5 pb-40 pt-24 sm:pb-44 sm:px-8 md:flex-row md:items-center md:gap-16 md:pb-8 md:px-10 md:pt-28 lg:gap-20 lg:px-12"
         >
           {/* ── Left / Text column ── */}
           <div
@@ -160,7 +161,7 @@ export default function Hero() {
             </p>
 
             {/* Big Farsi name — each word animates independently */}
-            <h1 className="font-rezvan font-black leading-[0.85] text-[clamp(3.5rem,12vw,9rem)] text-white">
+            <h1 className="font-rezvan font-black leading-[0.85] text-[clamp(2.8rem,14vw,9rem)] md:text-[clamp(3.5rem,12vw,9rem)] text-white">
               <span className="hero-name-word block">یوسف</span>
               <span className="hero-name-word block bg-gradient-to-l from-blue-300 via-slate-100 to-white bg-clip-text text-transparent">
                 فرح&zwnj;بخش
@@ -195,7 +196,7 @@ export default function Hero() {
             {/* Photo frame */}
             <div
               ref={photoRef}
-              className="relative h-[22rem] w-[18rem] sm:h-[28rem] sm:w-[22rem] md:h-[32rem] md:w-[26rem] lg:h-[38rem] lg:w-[30rem]"
+              className="relative h-[17rem] w-[14rem] xs:h-[20rem] xs:w-[17rem] sm:h-[26rem] sm:w-[21rem] md:h-[32rem] md:w-[26rem] lg:h-[38rem] lg:w-[30rem]"
             >
               {/* Decorative border ring */}
               <div className="absolute inset-0 rounded-[2.5rem] border border-white/10 bg-white/[0.04] shadow-[0_40px_100px_rgba(0,0,0,0.55)] backdrop-blur-sm" />
@@ -203,25 +204,23 @@ export default function Hero() {
               <div className="absolute inset-x-0 top-0 h-24 rounded-t-[2.5rem] bg-gradient-to-b from-blue-400/10 to-transparent" />
 
               {/* Photo — fills the frame, clipped */}
-              <img
-                src="/me.png"
-                alt="Yousef Farahbakhsh"
+              <Image
+                src="/me.webp"
+                alt="یوسف فرح بخش - توسعه‌دهنده فرانت‌اند"
+                width={480}
+                height={600}
+                priority
+                sizes="(max-width: 768px) 100vw, 480px"
                 className="absolute inset-x-0 bottom-0 z-10 mx-auto h-[108%] w-auto object-contain object-bottom drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)]"
               />
-
-
             </div>
-
-
-
-
           </div>
         </div>
 
         {/* Tech icon strip — absolutely positioned at the bottom */}
         <div
           ref={sliderRef}
-          className="absolute bottom-6 inset-x-0 px-5 sm:px-8 md:px-10 lg:px-12"
+          className="absolute bottom-4 inset-x-0 px-4 sm:bottom-6 sm:px-8 md:px-10 lg:px-12"
         >
           <div className="mx-auto max-w-3xl">
             <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.05] px-5 py-3 backdrop-blur-xl">
@@ -236,9 +235,11 @@ export default function Hero() {
                       <span className="pointer-events-none absolute -top-6 scale-90 opacity-0 text-[9px] font-mono uppercase tracking-widest text-slate-300 transition duration-300 group-hover:-translate-y-1 group-hover:opacity-100">
                         {iconName}
                       </span>
-                      <img
+                      <Image
                         src={`/techIcons/${icon}`}
                         alt={iconName}
+                        width={28}
+                        height={28}
                         className="h-full w-full object-contain opacity-60 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0"
                       />
                     </div>

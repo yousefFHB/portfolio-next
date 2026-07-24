@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { aboutIntro } from "@/data";
@@ -104,9 +105,9 @@ export default function AboutIntro() {
             {aboutIntro.eyebrow}
           </p>
 
-          <h1 className="mt-6 flex flex-wrap justify-end gap-x-3 gap-y-2 text-4xl font-black leading-tight text-white sm:text-5xl lg:text-7xl">
+          <h1 className="mt-6 flex rtl flex-wrap justify-start gap-x-3 gap-y-2 text-4xl font-black leading-tight text-white sm:text-5xl lg:text-7xl">
             {aboutIntro.title.split(" ").map((word) => (
-              <span key={word} className="about-title-word font-rezvan inline-block">
+              <span key={word} className="about-title-word font-rezvan rtl inline-block">
                 {word}
               </span>
             ))}
@@ -144,9 +145,13 @@ export default function AboutIntro() {
           <div className="relative w-full max-w-[420px] overflow-hidden rounded-[32px] border border-white/10 bg-white/[0.06] p-6 backdrop-blur-2xl">
             <div className="absolute -top-8 left-8 h-28 w-28 rounded-full bg-blue-400/20 blur-3xl" />
             <div className="absolute bottom-0 right-0 h-24 w-24 rounded-full bg-cyan-400/10 blur-3xl" />
-            <img
+            <Image
               src={aboutIntro.image}
               alt="یوسف فرح بخش"
+              width={360}
+              height={400}
+              priority
+              sizes="(max-width: 640px) 320px, 360px"
               className="relative z-10 mx-auto h-auto w-full max-w-[320px] object-contain animate-float sm:max-w-[360px]"
             />
             {/* Stats — numbers are LTR, labels use RTL */}

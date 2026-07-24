@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import {
   AnimatePresence,
   motion,
@@ -8,7 +9,6 @@ import {
   useScroll,
 } from "framer-motion";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { AiFillStar } from "react-icons/ai";
 import { CgGitFork } from "react-icons/cg";
 import { FiMenu, FiX } from "react-icons/fi";
@@ -26,19 +26,8 @@ export const FloatingNav = ({
   className?: string;
 }) => {
   const { scrollYProgress } = useScroll();
-  const pathname = usePathname();
   const [visible, setVisible] = useState(true);
   const [open, setOpen] = useState(false);
-
-  const isProjectsPage =
-    pathname.startsWith("/project") || pathname.startsWith("/projects");
-  const isAboutPage = pathname === "/about" || isProjectsPage;
-  const isHomePage = pathname === "/";
-  const logoClasses = isAboutPage
-    ? "text-gray-300 hover:bg-gray-300 hover:text-brand-navy"
-    : isHomePage
-      ? "text-gray-300 hover:bg-gray-300 hover:text-brand-navy md:text-gray-300 md:hover:text-brand-navy"
-      : "text-white hover:bg-[var(--color-brand-navy)] hover:text-white";
 
   useMotionValueEvent(scrollYProgress, "change", (current) => {
     if (typeof current !== "number") return;
@@ -58,6 +47,7 @@ export const FloatingNav = ({
       onClick={() =>
         window.open("https://github.com/yousefFHB/Portfolio-react.git", "_blank")
       }
+      aria-label="پروژه در گیت‌هاب (GitHub)"
       className="group flex items-center justify-center gap-2 rounded-2xl border border-orange-400 bg-dark-orange px-4 py-2.5 text-[1.1em] font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-700 hover:shadow-lg"
     >
       <CgGitFork className="text-white" />
@@ -76,41 +66,39 @@ export const FloatingNav = ({
           className,
         )}
       >
-        {/* 3-column grid: [nav-items] [centered-name] [github-btn | menu-btn] */}
-        <div className="grid w-full rtl grid-cols-[auto_1fr_auto] items-center gap-3">
+        {/* Flex layout for RTL: [Logo] [Nav Links] [GitHub / Mobile Menu] */}
+        <div dir="rtl" className="relative flex w-full items-center justify-between gap-4">
 
-          {/* Left col – nav links (desktop only) */}
-          <div className="hidden items-center gap-3 md:flex" dir="rtl">
+          {/* Logo (RTL Start / Right side) */}
+          <div className="flex shrink-0 items-center">
+            <Link href="/" onClick={() => setOpen(false)} aria-label="خانه">
+              <Image
+                src="/Logo.webp"
+                alt="لوگوی یوسف فرح بخش"
+                width={120}
+                height={120}
+                priority
+                className="h-12 w-auto object-contain brightness-110 transition-all duration-300 hover:scale-105 hover:brightness-125 sm:h-14 md:h-16"
+              />
+            </Link>
+          </div>
+
+          {/* Nav items (Center - desktop only) */}
+          <div className="hidden items-center gap-6 md:flex">
             {navItems.map((navItem, idx) => (
               <Link
                 key={`link=${idx}`}
                 href={navItem.link}
                 className="relative flex items-center space-x-1 text-neutral-600 after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-white after:transition-all hover:text-neutral-500 hover:after:w-full dark:text-neutral-50 dark:hover:text-neutral-300"
               >
-                <span className="text-sm">{navItem.name}</span>
+                <span className="text-sm font-medium">{navItem.name}</span>
                 <span>{navItem.icon}</span>
               </Link>
             ))}
           </div>
-          {/* Placeholder so center col stays when nav is hidden on mobile */}
-          <div className="md:hidden" />
 
-          {/* Center col – always centered */}
-          <div className="flex justify-center">
-            <Link href="/" onClick={() => setOpen(false)}>
-              <span
-                className={cn(
-                  "cursor-pointer truncate rounded-2xl px-4 text-2xl font-[pen] transition-all duration-300 sm:text-3xl",
-                  logoClasses,
-                )}
-              >
-                یوسف فرح بخش
-              </span>
-            </Link>
-          </div>
-
-          {/* Right col – github button (desktop) or hamburger (mobile) */}
-          <div className="flex items-center justify-end">
+          {/* GitHub Button / Mobile Menu Toggle (RTL End / Left side) */}
+          <div className="flex shrink-0 items-center justify-end">
             <div className="hidden md:block">{githubButton}</div>
             <button
               type="button"
@@ -123,6 +111,7 @@ export const FloatingNav = ({
             </button>
           </div>
 
+          {/* Mobile dropdown menu */}
           <AnimatePresence>
             {open && (
               <motion.div

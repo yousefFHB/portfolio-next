@@ -89,8 +89,16 @@ const Experience = () => {
               className="group relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.045] p-6 backdrop-blur-xl transition duration-500 hover:-translate-y-1 hover:bg-white/[0.07]"
             >
               <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_70%_20%,rgba(226,232,240,0.14),transparent_30%),linear-gradient(145deg,rgba(147,76,206,0.18),transparent_55%)] opacity-80" />
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.06]">
-                <img src={card.thumbnail} alt="" className="h-10 w-10 object-contain" />
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.06] transition-colors duration-300 group-hover:border-cyan-500/30 group-hover:bg-cyan-500/10">
+                {card.thumbnail ? (
+                  <img
+                    src={card.thumbnail}
+                    alt={card.title}
+                    className="h-10 w-10 object-contain transition-transform duration-300 group-hover:scale-110"
+                  />
+                ) : card.icon ? (
+                  <card.icon className="h-8 w-8 text-cyan-400 transition-transform duration-300 group-hover:scale-110" />
+                ) : null}
               </div>
               <span className="mt-8 block text-sm font-bold text-slate-400">
                 {String(card.id).padStart(2, "0")}
