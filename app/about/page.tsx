@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import AboutIntro from "@/components/about/AboutIntro";
 import Grid from "@/components/Grid/Grid";
+import ContactSection from "@/components/about/ContactSection";
 
 export const metadata: Metadata = {
   title: "About | Yousef Farahbakhsh",
@@ -11,9 +12,10 @@ export default function AboutPage() {
   return (
     <main className="min-h-screen w-full bg-brand-navy text-white">
       <AboutIntro />
-      <section className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-6 pb-20 md:px-10 lg:px-12">
+      <section className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 pb-20 md:px-10 lg:px-12">
         <Grid />
       </section>
+      <ContactSection />
     </main>
   );
 }

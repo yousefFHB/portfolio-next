@@ -7,18 +7,21 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "یوسف فرح بخش | توسعه‌دهنده فرانت‌اند (Frontend Developer)",
+    default: "یوسف فرح بخش | توسعه‌دهنده فول استک (Full-Stack Developer)",
     template: "%s | یوسف فرح بخش",
   },
   description:
-    "پورتفولیو و نمونه کارهای یوسف فرح بخش، توسعه‌دهنده فرانت‌اند مسلط به React, Next.js, TypeScript, GSAP و طراحی رابط‌های کاربری مدرن و واکنش‌گرا.",
+    "پورتفولیو و نمونه کارهای یوسف فرح بخش، توسعه‌دهنده فول استک مسلط به MERN Stack (React, Node.js, Express, MongoDB) و طراحی رابط‌های کاربری مدرن و واکنش‌گرا.",
   keywords: [
     "یوسف فرح بخش",
     "Yousef Farahbakhsh",
+    "توسعه‌دهنده فول استک",
+    "Full-Stack Developer",
     "توسعه‌دهنده فرانت‌اند",
-    "Frontend Developer",
+    "توسعه‌دهنده بک‌اند",
+    "MERN Stack",
     "برنامه‌نویس React",
-    "برنامه‌نویس Next.js",
+    "برنامه‌نویس Node.js",
     "توسعه‌دهنده وب",
     "پورتفولیو",
     "TypeScript",
@@ -38,9 +41,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "یوسف فرح بخش | توسعه‌دهنده فرانت‌اند",
+    title: "یوسف فرح بخش | توسعه‌دهنده فول استک",
     description:
-      "پورتفولیو و نمونه کارهای یوسف فرح بخش، توسعه‌دهنده فرانت‌اند مسلط به React, Next.js و TypeScript.",
+      "پورتفولیو و نمونه کارهای یوسف فرح بخش، توسعه‌دهنده فول استک مسلط به MERN Stack و طراحی رابط کاربری.",
     url: "https://youseffarahbakhsh.com",
     siteName: "پورتفولیو یوسف فرح بخش",
     locale: "fa_IR",
@@ -56,9 +59,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "یوسف فرح بخش | توسعه‌دهنده فرانت‌اند",
+    title: "یوسف فرح بخش | توسعه‌دهنده فول استک",
     description:
-      "پورتفولیو و نمونه کارهای یوسف فرح بخش، توسعه‌دهنده فرانت‌اند مسلط به React, Next.js و TypeScript.",
+      "پورتفولیو و نمونه کارهای یوسف فرح بخش، توسعه‌دهنده فول استک مسلط به MERN Stack و طراحی رابط کاربری.",
     images: ["/Logo.webp"],
   },
   icons: {

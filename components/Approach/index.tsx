@@ -62,7 +62,7 @@ const Approach = () => {
 
   return (
     <section ref={sectionRef} dir="rtl" className="w-full py-20">
-      <div className="approach-heading mx-auto max-w-3xl px-6 text-center">
+      <div className="approach-heading mx-auto max-w-3xl px-4 md:px-10 lg:px-12 text-center">
         <p className="text-sm font-bold uppercase tracking-[0.32em] text-slate-400">
           Process
         </p>

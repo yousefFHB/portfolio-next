@@ -87,7 +87,7 @@ export default function ProjectShowcase() {
     <div ref={rootRef} dir="rtl" className="bg-brand-navy text-white">
       <section
         ref={heroRef}
-        className="relative isolate min-h-[78vh] overflow-hidden px-6 pb-20 pt-36 md:px-10 lg:px-12"
+        className="relative isolate min-h-[78vh] overflow-hidden px-4 pb-20 pt-36 md:px-10 lg:px-12"
       >
         <div className="projects-grid-bg absolute inset-0 -z-10 opacity-35">
           <div
@@ -124,7 +124,7 @@ export default function ProjectShowcase() {
         </div>
       </section>
 
-      <section className="relative mx-auto max-w-7xl px-6 pb-28 md:px-10 lg:px-12">
+      <section className="relative mx-auto max-w-7xl px-4 pb-28 md:px-10 lg:px-12">
         <div className="grid gap-8">
           {projectShowcase.map((project, index) => (
             <article

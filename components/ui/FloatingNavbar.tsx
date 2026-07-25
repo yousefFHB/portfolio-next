@@ -78,7 +78,7 @@ export const FloatingNav = ({
                 width={120}
                 height={120}
                 priority
-                className="h-12 w-auto object-contain brightness-110 transition-all duration-300 hover:scale-105 hover:brightness-125 sm:h-14 md:h-16"
+                className="h-12 w-auto object-contain brightness-110 transition-all duration-300 hover:scale-110 hover:brightness-125 sm:h-14 md:h-16"
               />
             </Link>
           </div>

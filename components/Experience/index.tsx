@@ -62,7 +62,7 @@ const Experience = () => {
       ref={sectionRef}
       id="experience"
       dir="rtl"
-      className="relative w-full overflow-hidden px-6 py-24 text-white md:px-10 lg:px-12"
+      className="relative w-full overflow-hidden px-4 py-24 text-white md:px-10 lg:px-12"
     >
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-l from-transparent via-white/15 to-transparent" />
       <div className="mx-auto max-w-7xl">

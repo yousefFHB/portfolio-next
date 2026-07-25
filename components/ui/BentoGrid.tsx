@@ -49,13 +49,13 @@ export const BentoGridItem = ({
   id: number;
   title?: string | React.ReactNode;
   description?: string | React.ReactNode;
-  img?: string;
+  img?: string | any;
   imgClassName?: string;
   titleClassName?: string;
-  spareImg?: string;
+  spareImg?: string | any;
 }) => {
-  const leftLists = ["ReactJS", "Express", "Typescript"];
-  const rightLists = ["VueJS", "NuxtJS", "GraphQL"];
+  const leftLists = ["ReactJS", "Restful API", "Typescript"];
+  const rightLists = ["Express", "NextJS", "MongoDB"];
 
   const [copied, setCopied] = useState(false);
 
@@ -69,7 +69,7 @@ export const BentoGridItem = ({
   };
 
   const handleCopy = () => {
-    const text = "hsu@jsmastery.pro";
+    const text = "youseffhbcc@gmail.com";
     navigator.clipboard.writeText(text);
     setCopied(true);
   };
@@ -95,8 +95,8 @@ export const BentoGridItem = ({
           {img && (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={img}
-              alt={img}
+              src={typeof img === "string" ? img : img?.src}
+              alt={"grid image"}
               className={cn(imgClassName, "object-cover object-center ")}
             />
           )}
@@ -108,8 +108,8 @@ export const BentoGridItem = ({
           {spareImg && (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={spareImg}
-              alt={spareImg}
+              src={typeof spareImg === "string" ? spareImg : spareImg?.src}
+              alt={"spare image"}
               //   width={220}
               className="object-cover object-center w-full h-full"
             />

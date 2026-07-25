@@ -80,7 +80,7 @@ export default function AboutIntro() {
     <section
       ref={rootRef}
       dir="rtl"
-      className="relative isolate min-h-[86vh] overflow-hidden px-6 pb-20 pt-36 text-white md:px-10 lg:px-12"
+      className="relative isolate min-h-[86vh] overflow-hidden px-4 pb-20 pt-36 text-white md:px-10 lg:px-12"
     >
       {/* Background grid */}
       <div className="about-grid-bg absolute inset-0 -z-10 opacity-35">
@@ -97,7 +97,7 @@ export default function AboutIntro() {
       <div className="absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-t from-brand-navy to-transparent" />
 
       {/* In dir="rtl": first grid column renders on the RIGHT (text), second on the LEFT (visual) */}
-      <div className="mx-auto grid min-h-[58vh] max-w-7xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
+      <div className="mx-auto grid min-h-[58vh] max-w-7xl px-12 items-center gap-24 md:gap-24 lg:gap-56 lg:grid-cols-[1.05fr_0.95fr]">
 
         {/* Text column — renders on the right in RTL */}
         <div className="text-right">

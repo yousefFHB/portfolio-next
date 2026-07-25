@@ -145,7 +145,7 @@ export default function Hero() {
         {/* Main content */}
         <div
           ref={contentRef}
-          className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center gap-8 px-5 pb-40 pt-24 sm:pb-44 sm:px-8 md:flex-row md:items-center md:gap-16 md:pb-8 md:px-10 md:pt-28 lg:gap-20 lg:px-12"
+          className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center gap-8 px-4 pb-40 pt-24 md:flex-row md:items-center md:gap-16 md:pb-8 md:px-10 md:pt-28 lg:gap-58 lg:px-12"
         >
           {/* ── Left / Text column ── */}
           <div
@@ -153,15 +153,10 @@ export default function Hero() {
             className="flex flex-1 flex-col items-center text-center md:items-end md:text-right"
             dir="rtl"
           >
-            {/* Eyebrow */}
-            <p className="hero-eyebrow mb-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-slate-400">
-              <span className="h-px w-10 bg-slate-500" />
-              Frontend Developer
-              <span className="h-px w-10 bg-slate-500" />
-            </p>
+
 
             {/* Big Farsi name — each word animates independently */}
-            <h1 className="font-rezvan font-black leading-[0.85] text-[clamp(2.8rem,14vw,9rem)] md:text-[clamp(3.5rem,12vw,9rem)] text-white">
+            <h1 className="font-rezvan mb-4 font-black leading-[0.85] text-[clamp(2.8rem,14vw,9rem)] md:text-[clamp(3.5rem,12vw,9rem)] text-white">
               <span className="hero-name-word block">یوسف</span>
               <span className="hero-name-word block bg-gradient-to-l from-blue-300 via-slate-100 to-white bg-clip-text text-transparent">
                 فرح&zwnj;بخش
@@ -174,13 +169,13 @@ export default function Hero() {
             <div className="hero-cta mt-8 flex flex-wrap items-center justify-center gap-4 md:justify-end">
               <a
                 href="/about"
-                className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-7 text-sm font-bold text-brand-navy shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
+                className="inline-flex hover:bg-brand-navy hover:text-gray-300 h-12 items-center gap-2 rounded-full bg-white px-7 text-sm font-bold text-brand-navy shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
               >
                 بیشتر درباره من
               </a>
               <a
                 href="/projects"
-                className="inline-flex h-12 items-center gap-2 rounded-full border border-white/20 bg-white/[0.07] px-7 text-sm font-semibold text-white backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/[0.13]"
+                className="inline-flex hover:bg-white hover:text-gray-900 h-12 items-center gap-2 rounded-full border border-white/20 bg-white/[0.07] px-7 text-sm font-semibold text-white backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/[0.13]"
               >
                 پروژه‌ها
               </a>
@@ -220,7 +215,7 @@ export default function Hero() {
         {/* Tech icon strip — absolutely positioned at the bottom */}
         <div
           ref={sliderRef}
-          className="absolute bottom-4 inset-x-0 px-4 sm:bottom-6 sm:px-8 md:px-10 lg:px-12"
+          className="absolute bottom-4 inset-x-0 px-4 md:px-10 lg:px-12"
         >
           <div className="mx-auto max-w-3xl">
             <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.05] px-5 py-3 backdrop-blur-xl">

@@ -8,7 +8,7 @@ const jsonLd = {
   name: "یوسف فرح بخش",
   alternateName: "Yousef Farahbakhsh",
   url: "https://youseffarahbakhsh.com",
-  jobTitle: "توسعه‌دهنده فرانت‌اند (Frontend Developer)",
+  jobTitle: "توسعه‌دهنده فول استک (Full-Stack Developer)",
   sameAs: [
     "https://github.com/yousefFHB",
     "https://www.linkedin.com/in/yousef-farahbakhsh",
@@ -19,9 +19,13 @@ const jsonLd = {
     "Next.js",
     "TypeScript",
     "JavaScript",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "MERN Stack",
     "GSAP",
     "Tailwind CSS",
-    "Frontend Development",
+    "Full-Stack Development",
   ],
 };
 

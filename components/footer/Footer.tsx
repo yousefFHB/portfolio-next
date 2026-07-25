@@ -32,7 +32,7 @@ export default function Footer() {
       <div className="absolute left-1/2 top-10 h-72 w-72 -translate-x-1/2 rounded-full bg-blue-400/10 blur-3xl" />
       <div className="absolute bottom-0 right-10 h-72 w-72 rounded-full bg-purple/20 blur-3xl" />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 py-14 md:py-20 lg:px-12">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 py-14 md:py-20 lg:px-12">
         <div className="flex flex-col items-center text-center">
           <p className="text-sm font-bold uppercase tracking-[0.32em] text-slate-400">
             Contact
