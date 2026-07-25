@@ -1,11 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: 'export',
   compress: true,
   reactStrictMode: true,
   images: {
-    formats: ["image/avif", "image/webp"],
-    minimumCacheTTL: 60,
+    unoptimized: true,
   },
   experimental: {
     optimizePackageImports: [

@@ -19,10 +19,10 @@
 
 # next.js
 /.next/
-/out/
-
 # production
 /build
+/out/
+*.zip
 
 # misc
 .DS_Store   
