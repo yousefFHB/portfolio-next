@@ -66,7 +66,7 @@ const Experience = () => {
     >
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-l from-transparent via-white/15 to-transparent" />
       <div className="mx-auto max-w-7xl">
-        <div className="experience-heading mx-auto max-w-3xl text-center">
+        <div className="experience-heading font-vazirmatn mx-auto max-w-3xl text-center">
           <p className="text-sm font-bold uppercase tracking-[0.32em] text-slate-400">
             Experience
           </p>
@@ -79,7 +79,7 @@ const Experience = () => {
           </p>
         </div>
 
-        <div className="mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-14 grid gap-5 md:grid-cols-2 font-vazirmatn xl:grid-cols-4">
           {workExperience.map((card, index) => (
             <div
               key={card.id}

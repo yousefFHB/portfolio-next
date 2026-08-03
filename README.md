@@ -8,7 +8,7 @@ A high-performance, visually stunning personal portfolio website built with **Ne
 
 ## 🖼️ Preview
 
-![Portfolio Preview](./public/githubimage.png)
+![Portfolio Preview](./previewImg/githubimage.png)
 
 ---
 

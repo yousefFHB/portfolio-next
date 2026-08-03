@@ -16,13 +16,13 @@ export default function Footer() {
     <footer
       id="contact"
       dir="rtl"
-      className="  relative
+      className=" font-vazirmatn relative
     z-[9999]
     bg-brand-navy
     text-white"
     >
       <div
-        className="absolute inset-x-0 bottom-0 h-full opacity-25"
+        className="absolute  inset-x-0 bottom-0 h-full opacity-25"
         style={{
           backgroundImage:
             "linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px)",

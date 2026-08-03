@@ -42,8 +42,8 @@ export default function Grid() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="about">
-      <BentoGrid className="w-full py-20">
+    <section ref={sectionRef} className="font-vazirmatn" id="about">
+      <BentoGrid className="w-full  py-20">
         {aboutGridItems.map((item, i) => (
           <BentoGridItem
             key={i}

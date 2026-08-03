@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { aboutIntro } from "@/data";
+import ProfileCard from "@/components/ProfileCard";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -80,7 +80,7 @@ export default function AboutIntro() {
     <section
       ref={rootRef}
       dir="rtl"
-      className="relative isolate min-h-[86vh] overflow-hidden px-4 pb-20 pt-36 text-white md:px-10 lg:px-12"
+      className="relative isolate min-h-[86vh] font-vazirmatn overflow-hidden px-4 pb-20 pt-36 text-white md:px-10 lg:px-12"
     >
       {/* Background grid */}
       <div className="about-grid-bg absolute inset-0 -z-10 opacity-35">
@@ -141,28 +141,27 @@ export default function AboutIntro() {
         </div>
 
         {/* Visual column — renders on the left in RTL */}
-        <div className="about-visual flex justify-center lg:justify-start">
-          <div className="relative w-full max-w-[420px] overflow-hidden rounded-[32px] border border-white/10 bg-white/[0.06] p-6 backdrop-blur-2xl">
-            <div className="absolute -top-8 left-8 h-28 w-28 rounded-full bg-blue-400/20 blur-3xl" />
-            <div className="absolute bottom-0 right-0 h-24 w-24 rounded-full bg-cyan-400/10 blur-3xl" />
-            <Image
-              src={aboutIntro.image}
-              alt="یوسف فرح بخش"
-              width={360}
-              height={400}
-              priority
-              sizes="(max-width: 640px) 320px, 360px"
-              className="relative z-10 mx-auto h-auto w-full max-w-[320px] object-contain animate-float sm:max-w-[360px]"
-            />
-            {/* Stats — numbers are LTR, labels use RTL */}
-            <div className="relative z-10 mt-6 grid grid-cols-3 gap-3 text-center">
-              {aboutIntro.stats.map((item) => (
-                <div key={item.label} className="about-stat rounded-2xl border border-white/10 bg-white/[0.05] p-3">
-                  <div className="text-xl font-black text-blue-300" dir="ltr">{item.value}</div>
-                  <div className="mt-1 text-xs leading-5 text-slate-300">{item.label}</div>
-                </div>
-              ))}
-            </div>
+        <div className="about-visual flex flex-col justify-center items-center lg:justify-start lg:items-start gap-6">
+          <ProfileCard
+            avatarUrl="/images/profile.webp"
+
+            handle="yousefFHB"
+            contactText="تماس"
+            status="Online"
+            onContactClick={() => {
+              window.location.hash = "#contact";
+            }}
+            className="w-full max-w-[420px]"
+          />
+
+          {/* Stats — numbers are LTR, labels use RTL */}
+          <div className="relative z-10 grid grid-cols-3 gap-3 text-center w-full max-w-[420px]">
+            {aboutIntro.stats.map((item) => (
+              <div key={item.label} className="about-stat rounded-2xl border border-white/10 bg-white/[0.05] p-3 backdrop-blur-2xl">
+                <div className="text-xl font-black text-blue-300" dir="ltr">{item.value}</div>
+                <div className="mt-1 text-xs leading-5 text-slate-300">{item.label}</div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

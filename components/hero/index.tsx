@@ -123,7 +123,7 @@ export default function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-screen h-auto md:h-[160vh] w-full bg-brand-navy text-white"
+      className="relative min-h-screen font-vazirmatn h-auto md:h-[160vh] w-full bg-brand-navy text-white"
     >
       {/* Sticky inner container */}
       <div className="sticky top-0 z-0 flex min-h-screen w-full items-center overflow-hidden bg-brand-navy">
@@ -174,7 +174,7 @@ export default function Hero() {
                 بیشتر درباره من
               </a>
               <a
-                href="/projects"
+                href="/project"
                 className="inline-flex hover:bg-white hover:text-gray-900 h-12 items-center gap-2 rounded-full border border-white/20 bg-white/[0.07] px-7 text-sm font-semibold text-white backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/[0.13]"
               >
                 پروژه‌ها

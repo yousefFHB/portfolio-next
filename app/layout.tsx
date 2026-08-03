@@ -4,8 +4,36 @@ import PageTransition from "@/app/page-transition";
 import Footer from "@/components/footer/Footer";
 import SiteNav from "@/components/navbar/SiteNav";
 import "./globals.css";
+import { Geist } from "next/font/google";
+import { cn } from "@/lib/utils";
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Yousef Farahbakhsh",
+  alternateName: "یوسف فرح بخش",
+  url: "https://yousef-fhb.ir",
+  image: "https://yousef-fhb.ir/images/profile.webp",
+  jobTitle: "Full Stack MERN Developer",
+  knowsAbout: [
+    "React",
+    "Next.js",
+    "Node.js",
+    "MongoDB",
+    "JavaScript",
+    "TypeScript",
+    "Tailwind CSS"
+  ],
+  sameAs: [
+    "https://github.com/yousefFHB",
+    "https://linkedin.com/in/yousef-farahbakhsh"
+  ]
+};
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://yousef-fhb.ir"),
   title: {
     default: "یوسف فرح بخش | توسعه‌دهنده فول استک (Full-Stack Developer)",
     template: "%s | یوسف فرح بخش",
@@ -41,28 +69,28 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "یوسف فرح بخش | توسعه‌دهنده فول استک",
+    title: "Yousef Farahbakhsh",
     description:
       "پورتفولیو و نمونه کارهای یوسف فرح بخش، توسعه‌دهنده فول استک مسلط به MERN Stack و طراحی رابط کاربری.",
-    url: "https://youseffarahbakhsh.com",
-    siteName: "پورتفولیو یوسف فرح بخش",
+    url: "https://yousef-fhb.ir",
+    siteName: "Yousef Farahbakhsh",
     locale: "fa_IR",
     type: "website",
     images: [
       {
-        url: "/Logo.webp",
-        width: 500,
-        height: 500,
-        alt: "لوگوی یوسف فرح بخش",
+        url: "/images/profile.webp",
+        width: 1200,
+        height: 630,
+        alt: "Yousef Farahbakhsh",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "یوسف فرح بخش | توسعه‌دهنده فول استک",
+    title: "Yousef Farahbakhsh | توسعه‌دهنده فول استک",
     description:
       "پورتفولیو و نمونه کارهای یوسف فرح بخش، توسعه‌دهنده فول استک مسلط به MERN Stack و طراحی رابط کاربری.",
-    images: ["/Logo.webp"],
+    images: ["/images/profile.webp"],
   },
   icons: {
     icon: [
@@ -85,9 +113,15 @@ export default function RootLayout({
       lang="fa"
       dir="rtl"
       suppressHydrationWarning
-      className={`${vazirmatn.variable} ${btitr.variable} ${mosalas.variable} ${rezvan.variable} ${atila.variable} ${pen.variable} h-full antialiased dark`}
+      className={cn("h-full", "antialiased", "dark", vazirmatn.variable, btitr.variable, mosalas.variable, rezvan.variable, atila.variable, pen.variable, "font-sans", geist.variable)}
     >
       <body className="min-h-screen flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personSchema),
+          }}
+        />
         <SiteNav />
         <main>
           <PageTransition>{children}</PageTransition>

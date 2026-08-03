@@ -72,7 +72,7 @@ const ContactSection = () => {
       ref={sectionRef}
       id="contact"
       dir="rtl"
-      className="relative w-full overflow-hidden px-4 py-24 md:px-10 lg:px-12"
+      className="relative font-vazirmatn w-full overflow-hidden px-4 py-24 md:px-10 lg:px-12"
     >
       {/* Top divider */}
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-l from-transparent via-white/15 to-transparent" />

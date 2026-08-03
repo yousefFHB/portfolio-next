@@ -84,7 +84,7 @@ export default function ProjectShowcase() {
   }, []);
 
   return (
-    <div ref={rootRef} dir="rtl" className="bg-brand-navy text-white">
+    <div ref={rootRef} dir="rtl" className="bg-brand-navy font-vazirmatn text-white">
       <section
         ref={heroRef}
         className="relative isolate min-h-[78vh] overflow-hidden px-4 pb-20 pt-36 md:px-10 lg:px-12"
