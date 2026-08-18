@@ -3,6 +3,7 @@ import { atila, btitr, mosalas, pen, rezvan, vazirmatn } from "./font";
 import PageTransition from "@/app/page-transition";
 import Footer from "@/components/footer/Footer";
 import SiteNav from "@/components/navbar/SiteNav";
+import SmoothScroll from "@/components/SmoothScroll";
 import "./globals.css";
 import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
@@ -122,11 +123,13 @@ export default function RootLayout({
             __html: JSON.stringify(personSchema),
           }}
         />
-        <SiteNav />
-        <main>
-          <PageTransition>{children}</PageTransition>
-        </main>
-        <Footer />
+        <SmoothScroll>
+          <SiteNav />
+          <main>
+            <PageTransition>{children}</PageTransition>
+          </main>
+          <Footer />
+        </SmoothScroll>
       </body>
     </html>
   );

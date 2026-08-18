@@ -1,6 +1,4 @@
-import Approach from "@/components/Approach";
-import Experience from "@/components/Experience";
-import Hero from "@/components/hero";
+import ImageSequenceHero from "@/components/hero/ImageSequenceHero";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -36,11 +34,8 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Hero />
-      <div className="relative z-10 bg-brand-navy">
-        <Experience />
-        <Approach />
-      </div>
+      <ImageSequenceHero />
     </main>
   );
 }
+

@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import {
   AnimatePresence,
   motion,
@@ -25,6 +26,9 @@ export const FloatingNav = ({
   }[];
   className?: string;
 }) => {
+  const pathname = usePathname();
+  const isAboutPage = pathname === "/about" || pathname?.startsWith("/about");
+
   const { scrollYProgress } = useScroll();
   const [visible, setVisible] = useState(true);
 
@@ -96,9 +100,8 @@ export const FloatingNav = ({
             "#002F49",
             "#934cce5e",
             "#a24dd386",
-
           ]}
-          menuButtonColor="#ffffff"
+          menuButtonColor={isAboutPage ? "#000233" : "#ffffff"}
           openMenuButtonColor="#000000"
           accentColor="#002F49"
         />
@@ -131,13 +134,7 @@ export const FloatingNav = ({
 
             rounded-2xl
 
-            border
-            border-white/10
-
-            bg-white/[0.08]
             backdrop-blur-xl
-
-            shadow-[0px_8px_30px_rgba(0,0,0,0.12)]
 
             md:top-8
             md:flex
@@ -148,7 +145,12 @@ export const FloatingNav = ({
 
             lg:min-w-fit
             lg:px-8
+            transition-colors
+            duration-300
           `,
+            isAboutPage
+              ? "border border-white/15 bg-[#000233]/75 shadow-[0px_10px_35px_rgba(0,2,51,0.35)]"
+              : "border border-white/10 bg-white/[0.08] shadow-[0px_8px_30px_rgba(0,0,0,0.12)]",
             className
           )}
         >

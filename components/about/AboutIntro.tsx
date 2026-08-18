@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { aboutIntro } from "@/data";
-import ProfileCard from "@/components/ProfileCard";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -15,60 +15,80 @@ export default function AboutIntro() {
     if (!rootRef.current) return;
 
     const ctx = gsap.context(() => {
-      // Entrance timeline — plays when section scrolls into view
       const tl = gsap.timeline({
-        defaults: { ease: "power3.out" },
+        defaults: {
+          ease: "power3.out",
+        },
         scrollTrigger: {
           trigger: rootRef.current,
-          start: "top 80%",
+          start: "top 78%",
           once: true,
         },
       });
 
-      tl.fromTo(".about-eyebrow", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 })
+      tl.fromTo(
+        ".about-index",
+        { opacity: 0, y: -10 },
+        { opacity: 1, y: 0, duration: 0.5 }
+      )
         .fromTo(
-          ".about-title-word",
-          { y: 70, opacity: 0, filter: "blur(14px)" },
-          { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.95, stagger: 0.08 },
-          "-=0.25",
+          ".about-eyebrow-line",
+          { width: 0 },
+          { width: 32, duration: 0.5, ease: "power2.out" },
+          "-=0.2"
         )
-        .fromTo(".about-copy", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.75 }, "-=0.45")
-        .fromTo(".about-chip", { y: 14, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.06, duration: 0.5 }, "-=0.45")
-        .fromTo(".about-cta", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5 }, "-=0.3")
         .fromTo(
-          ".about-visual",
-          { x: -40, opacity: 0, scale: 0.94 },
-          { x: 0, opacity: 1, scale: 1, duration: 1 },
-          "-=0.7",
+          ".about-eyebrow",
+          { opacity: 0, y: 15 },
+          { opacity: 1, y: 0, duration: 0.5 },
+          "-=0.3"
+        )
+        .fromTo(
+          ".about-title-line",
+          { opacity: 0, y: 70 },
+          { opacity: 1, y: 0, duration: 0.85, stagger: 0.12, ease: "power3.out" },
+          "-=0.25"
+        )
+        .fromTo(
+          ".about-role",
+          { opacity: 0, y: 15 },
+          { opacity: 1, y: 0, duration: 0.5 },
+          "-=0.4"
+        )
+        .fromTo(
+          ".about-copy",
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.7 },
+          "-=0.35"
         )
         .fromTo(
           ".about-stat",
-          { y: 14, opacity: 0 },
-          { y: 0, opacity: 1, stagger: 0.07, duration: 0.5 },
-          "-=0.6",
+          { opacity: 0, y: 15, scale: 0.94 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.55, stagger: 0.08 },
+          "-=0.4"
+        )
+        .fromTo(
+          ".about-image-wrapper",
+          { opacity: 0, scale: 0.95, x: -30 },
+          { opacity: 1, scale: 1, x: 0, duration: 0.95, ease: "power3.out" },
+          "-=0.75"
+        )
+        .fromTo(
+          ".about-scroll",
+          { opacity: 0, y: 10 },
+          { opacity: 1, y: 0, duration: 0.5 },
+          "-=0.2"
         );
 
-      // Subtle parallax on the background grid
-      gsap.to(".about-grid-bg", {
-        yPercent: 8,
+      // Subtle parallax movement on the image while scrolling
+      gsap.to(".about-image-inner", {
+        yPercent: -6,
         ease: "none",
         scrollTrigger: {
           trigger: rootRef.current,
-          start: "top top",
+          start: "top bottom",
           end: "bottom top",
-          scrub: true,
-        },
-      });
-
-      // Subtle upward parallax on visual card
-      gsap.to(".about-visual", {
-        yPercent: -4,
-        ease: "none",
-        scrollTrigger: {
-          trigger: rootRef.current,
-          start: "top 60%",
-          end: "bottom top",
-          scrub: true,
+          scrub: 1,
         },
       });
     }, rootRef);
@@ -80,89 +100,153 @@ export default function AboutIntro() {
     <section
       ref={rootRef}
       dir="rtl"
-      className="relative isolate min-h-[86vh] font-vazirmatn overflow-hidden px-4 pb-20 pt-36 text-white md:px-10 lg:px-12"
+      className="
+        relative
+        min-h-screen
+        overflow-hidden
+        bg-[#FEF0D5]
+        px-6
+        pt-32
+        pb-20
+        text-[#181511]
+        sm:px-10
+        lg:px-16
+        xl:px-24
+      "
     >
-      {/* Background grid */}
-      <div className="about-grid-bg absolute inset-0 -z-10 opacity-35">
-        <div
-          className="h-full w-full"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.09) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.09) 1px, transparent 1px)",
-            backgroundSize: "48px 48px",
-          }}
-        />
+      {/* Subtle warm background ambient gradients */}
+      <div className="pointer-events-none absolute -left-20 top-1/4 h-96 w-96 rounded-full bg-orange-400/10 blur-[130px]" />
+      <div className="pointer-events-none absolute -right-20 bottom-1/4 h-96 w-96 rounded-full bg-amber-500/10 blur-[140px]" />
+
+      {/* Grid Pattern Background in warm tone */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.06]"
+        style={{
+          backgroundImage: `
+            linear-gradient(rgba(24, 21, 17, 0.7) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(24, 21, 17, 0.7) 1px, transparent 1px)
+          `,
+          backgroundSize: "48px 48px",
+        }}
+      />
+
+      {/* Subtle top accent line */}
+      <div className="absolute left-0 right-0 top-0 h-px bg-[#181511]/10" />
+
+      {/* Chapter / Index Badge */}
+      <div className="about-index mb-8 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.3em] text-[#786F62]">
+        <span className="font-semibold text-[#EA580C]">02 / ABOUT ME</span>
+        <span>YOUSEF FARAHBAKHSH</span>
       </div>
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_75%_20%,rgba(96,165,250,0.22),transparent_30%),radial-gradient(circle_at_15%_85%,rgba(34,211,238,0.16),transparent_28%),linear-gradient(145deg,#000233_0%,#050722_62%,#d9dde7_170%)]" />
-      <div className="absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-t from-brand-navy to-transparent" />
 
-      {/* In dir="rtl": first grid column renders on the RIGHT (text), second on the LEFT (visual) */}
-      <div className="mx-auto grid min-h-[58vh] max-w-7xl px-12 items-center gap-24 md:gap-24 lg:gap-56 lg:grid-cols-[1.05fr_0.95fr]">
-
-        {/* Text column — renders on the right in RTL */}
-        <div className="text-right">
-          <p className="about-eyebrow text-sm font-bold uppercase tracking-[0.32em] text-slate-300">
-            {aboutIntro.eyebrow}
-          </p>
-
-          <h1 className="mt-6 flex rtl flex-wrap justify-start gap-x-3 gap-y-2 text-4xl font-black leading-tight text-white sm:text-5xl lg:text-7xl">
-            {aboutIntro.title.split(" ").map((word) => (
-              <span key={word} className="about-title-word font-rezvan rtl inline-block">
-                {word}
+      <div className="mx-auto flex max-w-7xl flex-col justify-center">
+        {/* Responsive 12-Column Grid */}
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* =========================================
+              TEXT COLUMN (GSAP Animated)
+          ========================================= */}
+          <div className="z-10 lg:col-span-7">
+            {/* Eyebrow */}
+            <div className="about-eyebrow mb-5 flex items-center gap-3">
+              <span className="about-eyebrow-line h-px w-8 bg-[#EA580C]" />
+              <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#EA580C]">
+                {aboutIntro.eyebrow}
               </span>
-            ))}
-          </h1>
+            </div>
 
-          <p className="about-copy mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
-            {aboutIntro.description}
-          </p>
+            {/* Main Title with Masked Lines */}
+            <div className="overflow-hidden">
+              <h1 className="font-rezvan text-5xl font-black leading-[1.05] tracking-tight text-[#181511] sm:text-6xl lg:text-7xl xl:text-8xl">
+                <span className="about-title-line block">
+                  درباره من
+                </span>
+                <span className="about-title-line mt-1 block text-[#EA580C]">
+                  و مسیر یادگیری
+                </span>
+              </h1>
+            </div>
 
-          {/* Role chips — start from the right edge in RTL */}
-          <div className="mt-7 flex flex-wrap justify-end gap-3">
-            {aboutIntro.roles.map((role) => (
-              <span
-                key={role}
-                className="about-chip rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 text-sm font-semibold text-slate-200 backdrop-blur"
-              >
-                {role}
+            {/* Role & Specs */}
+            <div className="about-role mt-6 flex flex-wrap items-center gap-3 font-mono text-xs">
+              <span className="font-bold text-[#EA580C]">01</span>
+              <span className="h-px w-6 bg-[#181511]/20" />
+              <span className="tracking-wider text-[#5A5247]">
+                FULL-STACK & FRONTEND DEVELOPER
               </span>
-            ))}
+            </div>
+
+            {/* Description Paragraph */}
+            <p className="about-copy mt-6 max-w-xl font-vazirmatn text-sm leading-8 text-[#453E35] sm:text-base sm:leading-8">
+              {aboutIntro.description}
+            </p>
+
+            {/* Highlights Bar with Stat Items */}
+            <div className="about-role mt-8 grid max-w-lg grid-cols-2 gap-4 border-y border-[#181511]/15 py-4 font-mono sm:grid-cols-3">
+              <div className="about-stat transition-transform duration-300 hover:-translate-y-1">
+                <span className="block text-2xl font-bold text-[#181511]">06+</span>
+                <span className="text-[10px] uppercase tracking-wider text-[#786F62]">
+                  Projects
+                </span>
+              </div>
+              <div className="about-stat transition-transform duration-300 hover:-translate-y-1">
+                <span className="block text-2xl font-bold text-[#EA580C]">100%</span>
+                <span className="text-[10px] uppercase tracking-wider text-[#786F62]">
+                  Responsive
+                </span>
+              </div>
+              <div className="about-stat col-span-2 transition-transform duration-300 sm:col-span-1 hover:-translate-y-1">
+                <span className="block text-2xl font-bold text-[#181511]">03+</span>
+                <span className="text-[10px] uppercase tracking-wider text-[#786F62]">
+                  Years Exp
+                </span>
+              </div>
+            </div>
           </div>
 
-          {/* CTA button — aligned to the right */}
-          <div className="mt-9 flex justify-end">
-            <a
-              href="#about"
-              className="about-cta inline-flex h-12 items-center justify-center rounded-full bg-slate-100 px-7 text-sm font-bold text-brand-navy transition hover:bg-white hover:-translate-y-0.5"
-            >
-              {aboutIntro.cta}
-            </a>
+          {/* =========================================
+              IMAGE COLUMN (GSAP Parallax)
+          ========================================= */}
+          <div className="about-image-wrapper z-10 lg:col-span-5">
+            <div className="relative mx-auto w-full max-w-[460px]">
+              {/* Outer decorative frame */}
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-[#181511]/15 bg-[#181511] shadow-[0_25px_60px_rgba(40,25,10,0.18)]">
+                <div className="about-image-inner relative h-[112%] w-full">
+                  <Image
+                    src="/images/about.webp"
+                    alt="Yousef Farahbakhsh - About"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 90vw, 40vw"
+                    className="object-cover object-center"
+                  />
+                </div>
+
+                {/* Subtle vignette gradient */}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#181511]/60 via-transparent to-transparent" />
+
+                {/* Badge inside frame */}
+                <div className="absolute bottom-4 right-4 z-10 font-mono text-[9px] uppercase tracking-[0.25em] text-[#FEF0D5]">
+                  PORTRAIT / 02
+                </div>
+              </div>
+
+              {/* Accent corner line */}
+              <div className="absolute -bottom-2 -left-2 h-16 w-16 rounded-bl-3xl border-b-2 border-l-2 border-[#EA580C]" />
+            </div>
           </div>
         </div>
 
-        {/* Visual column — renders on the left in RTL */}
-        <div className="about-visual flex flex-col justify-center items-center lg:justify-start lg:items-start gap-6">
-          <ProfileCard
-            avatarUrl="/images/profile.webp"
-
-            handle="yousefFHB"
-            contactText="تماس"
-            status="Online"
-            onContactClick={() => {
-              window.location.hash = "#contact";
-            }}
-            className="w-full max-w-[420px]"
-          />
-
-          {/* Stats — numbers are LTR, labels use RTL */}
-          <div className="relative z-10 grid grid-cols-3 gap-3 text-center w-full max-w-[420px]">
-            {aboutIntro.stats.map((item) => (
-              <div key={item.label} className="about-stat rounded-2xl border border-white/10 bg-white/[0.05] p-3 backdrop-blur-2xl">
-                <div className="text-xl font-black text-blue-300" dir="ltr">{item.value}</div>
-                <div className="mt-1 text-xs leading-5 text-slate-300">{item.label}</div>
-              </div>
-            ))}
+        {/* =========================================
+            SCROLL INDICATOR
+        ========================================= */}
+        <div className="about-scroll mt-16 flex items-center gap-4 text-[#786F62]">
+          <div className="flex h-7 w-4 items-start justify-center rounded-full border border-[#181511]/25 pt-1">
+            <span className="h-1.5 w-px animate-bounce bg-[#EA580C]" />
           </div>
+          <span className="font-mono text-[10px] uppercase tracking-[0.25em]">
+            اسکرول کنید تا بیشتر ببینید
+          </span>
+          <div className="h-px w-20 bg-[#181511]/15" />
         </div>
       </div>
     </section>

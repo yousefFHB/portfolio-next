@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen w-full bg-brand-navy text-white">
+    <main className="min-h-screen w-full bg-[#FEF0D5] text-[#181511]">
       <AboutIntro />
       <section className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 pb-20 md:px-10 lg:px-12">
         <Grid />
