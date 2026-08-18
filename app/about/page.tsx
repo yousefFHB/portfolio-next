@@ -4,8 +4,25 @@ import Grid from "@/components/Grid/Grid";
 import ContactSection from "@/components/about/ContactSection";
 
 export const metadata: Metadata = {
-  title: "About | Yousef Farahbakhsh",
-  description: "Learn more about Yousef Farahbakhsh and his frontend work.",
+  title: "درباره من",
+  description:
+    "آشنایی با پیشینه کاری، مهارت‌های فنی، مسیر حرفه‌ای و تجربیات برنامه‌نویسی یوسف فرح‌بخش در حوزه وب و موبایل.",
+  keywords: [
+    "درباره یوسف فرح بخش",
+    "بیوگرافی برنامه نویس",
+    "مهارت های فرانت اند",
+    "مهارت های بک اند",
+    "About Yousef Farahbakhsh",
+  ],
+  alternates: {
+    canonical: "https://yousef-fhb.ir/about/",
+  },
+  openGraph: {
+    title: "درباره من | یوسف فرح‌بخش",
+    description:
+      "آشنایی با پیشینه کاری، مهارت‌های فنی، مسیر حرفه‌ای و تجربیات برنامه‌نویسی یوسف فرح‌بخش در حوزه وب و موبایل.",
+    url: "https://yousef-fhb.ir/about/",
+  },
 };
 
 export default function AboutPage() {

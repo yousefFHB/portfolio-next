@@ -74,9 +74,9 @@ export const techIcons = {
 } as const;
 
 export const videos = {
-  cart: "/videos/Cart.mp4",
-  dashboard: "/videos/dashboard.mp4",
-  heart: "/videos/Heart.mp4",
-  porsche: "/videos/Porsche.mp4",
-  quiz: "/videos/Quiz.mp4",
+  chat: "/videos/fell-chatapp.webm",
+  ecommerce: "/videos/full-ecommerce.webm",
+  heart: "/videos/Heart.webm",
+  quiz: "/videos/Quiz.webm",
+  native: "/videos/native.webm",
 } as const;

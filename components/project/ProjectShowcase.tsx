@@ -11,6 +11,63 @@ import { projectShowcase } from "@/data";
 
 gsap.registerPlugin(ScrollTrigger);
 
+function ProjectVideoPlayer({
+  src,
+  poster,
+  title,
+}: {
+  src: string;
+  poster?: string;
+  title: string;
+}) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.muted = true;
+    video.defaultMuted = true;
+
+    const playVideo = () => {
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          // Retry on user interaction or next frame if initial autoplay was deferred
+        });
+      }
+    };
+
+    playVideo();
+  }, [src]);
+
+  return (
+    <video
+      ref={videoRef}
+      className="h-full w-full object-contain"
+      poster={poster}
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="auto"
+      aria-label={title}
+      onLoadedData={(e) => {
+        e.currentTarget.muted = true;
+        e.currentTarget.play().catch(() => {});
+      }}
+      onCanPlay={(e) => {
+        e.currentTarget.muted = true;
+        e.currentTarget.play().catch(() => {});
+      }}
+    >
+      <source src={src} type="video/webm" />
+      <source src={src} type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+  );
+}
+
 export default function ProjectShowcase() {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const heroRef = useRef<HTMLElement | null>(null);
@@ -126,44 +183,46 @@ export default function ProjectShowcase() {
 
       <section className="relative mx-auto max-w-7xl px-4 pb-28 md:px-10 lg:px-12">
         <div className="grid gap-8">
-          {projectShowcase.map((project, index) => (
-            <article
-              key={project.id}
-              ref={(el) => {
-                cardRefs.current[index] = el;
-              }}
-              className="group relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.045] p-4 backdrop-blur-xl md:grid md:grid-cols-[1.1fr_0.9fr] md:gap-6 md:p-5 lg:p-6"
-            >
-              <div
-                className={`absolute inset-0 -z-10 bg-gradient-to-br ${project.accent} opacity-20 transition duration-500 group-hover:opacity-30`}
-              />
-              <div className="relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-black/25">
-                <div className="aspect-[16/10] w-full">
-                  {project.video ? (
-                    <video
-                      className="h-full w-full object-cover"
-                      src={project.video}
-                      poster={project.image.src}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                    />
-                  ) : (
-                    <Image
-                      src={project.image}
-                      alt={project.title}
-                      className="h-full w-full object-cover"
-                      sizes="(min-width: 768px) 55vw, 100vw"
-                      priority={index < 2}
-                    />
-                  )}
+          {projectShowcase.map((project, index) => {
+            const posterSrc =
+              typeof project.image === "string"
+                ? project.image
+                : project.image?.src;
+
+            return (
+              <article
+                key={project.id}
+                ref={(el) => {
+                  cardRefs.current[index] = el;
+                }}
+                className="group relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.045] p-4 backdrop-blur-xl md:grid md:grid-cols-[1.1fr_0.9fr] md:items-center md:gap-6 md:p-5 lg:p-6"
+              >
+                <div
+                  className={`absolute inset-0 -z-10 bg-gradient-to-br ${project.accent} opacity-20 transition duration-500 group-hover:opacity-30`}
+                />
+                <div className="relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-black/25">
+                  <div className="aspect-[16/10] w-full">
+                    {project.video ? (
+                      <ProjectVideoPlayer
+                        src={project.video}
+                        poster={posterSrc}
+                        title={project.title}
+                      />
+                    ) : (
+                      <Image
+                        src={project.image}
+                        alt={project.title}
+                        className="h-full w-full object-contain"
+                        sizes="(min-width: 768px) 55vw, 100vw"
+                        priority={index < 2}
+                      />
+                    )}
+                  </div>
+                  <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#050722]/75 px-4 py-3 text-xs text-slate-200 backdrop-blur-xl">
+                    <span dir="ltr">{project.previewLabel}</span>
+                    <span>{project.status}</span>
+                  </div>
                 </div>
-                <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#050722]/75 px-4 py-3 text-xs text-slate-200 backdrop-blur-xl">
-                  <span dir="ltr">{project.previewLabel}</span>
-                  <span>{project.status}</span>
-                </div>
-              </div>
 
               <div className="flex flex-col p-2 pt-6 md:p-4">
                 <div className="flex items-center justify-between gap-4">
@@ -224,9 +283,10 @@ export default function ProjectShowcase() {
                 </div>
               </div>
             </article>
-          ))}
-        </div>
-      </section>
-    </div>
-  );
+          );
+        })}
+      </div>
+    </section>
+  </div>
+);
 }

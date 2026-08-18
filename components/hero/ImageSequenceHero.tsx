@@ -42,7 +42,7 @@ const chapters: ChapterMeta[] = [
     label: "درباره من",
     enLabel: "ABOUT",
     accent: "#A78BFA",
-    range: [17, 36],
+    range: [17, 33],
   },
   {
     id: "experience",
@@ -50,7 +50,7 @@ const chapters: ChapterMeta[] = [
     label: "مهارت‌ها",
     enLabel: "EXPERTISE",
     accent: "#B7F34A",
-    range: [37, 56],
+    range: [34, 50],
   },
   {
     id: "projects",
@@ -58,7 +58,7 @@ const chapters: ChapterMeta[] = [
     label: "پروژه‌ها",
     enLabel: "SELECTED WORK",
     accent: "#FF8A4C",
-    range: [57, 76],
+    range: [51, 67],
   },
   {
     id: "process",
@@ -66,7 +66,7 @@ const chapters: ChapterMeta[] = [
     label: "رویکرد",
     enLabel: "APPROACH",
     accent: "#F472B6",
-    range: [77, 90],
+    range: [68, 82],
   },
   {
     id: "contact",
@@ -74,7 +74,7 @@ const chapters: ChapterMeta[] = [
     label: "ارتباط",
     enLabel: "CONTACT",
     accent: "#F5C451",
-    range: [91, 100],
+    range: [83, 100],
   },
 ];
 
@@ -239,13 +239,13 @@ export default function ImageSequenceHero() {
         });
 
       // ──────────────────────────────────────────────
-      // CHAPTER 02: ABOUT (17% - 36%)
+      // CHAPTER 02: ABOUT (17% - 33%)
       // ──────────────────────────────────────────────
       const aboutTl = gsap.timeline({
         scrollTrigger: {
           trigger: containerRef.current,
           start: "16% top",
-          end: "36% top",
+          end: "33% top",
           scrub: 1,
         },
       });
@@ -279,13 +279,13 @@ export default function ImageSequenceHero() {
         });
 
       // ──────────────────────────────────────────────
-      // CHAPTER 03: EXPERTISE (37% - 56%)
+      // CHAPTER 03: EXPERTISE (34% - 50%)
       // ──────────────────────────────────────────────
       const expTl = gsap.timeline({
         scrollTrigger: {
           trigger: containerRef.current,
-          start: "36% top",
-          end: "56% top",
+          start: "33% top",
+          end: "50% top",
           scrub: 1,
         },
       });
@@ -319,13 +319,13 @@ export default function ImageSequenceHero() {
         });
 
       // ──────────────────────────────────────────────
-      // CHAPTER 04: SELECTED WORK (57% - 76%)
+      // CHAPTER 04: SELECTED WORK (51% - 67%)
       // ──────────────────────────────────────────────
       const projTl = gsap.timeline({
         scrollTrigger: {
           trigger: containerRef.current,
-          start: "56% top",
-          end: "76% top",
+          start: "50% top",
+          end: "67% top",
           scrub: 1,
         },
       });
@@ -359,13 +359,13 @@ export default function ImageSequenceHero() {
         });
 
       // ──────────────────────────────────────────────
-      // CHAPTER 05: APPROACH (77% - 90%)
+      // CHAPTER 05: APPROACH (68% - 82%)
       // ──────────────────────────────────────────────
       const procTl = gsap.timeline({
         scrollTrigger: {
           trigger: containerRef.current,
-          start: "76% top",
-          end: "90% top",
+          start: "67% top",
+          end: "82% top",
           scrub: 1,
         },
       });
@@ -399,14 +399,14 @@ export default function ImageSequenceHero() {
         });
 
       // ──────────────────────────────────────────────
-      // CHAPTER 06: CONTACT (91% - 100%)
+      // CHAPTER 06: CONTACT (83% - 100%)
       // ──────────────────────────────────────────────
       const contactTl = gsap.timeline({
         scrollTrigger: {
           trigger: containerRef.current,
-          start: "89% top",
-          end: "99% top",
-          scrub: 1,
+          start: "82% top",
+          end: "90% top",
+          scrub: 0.6,
         },
       });
 
@@ -414,18 +414,24 @@ export default function ImageSequenceHero() {
         .fromTo(
           ".chapter-contact-group",
           { opacity: 0, y: 40 },
-          { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }
+          { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }
         )
         .fromTo(
           ".ch-contact-right",
           { x: 30 },
-          { x: 0, duration: 0.4, ease: "power2.out" },
+          { x: 0, duration: 0.6, ease: "power2.out" },
           "<"
         )
         .fromTo(
           ".ch-contact-left",
           { x: -30 },
-          { x: 0, duration: 0.4, ease: "power2.out" },
+          { x: 0, duration: 0.6, ease: "power2.out" },
+          "<"
+        )
+        .fromTo(
+          ".ch-contact-mobile",
+          { y: 30, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" },
           "<"
         );
     }, containerRef);
@@ -877,13 +883,13 @@ export default function ImageSequenceHero() {
               <div className="mt-5 border-t border-white/10 pt-5">
                 <span className="font-mono text-3xl font-light text-[#5E606B]">01</span>
                 <h3 className="mt-1 font-vazirmatn text-2xl font-bold text-[#F5F5F2]">
-                  داشبورد مدیریت فروشگاه
+                  فروشگاه فول‌استک
                 </h3>
                 <p className="font-mono text-[11px] tracking-wider text-[#FF8A4C] mt-1">
-                  React / Redux Toolkit / Charts
+                  React / Node.js / MongoDB / Express
                 </p>
                 <p className="mt-3 font-vazirmatn text-xs leading-6 text-[#A6A7B0]">
-                  پنل مدیریتی کنترل سفارش‌ها، تحلیل درآمد و رفتار کاربران با تمرکز روی خوانایی داده و لود سریع.
+                  پلتفرم کامل فروشگاهی با پنل مدیریت کالاها، سبد خرید، سفارش‌ها، احراز هویت و سئو پیشرفته.
                 </p>
 
                 <div className="mt-5 flex items-center gap-5 font-vazirmatn text-xs">
@@ -895,7 +901,7 @@ export default function ImageSequenceHero() {
                     <FaArrowLeft className="text-[10px] text-[#FF8A4C]" />
                   </Link>
                   <a
-                    href="https://github.com/yousefFHB/dashboard-react-redux"
+                    href="https://github.com/yousefFHB/fullstack-e-commerce-app"
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 text-[#5E606B] hover:text-[#F5F5F2] transition"
@@ -915,13 +921,13 @@ export default function ImageSequenceHero() {
               <div className="border-r border-white/10 pr-6">
                 <span className="font-mono text-3xl font-light text-[#5E606B]">02</span>
                 <h3 className="mt-1 font-vazirmatn text-xl font-bold text-[#F5F5F2]">
-                  پلتفرم آزمون آنلاین
+                  پیام‌رسان بلادرنگ
                 </h3>
                 <p className="font-mono text-[11px] tracking-wider text-[#FF8A4C] mt-1">
-                  Next.js / Framer Motion / Auth
+                  Socket.IO / React / Redux / Docker
                 </p>
                 <p className="mt-3 font-vazirmatn text-xs leading-6 text-[#A6A7B0]">
-                  سامانه ساخت و برگزاری آزمون با معماری دوزبانه و تجربه کاربری روان.
+                  چت سریع با احراز هویت OTP، پیش‌نمایش مدیا، حذف دوطرفه پیام‌ها و تم‌های متنوع.
                 </p>
 
                 <div className="mt-6 pt-5 border-t border-white/10">
@@ -929,7 +935,7 @@ export default function ImageSequenceHero() {
                     href="/project"
                     className="inline-flex items-center gap-2 font-vazirmatn text-xs font-semibold text-[#FF8A4C] hover:text-[#F5F5F2] transition"
                   >
-                    <span>مشاهده تمام ۶ پروژه</span>
+                    <span>مشاهده پروژه‌ها</span>
                     <FaArrowLeft className="text-[10px]" />
                   </Link>
                 </div>
@@ -946,11 +952,11 @@ export default function ImageSequenceHero() {
               <div className="mt-4">
                 <span className="font-mono text-xs text-[#FF8A4C]">01</span>
                 <h3 className="font-vazirmatn text-2xl font-bold text-[#F5F5F2]">
-                  داشبورد مدیریت فروشگاه
+                  فروشگاه فول‌استک
                 </h3>
-                <p className="font-mono text-[10px] text-[#5E606B]">React / Redux / Charts</p>
+                <p className="font-mono text-[10px] text-[#5E606B]">React / Node.js / MongoDB</p>
                 <p className="mt-2 font-vazirmatn text-xs leading-6 text-[#A6A7B0]">
-                  پنل مدیریتی کنترل سفارش‌ها و تحلیل داده با سرعت و پرفورمنس بالا.
+                  پلتفرم فروشگاهی مقیاس‌پذیر با پنل مدیریت، سبد خرید و احراز هویت.
                 </p>
                 <div className="mt-3">
                   <Link href="/project" className="text-[#FF8A4C] font-vazirmatn text-xs font-medium">
@@ -1056,12 +1062,11 @@ export default function ImageSequenceHero() {
           </div>
 
           {/* ═══════════════════════════════════════════════════════════ */}
-          {/* ─── CHAPTER 06: CONTACT (91% - 100%) ────────────────────── */}
+          {/* ─── CHAPTER 06: CONTACT (83% - 100%) ────────────────────── */}
           {/* ═══════════════════════════════════════════════════════════ */}
           <div
             className="chapter-contact-group pointer-events-none absolute inset-0 z-20 grid grid-cols-1 items-end px-6 pb-12 md:grid-cols-[1fr_auto] md:items-center md:px-10 md:pb-0 lg:grid-cols-[minmax(180px,1fr)_minmax(420px,760px)_minmax(180px,1fr)] lg:gap-8 lg:px-16 xl:px-24"
             dir="rtl"
-            style={{ opacity: 0 }}
           >
             {/* RIGHT COLUMN: Main Call */}
             <div className="ch-contact-right pointer-events-auto hidden lg:block max-w-[420px]">

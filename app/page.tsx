@@ -5,7 +5,7 @@ const jsonLd = {
   "@type": "Person",
   name: "یوسف فرح بخش",
   alternateName: "Yousef Farahbakhsh",
-  url: "https://youseffarahbakhsh.com",
+  url: "https://yousef-fhb.ir",
   jobTitle: "توسعه‌دهنده فول استک (Full-Stack Developer)",
   sameAs: [
     "https://github.com/yousefFHB",

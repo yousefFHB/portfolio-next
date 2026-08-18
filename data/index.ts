@@ -1,12 +1,15 @@
 import { FaMobileScreenButton, FaPaintbrush, FaRocket, FaCode, FaLayerGroup, FaWandMagicSparkles } from "react-icons/fa6";
 import { FaEnvelope, FaGithub, FaLinkedinIn, FaLocationDot, FaPhone, FaTelegram, FaCircleCheck } from 'react-icons/fa6';
-import DashboardImage from "../public/images/Dashboard.png";
+import FullstackEcommerceImage from "../public/images/Immersive.png";
 import QuizImage from "../public/images/Quiz.png";
 import Heart from "../public/images/Heart.png";
 import cart from "../public/images/cart.png";
+import ChatImage from "../public/images/Chat.png";
+import DashboardImage from "../public/images/Dashboard.png";
 import porsche from "../public/images/Porsche.png";
 import bs from "../public/images/BootsTrap.png";
-import b5Img from "../public/b5.webp"
+import b5Img from "../public/b5.webp";
+
 
 export const skills = [
   'React',
@@ -60,163 +63,55 @@ export const navItems = [
 export const projects = [
   {
     id: 1,
-    title: 'داشبورد مدیریت فروشگاه',
-    category: 'React Dashboard',
-    slug: 'store-dashboard',
+    title: "فروشگاه فول‌استک",
+    category: "Full-Stack E-commerce",
+    slug: "fullstack-e-commerce-app",
     description:
-      'یک پنل مدیریتی مدرن برای کنترل سفارش‌ها، موجودی، گزارش فروش و رفتار کاربران با تمرکز روی سرعت، خوانایی دیتا و تجربه کاربری روان.',
-    stack: ['React', 'Redux Toolkit', 'Tailwind CSS', 'Chart UI', 'Layout', 'Router'],
-    highlights: [
-      'طراحی ماژولار برای ویجت‌ها، جدول‌ها و کارت‌های آماری',
-      'حالت‌های تعاملی برای فیلتر، جستجو و مدیریت وضعیت سفارش',
-      'رابط واکنش‌گرا برای دسکتاپ، تبلت و موبایل',
+      "یک پلتفرم فروشگاهی مدرن و مقیاس‌پذیر با معماری فول‌استک، شامل وب‌سایت مشتری‌محور و پنل مدیریتی پیشرفته برای مدیریت کالاها، سفارش‌ها، کاربران و تراکنش‌های مالی با رعایت کامل اصول سئو و پرفورمنس.",
+    stack: [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Mongoose",
+      "JWT",
+      "Multer",
     ],
-    accent: 'from-sky-500 via-blue-600 to-indigo-900',
-    status: 'آماده انتشار',
-    previewLabel: 'Analytics + Orders + Revenue',
-    liveLink: '',
-    repoLink: 'https://github.com/yousefFHB/dashboard-react-redux',
-    image: DashboardImage,
-
-  },
-  {
-    id: 2,
-    title: 'برگزاری آزمون ',
-    category: 'Quiz App',
-    slug: 'quiz-app',
-    description:
-      'وب اپ برای برگزاری ازمون با قابلیت ساخت ازمون مدنظر برای کاربران دیگر همراه با لاگین', stack: ['Next.js', 'Tailwind CSS', 'Framer Motion', 'Responsive UI', 'Auth'],
     highlights: [
-      'در دسترس برای دو زبان فارسی و انگلیسی / همچنین آماده برای ساخت ازمون در هر دو زبان',
-      'طراحی سکشن های متفاوت برای ساخت ازمون / شرکت در آزمون و دیدن ازمون ها',
-      'استفاده از motion برای ایجاد حس زنده بدون شلوغی',
+      "احراز هویت دومرحله‌ای و کنترل سطوح دسترسی (کاربران و پنل ادمین)",
+      "مدیریت محصولات، دسته‌بندی‌ها، برندها، واریانت‌های کالا و کنترل موجودی انبار",
+      "سیستم سبد خرید هوشمند، تسویه‌حساب و اتصال به درگاه پرداخت",
+      "پنل ادمین جامع برای تحلیل فروش، مدیریت سفارش‌ها، کاربران و گزارش‌گیری",
+      "معماری بهینه SEO شامل متادیتاهای داینامیک، Sitemap و Robots.txt",
+      "سیستم آپلود و مدیریت فایل‌ها و تصاویر با Multer و مستندسازی Swagger",
     ],
-    accent: 'from-amber-400 via-orange-500 to-slate-950',
-    status: 'مناسب برای دمو',
-    previewLabel: 'Quiz + Features + Creating',
-    liveLink: '',
-    repoLink: 'https://github.com/yousefFHB/React-Quiz-App',
-    image: QuizImage,
-
-  },
-  {
-    id: 3,
-    title: 'پیش بینی وضعیت بیمار حمله قلبی',
-    category: 'ML Heart Disease Prediction',
-    slug: 'heart-disease-prediction',
-    description:
-      'یک پروژه دانشگاهی برمبنای پایتون جاوا اسکریپت برای که براساس داده های بیماران مختلف ، احتمال حمله قلبی آنهارا بررسی میکند',
-    stack: ['Python', 'Html', 'JavaScript', ' CSS'],
-    highlights: [
-      'پیش بینی براساس داده های ورودی',
-      'تحلیل داده ها بکمک پایتون',
-      'طراحی ظاهری ساده برای تجربه بهتر کاربر',
-    ],
-    accent: 'from-slate-500 via-indigo-500 to-slate-950',
-    status: 'قابل توسعه',
-    previewLabel: 'Doctors + Slots + Confirm',
-    liveLink: '',
-    repoLink: 'https://github.com/yousefFHB/ML-Heart-Disease-Prediction',
-    image: Heart,
-  },
-  {
-    id: 4,
-    title: 'ویترین محصولات فروشگاهی',
-    category: 'E-commerce UI',
-    slug: 'ecommerce-ui',
-    description:
-      'رابط کاربری یک فروشگاه مدرن با تمرکز روی نمایش محصول، فیلترهای کاربردی، صفحه جزئیات حرفه‌ای و تجربه خریدی که حس برند را منتقل می‌کند.',
-    stack: ['React', 'Router', 'State Management', 'Redux', 'Auth'],
-    highlights: [
-      ' صفحه لیست کالاها و نمایش آنها در سبد خرید، صقحه جزئیات محصولات',
-      'طراحی جزئیات محصول با گالری، ویژگی‌ها و CTA فروش',
-      'پشتیبانی از الگوهای UI مناسب برای رشد کاتالوگ',
-    ],
-    accent: 'from-fuchsia-500 via-violet-600 to-slate-950',
-    status: 'نمونه فرانت‌اند',
-    previewLabel: 'Catalog + Product Page + Cart',
-    liveLink: '',
-    repoLink: 'https://github.com/yousefFHB/Login-Fetch-route',
-    image: cart,
-
-  },
-  {
-    id: 5,
-    title: 'کلون وبسایت پورشه',
-    category: 'Porsche.com clone',
-    slug: 'porsche-clone',
-    description:
-      'بازسازی وبسایت پورشه و طراحی ان با sass ',
-    stack: ['Js', 'Html', 'sass', 'Smooth-animation'],
-    highlights: [
-      'طراحی تمیز برای منو و انیمیشن دار',
-      'استفاده از flex-box / Grid',
-      'تمرکز روی سرعت بارگذاری و خوانایی متن',
-    ],
-    accent: 'from-amber-400 via-orange-500 to-slate-950',
-    status: 'ساختار آماده',
-    previewLabel: 'Clone website',
-    liveLink: '',
-    repoLink: 'https://github.com/yousefFHB/porsche-website-clone',
-    image: porsche,
-
-  },
-  {
-    id: 6,
-    title: 'وبسایت با bootsrap',
-    category: 'Personal Brand',
-    slug: 'bootstrap-website',
-    description:
-      'طراحی وبسایت بکمک bootstrap',
-    stack: ['Bootstrap', 'Js', 'Html', 'Responsiv Ui'],
-    highlights: [
-      'استفاده از کامپوننت های آماده bootsrap',
-      'استفاده از اسلایدر ',
-      'طراحی ریسپانسیو برای سایزی مختلف',
-    ],
-    accent: 'from-slate-500 via-indigo-500 to-slate-950',
-    status: 'قابل شخصی‌سازی',
-    previewLabel: 'Product fetch + Bootstrap',
-    liveLink: '',
-    repoLink: 'https://github.com/yousefFHB/responsive-product-page-bootstrap',
-    image: bs
-  },
-];
-
-
-export const projectShowcase = [
-  {
-    id: 1,
-    title: "داشبورد مدیریت فروشگاه",
-    category: "React Dashboard",
-    slug: "store-dashboard",
-    description:
-      "یک پنل مدیریتی برای کنترل سفارش ها، موجودی، گزارش فروش و رفتار کاربران با تمرکز روی خوانایی داده و تجربه کاربری سریع.",
-    stack: ["React", "Redux Toolkit", "Tailwind CSS", "Chart UI", "Router"],
-    highlights: [
-      "چیدمان ماژولار برای ویجت ها، جدول ها و کارت های آماری",
-      "حالت های تعاملی برای فیلتر، جستجو و مدیریت وضعیت سفارش",
-      "رابط واکنش گرا برای دسکتاپ، تبلت و موبایل",
-    ],
-    accent: "from-sky-400 via-blue-600 to-indigo-950",
+    accent: "from-cyan-400 via-blue-600 to-indigo-950",
     status: "آماده نمایش",
-    previewLabel: "Analytics + Orders + Revenue",
+    previewLabel: "Storefront + Admin + Orders",
     liveLink: "",
-    repoLink: "https://github.com/yousefFHB/dashboard-react-redux",
-    image: DashboardImage,
-    video: "/videos/dashboard.mp4",
+    repoLink: "https://github.com/yousefFHB/fullstack-e-commerce-app",
+    image: FullstackEcommerceImage,
   },
+
   {
     id: 2,
     title: "اپلیکیشن برگزاری آزمون",
     category: "Quiz App",
     slug: "quiz-app",
     description:
-      "وب اپ آزمون با قابلیت ساخت آزمون، شرکت در آزمون و مشاهده نتیجه، همراه با ساختار مناسب برای توسعه چندزبانه.",
-    stack: ["Next.js", "Tailwind CSS", "Framer Motion", "Responsive UI", "Auth"],
+      "وب‌اپ آزمون با قابلیت ساخت آزمون، شرکت در آزمون و مشاهده نتیجه، همراه با ساختار مناسب برای توسعه چندزبانه.",
+    stack: [
+      "Next.js",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Responsive UI",
+      "Auth",
+    ],
     highlights: [
       "آماده برای تجربه فارسی و انگلیسی",
-      "بخش های جداگانه برای ساخت آزمون، شرکت در آزمون و مدیریت آزمون ها",
+      "بخش‌های جداگانه برای ساخت آزمون، شرکت در آزمون و مدیریت آزمون‌ها",
       "استفاده از موشن برای ایجاد حس زنده بدون شلوغی",
     ],
     accent: "from-amber-300 via-orange-500 to-slate-950",
@@ -225,19 +120,19 @@ export const projectShowcase = [
     liveLink: "",
     repoLink: "https://github.com/yousefFHB/React-Quiz-App",
     image: QuizImage,
-    video: "/videos/Quiz.mp4",
   },
+
   {
     id: 3,
-    title: "پیش بینی حمله قلبی",
+    title: "پیش‌بینی حمله قلبی",
     category: "ML Heart Disease Prediction",
     slug: "heart-disease-prediction",
     description:
-      "پروژه دانشگاهی مبتنی بر داده های بیماران برای بررسی احتمال حمله قلبی با تمرکز روی ورودی های ساده و خروجی قابل فهم.",
+      "پروژه دانشگاهی مبتنی بر داده‌های بیماران برای بررسی احتمال حمله قلبی با تمرکز روی ورودی‌های ساده و خروجی قابل فهم.",
     stack: ["Python", "HTML", "JavaScript", "CSS"],
     highlights: [
-      "پیش بینی بر اساس داده های ورودی کاربر",
-      "تحلیل داده ها با کمک Python",
+      "پیش‌بینی بر اساس داده‌های ورودی کاربر",
+      "تحلیل داده‌ها با کمک Python",
       "طراحی ظاهری ساده برای تجربه بهتر کاربر",
     ],
     accent: "from-rose-400 via-red-500 to-slate-950",
@@ -246,70 +141,236 @@ export const projectShowcase = [
     liveLink: "",
     repoLink: "https://github.com/yousefFHB/ML-Heart-Disease-Prediction",
     image: Heart,
-    video: "/videos/Heart.mp4",
   },
+
   {
     id: 4,
-    title: "ویترین فروشگاهی",
-    category: "E-commerce UI",
-    slug: "ecommerce-ui",
+    title: "مدیریت اشتراک‌ها",
+    category: "React Native App",
+    slug: "subscription-tracker",
     description:
-      "رابط کاربری فروشگاه مدرن با تمرکز روی نمایش محصول، فیلترهای کاربردی، صفحه جزئیات حرفه ای و تجربه خرید روان.",
-    stack: ["React", "Router", "State Management", "Redux", "Auth"],
-    highlights: [
-      "صفحه لیست کالاها، سبد خرید و جزئیات محصول",
-      "طراحی جزئیات محصول با گالری، ویژگی ها و CTA فروش",
-      "الگوهای UI مناسب برای رشد کاتالوگ",
+      "یک اپلیکیشن موبایل مدرن برای مدیریت اشتراک‌ها، محاسبه هزینه ماهانه و بررسی الگوی هزینه‌ها با تمرکز روی تجربه کاربری ساده و تحلیل بصری داده‌ها.",
+    stack: [
+      "React Native",
+      "Expo",
+      "Expo Router",
+      "NativeWind",
+      "Zustand",
+      "Clerk",
+      "Reanimated",
+      "Gifted Charts",
     ],
-    accent: "from-fuchsia-400 via-violet-600 to-slate-950",
-    status: "نمونه فرانت اند",
-    previewLabel: "Catalog + Product Page + Cart",
+    highlights: [
+      "داشبورد برای مشاهده هزینه ماهانه و تمدیدهای پیش‌رو",
+      "افزودن و مدیریت سرویس‌های اشتراکی مختلف",
+      "نمایش تحلیل هزینه‌ها با نمودارهای تعاملی",
+      "احراز هویت امن با Clerk و مسیرهای محافظت‌شده",
+      "طراحی واکنش‌گرا و مدرن با NativeWind",
+      "استفاده از Reanimated و LayoutAnimation برای تعاملات روان",
+      "مدیریت وضعیت سراسری با Zustand",
+    ],
+    accent: "from-emerald-400 via-teal-500 to-slate-950",
+    status: "آماده نمایش",
+    previewLabel: "Subscriptions + Analytics + Auth",
     liveLink: "",
-    repoLink: "https://github.com/yousefFHB/Login-Fetch-route",
-    image: cart,
-    video: "/videos/Cart.mp4",
+    repoLink: "https://github.com/yousefFHB/react-native-app",
+    image: '',
+    video: "/videos/native.webm",
   },
+
   {
     id: 5,
-    title: "کلون وب سایت پورشه",
-    category: "Porsche.com Clone",
-    slug: "porsche-clone",
+    title: "پیام‌رسان بلادرنگ",
+    category: "Full-Stack Real-Time Chat",
+    slug: "fullstack-chat",
     description:
-      "بازسازی تجربه بصری وب سایت پورشه با تمرکز روی ترکیب بندی تمیز، انیمیشن های نرم و ساختار Sass.",
-    stack: ["JavaScript", "HTML", "Sass", "Smooth Animation"],
-    highlights: [
-      "طراحی تمیز برای منو و بخش های معرفی",
-      "استفاده از Flexbox و Grid",
-      "تمرکز روی سرعت بارگذاری و خوانایی متن",
+      "پلتفرم چت و پیام‌رسانی بلادرنگ با معماری سریع و کم‌تاخیر مبتنی بر Socket.IO، همراه با احراز هویت چندمرحله‌ای OTP، رابط کاربری شیشه‌ای مدرن (Glassmorphism)، پیش‌نمایش رسانه‌ها با Lightbox و حذف لحظه‌ای پیام‌ها.",
+    stack: [
+      "React 18",
+      "Vite",
+      "Tailwind CSS",
+      "Redux Toolkit",
+      "Zustand",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Socket.IO",
+      "Docker",
     ],
-    accent: "from-zinc-200 via-red-500 to-slate-950",
-    status: "ساختار آماده",
-    previewLabel: "Clone Website",
+    highlights: [
+      "پیام‌رسانی بلادرنگ دوطرفه با Socket.IO و نمایش وضعیت آنلاین/آفلاین لحظه‌ای",
+      "احراز هویت چندمرحله‌ای با شماره موبایل و کد یکبار مصرف (OTP) و رزرو نام کاربری",
+      "پشتیبانی از چت خصوصی و گروهی همراه با جستجوی یکپارچه مخاطبین و گفتگوها",
+      "کارت‌های ضمیمه رسانه با مودال Lightbox تمام‌صفحه و دانلود مستقیم",
+      "حذف دوطرفه لحظه‌ای پیام‌ها برای فرستنده و گیرنده",
+      "موتور تم پیشرفته با ۱۰+ پالت رنگی اختصاصی و پشتیبانی از تم تاریک/روشن",
+      "استقرار آسان و کانتینریزه شده با Docker و Docker Compose",
+    ],
+    accent: "from-violet-400 via-indigo-600 to-slate-950",
+    status: "آماده نمایش",
+    previewLabel: "Real-Time Chat + Socket.IO + Media",
     liveLink: "",
-    repoLink: "https://github.com/yousefFHB/porsche-website-clone",
-    image: porsche,
-    video: "/videos/Porsche.mp4",
+    repoLink: "https://github.com/yousefFHB/Full-stack-chat",
+    image: ChatImage,
   },
+];
+
+export const projectShowcase = [
   {
-    id: 6,
-    title: "وب سایت Bootstrap",
-    category: "Bootstrap Website",
-    slug: "bootstrap-website",
+    id: 1,
+    title: "فروشگاه فول‌استک",
+    category: "Full-Stack E-commerce",
+    slug: "fullstack-e-commerce-app",
     description:
-      "طراحی صفحه واکنش گرا با Bootstrap برای تمرین چیدمان، کامپوننت های آماده و نمایش محصول.",
-    stack: ["Bootstrap", "JavaScript", "HTML", "Responsive UI"],
-    highlights: [
-      "استفاده از کامپوننت های آماده Bootstrap",
-      "پیاده سازی اسلایدر و بخش های محتوایی",
-      "طراحی واکنش گرا برای سایزهای مختلف",
+      "یک پلتفرم فروشگاهی مدرن و مقیاس‌پذیر با معماری فول‌استک، شامل وب‌سایت مشتری‌محور و پنل مدیریتی پیشرفته برای مدیریت کالاها، سفارش‌ها، کاربران و تراکنش‌های مالی با رعایت کامل اصول سئو و پرفورمنس.",
+    stack: [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Mongoose",
+      "JWT",
+      "Multer",
     ],
-    accent: "from-violet-400 via-indigo-500 to-slate-950",
-    status: "قابل شخصی سازی",
-    previewLabel: "Product Fetch + Bootstrap",
+    highlights: [
+      "احراز هویت دومرحله‌ای و کنترل سطوح دسترسی (کاربران و پنل ادمین)",
+      "مدیریت محصولات، دسته‌بندی‌ها، برندها، واریانت‌های کالا و کنترل موجودی انبار",
+      "سیستم سبد خرید هوشمند، تسویه‌حساب و اتصال به درگاه پرداخت",
+      "پنل ادمین جامع برای تحلیل فروش، مدیریت سفارش‌ها، کاربران و گزارش‌گیری",
+      "معماری بهینه SEO شامل متادیتاهای داینامیک، Sitemap و Robots.txt",
+      "سیستم آپلود و مدیریت فایل‌ها و تصاویر با Multer و مستندسازی Swagger",
+    ],
+    accent: "from-cyan-400 via-blue-600 to-indigo-950",
+    status: "آماده نمایش",
+    previewLabel: "Storefront + Admin + Orders",
     liveLink: "",
-    repoLink: "https://github.com/yousefFHB/responsive-product-page-bootstrap",
-    image: bs,
-    video: "",
+    repoLink: "https://github.com/yousefFHB/fullstack-e-commerce-app",
+    image: FullstackEcommerceImage,
+    video: "/videos/full-ecommerce.webm",
+  },
+
+  {
+    id: 2,
+    title: "اپلیکیشن برگزاری آزمون",
+    category: "Quiz App",
+    slug: "quiz-app",
+    description:
+      "وب‌اپ آزمون با قابلیت ساخت آزمون، شرکت در آزمون و مشاهده نتیجه، همراه با ساختار مناسب برای توسعه چندزبانه.",
+    stack: [
+      "Next.js",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Responsive UI",
+      "Auth",
+    ],
+    highlights: [
+      "آماده برای تجربه فارسی و انگلیسی",
+      "بخش‌های جداگانه برای ساخت آزمون، شرکت در آزمون و مدیریت آزمون‌ها",
+      "استفاده از موشن برای ایجاد حس زنده بدون شلوغی",
+    ],
+    accent: "from-amber-300 via-orange-500 to-slate-950",
+    status: "مناسب برای دمو",
+    previewLabel: "Quiz + Features + Creating",
+    liveLink: "",
+    repoLink: "https://github.com/yousefFHB/React-Quiz-App",
+    image: QuizImage,
+    video: "/videos/Quiz.webm",
+  },
+
+  {
+    id: 3,
+    title: "پیش‌بینی حمله قلبی",
+    category: "ML Heart Disease Prediction",
+    slug: "heart-disease-prediction",
+    description:
+      "پروژه دانشگاهی مبتنی بر داده‌های بیماران برای بررسی احتمال حمله قلبی با تمرکز روی ورودی‌های ساده و خروجی قابل فهم.",
+    stack: ["Python", "HTML", "JavaScript", "CSS"],
+    highlights: [
+      "پیش‌بینی بر اساس داده‌های ورودی کاربر",
+      "تحلیل داده‌ها با کمک Python",
+      "طراحی ظاهری ساده برای تجربه بهتر کاربر",
+    ],
+    accent: "from-rose-400 via-red-500 to-slate-950",
+    status: "قابل توسعه",
+    previewLabel: "Prediction + Health + Data",
+    liveLink: "",
+    repoLink: "https://github.com/yousefFHB/ML-Heart-Disease-Prediction",
+    image: Heart,
+    video: "/videos/Heart.webm",
+  },
+
+  {
+    id: 4 ,
+    title: "مدیریت اشتراک‌ها",
+    category: "React Native App",
+    slug: "subscription-tracker",
+    description:
+      "یک اپلیکیشن موبایل مدرن برای مدیریت اشتراک‌ها، محاسبه هزینه ماهانه و بررسی الگوی هزینه‌ها با تمرکز روی تجربه کاربری ساده و تحلیل بصری داده‌ها.",
+    stack: [
+      "React Native",
+      "Expo",
+      "Expo Router",
+      "NativeWind",
+      "Zustand",
+      "Clerk",
+      "Reanimated",
+      "Gifted Charts",
+    ],
+    highlights: [
+      "داشبورد برای مشاهده هزینه ماهانه و تمدیدهای پیش‌رو",
+      "افزودن و مدیریت سرویس‌های اشتراکی مختلف",
+      "نمایش تحلیل هزینه‌ها با نمودارهای تعاملی",
+      "احراز هویت امن با Clerk و مسیرهای محافظت‌شده",
+      "طراحی مدرن و cross-platform با NativeWind",
+      "استفاده از Reanimated و LayoutAnimation برای تعاملات روان",
+      "مدیریت وضعیت سراسری با Zustand",
+    ],
+    accent: "from-emerald-400 via-teal-500 to-slate-950",
+    status: "آماده نمایش",
+    previewLabel: "Subscriptions + Analytics + Auth",
+    liveLink: "",
+    repoLink: "https://github.com/yousefFHB/react-native-app",
+    image: '',
+    video: "/videos/native.webm",
+  },
+
+  {
+    id: 5,
+    title: "پیام‌رسان بلادرنگ",
+    category: "Full-Stack Real-Time Chat",
+    slug: "fullstack-chat",
+    description:
+      "پلتفرم چت و پیام‌رسانی بلادرنگ با معماری سریع و کم‌تاخیر مبتنی بر Socket.IO، همراه با احراز هویت چندمرحله‌ای OTP، رابط کاربری شیشه‌ای مدرن (Glassmorphism)، پیش‌نمایش رسانه‌ها با Lightbox و حذف لحظه‌ای پیام‌ها.",
+    stack: [
+      "React 18",
+      "Vite",
+      "Tailwind CSS",
+      "Redux Toolkit",
+      "Zustand",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Socket.IO",
+      "Docker",
+    ],
+    highlights: [
+      "پیام‌رسانی بلادرنگ دوطرفه با Socket.IO و نمایش وضعیت آنلاین/آفلاین لحظه‌ای",
+      "احراز هویت چندمرحله‌ای با شماره موبایل و کد یکبار مصرف (OTP) و رزرو نام کاربری",
+      "پشتیبانی از چت خصوصی و گروهی همراه با جستجوی یکپارچه مخاطبین و گفتگوها",
+      "کارت‌های ضمیمه رسانه با مودال Lightbox تمام‌صفحه و دانلود مستقیم",
+      "حذف دوطرفه لحظه‌ای پیام‌ها برای فرستنده و گیرنده",
+      "موتور تم پیشرفته با ۱۰+ پالت رنگی اختصاصی و پشتیبانی از تم تاریک/روشن",
+      "استقرار آسان و کانتینریزه شده با Docker و Docker Compose",
+    ],
+    accent: "from-violet-400 via-indigo-600 to-slate-950",
+    status: "آماده نمایش",
+    previewLabel: "Real-Time Chat + Socket.IO + Media",
+    liveLink: "",
+    repoLink: "https://github.com/yousefFHB/Full-stack-chat",
+    image: ChatImage,
+    video: "/videos/fell-chatapp.webm",
   },
 ];
 
@@ -332,7 +393,7 @@ const strengths = [
 ];
 
 const quickStats = [
-  { value: '6', label: 'نمونه پروژه' },
+  { value: '10', label: 'نمونه پروژه' },
   { value: '100%', label: 'رویکرد واکنش‌گرا' },
   { value: 'UI + UX', label: 'تمرکز اصلی پروژه‌ها' },
 ];
@@ -453,38 +514,6 @@ export const aboutGridItems = [
 //   },
 // ];
 
-export const testimonials = [
-  {
-    quote:
-      "Collaborating with Adrian was an absolute pleasure. His professionalism, promptness, and dedication to delivering exceptional results were evident throughout our project. Adrian's enthusiasm for every facet of development truly stands out. If you're seeking to elevate your website and elevate your brand, Adrian is the ideal partner.",
-    name: "Michael Johnson",
-    title: "Director of AlphaStream Technologies",
-  },
-  {
-    quote:
-      "Collaborating with Adrian was an absolute pleasure. His professionalism, promptness, and dedication to delivering exceptional results were evident throughout our project. Adrian's enthusiasm for every facet of development truly stands out. If you're seeking to elevate your website and elevate your brand, Adrian is the ideal partner.",
-    name: "Michael Johnson",
-    title: "Director of AlphaStream Technologies",
-  },
-  {
-    quote:
-      "Collaborating with Adrian was an absolute pleasure. His professionalism, promptness, and dedication to delivering exceptional results were evident throughout our project. Adrian's enthusiasm for every facet of development truly stands out. If you're seeking to elevate your website and elevate your brand, Adrian is the ideal partner.",
-    name: "Michael Johnson",
-    title: "Director of AlphaStream Technologies",
-  },
-  {
-    quote:
-      "Collaborating with Adrian was an absolute pleasure. His professionalism, promptness, and dedication to delivering exceptional results were evident throughout our project. Adrian's enthusiasm for every facet of development truly stands out. If you're seeking to elevate your website and elevate your brand, Adrian is the ideal partner.",
-    name: "Michael Johnson",
-    title: "Director of AlphaStream Technologies",
-  },
-  {
-    quote:
-      "Collaborating with Adrian was an absolute pleasure. His professionalism, promptness, and dedication to delivering exceptional results were evident throughout our project. Adrian's enthusiasm for every facet of development truly stands out. If you're seeking to elevate your website and elevate your brand, Adrian is the ideal partner.",
-    name: "Michael Johnson",
-    title: "Director of AlphaStream Technologies",
-  },
-];
 
 export const companies = [
   {
