@@ -65,21 +65,23 @@ export const FloatingNav = ({
       }
       aria-label="پروژه در گیت‌هاب (GitHub)"
       className="
-        group flex cursor-pointer items-center justify-center gap-2
-        rounded-xl
-        border border-orange-400/60
+        group flex cursor-pointer items-center justify-center gap-1.5
+        rounded-lg
+        border border-white/15
         bg-dark-orange
-        px-4 py-2.5
-        text-[1.05em] font-bold text-white
-        shadow-sm
-        transition-all duration-300
-        hover:-translate-y-0.5
-        hover:bg-orange-700
-        hover:shadow-lg
+        px-3.5 py-2
+        text-sm font-medium text-white
+        transition-colors duration-200
+        hover:bg-[#a81e00]
+        focus-visible:outline-none
+        focus-visible:ring-2
+        focus-visible:ring-white/50
+        focus-visible:ring-offset-2
+        focus-visible:ring-offset-[#000233]
       "
     >
-      <CgGitFork className="text-white transition-transform duration-300 group-hover:rotate-12" />
-      <AiFillStar className="text-white transition-transform duration-300 group-hover:scale-110" />
+      <CgGitFork className="text-[16px] text-white transition-transform duration-200 group-hover:rotate-12" />
+      <AiFillStar className="text-[15px] text-white transition-transform duration-200 group-hover:scale-105" />
     </button>
   );
 
@@ -102,9 +104,8 @@ export const FloatingNav = ({
           displaySocials={true}
           colors={[
             "#000233",
+            "#001B44",
             "#002F49",
-            "#934cce5e",
-            "#a24dd386",
           ]}
           menuButtonColor={isAboutPage ? "#000233" : "#ffffff"}
           openMenuButtonColor="#000000"
@@ -125,38 +126,38 @@ export const FloatingNav = ({
             duration: 0.25,
             ease: "easeOut",
           }}
-          className={cn(
-            `
-            fixed
-            inset-x-4
-            top-5
-            z-[5000]
-            mx-auto
+        className={cn(
+          `
+          fixed
+          inset-x-4
+          top-4
+          z-[5000]
+          mx-auto
 
-            hidden
-            items-center
+          hidden
+          w-auto
+          max-w-4xl
+          items-center
 
-            rounded-2xl
+          rounded-xl
 
-            backdrop-blur-xl
+          backdrop-blur-xl
 
-            md:top-8
-            md:flex
-            md:min-w-[70vw]
-            md:max-w-4/5
-            md:px-6
-            md:py-3
+          md:inset-x-6
+          md:top-6
+          md:flex
+          md:px-5
+          md:py-2.5
 
-            lg:min-w-fit
-            lg:px-8
-            transition-colors
-            duration-300
-          `,
-            isAboutPage
-              ? "border border-white/15 bg-[#000233]/75 shadow-[0px_10px_35px_rgba(0,2,51,0.35)]"
-              : "border border-white/10 bg-white/[0.08] shadow-[0px_8px_30px_rgba(0,0,0,0.12)]",
-            className
-          )}
+          lg:px-6
+          transition-colors
+          duration-200
+        `,
+          isAboutPage
+            ? "border border-white/15 bg-[#000233]/90 shadow-[0_8px_24px_rgba(0,2,51,0.28)]"
+            : "border border-white/10 bg-[#050817]/70 shadow-[0_6px_20px_rgba(0,0,0,0.2)]",
+          className
+        )}
         >
           <div
             dir="rtl"
@@ -180,24 +181,20 @@ export const FloatingNav = ({
                 <Image
                   src="/Logo.webp"
                   alt="لوگوی یوسف فرح بخش"
-                  width={120}
-                  height={120}
+                  width={96}
+                  height={96}
                   priority
                   className="
-                    h-11
+                    h-9
                     w-auto
                     object-contain
 
-                    brightness-110
+                    transition-opacity
+                    duration-200
 
-                    transition-all
-                    duration-300
+                    group-hover:opacity-85
 
-                    group-hover:scale-110
-                    group-hover:brightness-125
-
-                    sm:h-12
-                    md:h-14
+                    md:h-10
                   "
                 />
               </Link>
@@ -217,69 +214,78 @@ export const FloatingNav = ({
                 md:flex
               "
             >
-              {navItems.map((navItem, idx) => (
-                <Link
-                  key={`${navItem.link}-${idx}`}
-                  href={navItem.link}
-                  className="
-                    group
-                    relative
-                    flex
-                    items-center
-                    gap-1.5
+              {navItems.map((navItem, idx) => {
+                const isActive =
+                  navItem.link === "/"
+                    ? pathname === "/"
+                    : pathname === navItem.link ||
+                      pathname?.startsWith(`${navItem.link}/`);
+                return (
+                  <Link
+                    key={`${navItem.link}-${idx}`}
+                    href={navItem.link}
+                    aria-current={isActive ? "page" : undefined}
+                    className={cn(
+                      `
+                      group
+                      relative
+                      flex
+                      items-center
+                      gap-1.5
+                      rounded-md
+                      px-1
+                      py-1
 
-                    whitespace-nowrap
+                      whitespace-nowrap
 
-                    text-neutral-200
-                    transition-colors
-                    duration-300
+                      transition-colors
+                      duration-200
 
-                    hover:text-white
-                  "
-                >
-                  <span
-                    className="
-                      font-vazirmatn
-                      text-sm
-                      font-medium
-                    "
+                      focus-visible:outline-none
+                      focus-visible:ring-2
+                      focus-visible:ring-white/40
+                    `,
+                      isActive
+                        ? "text-white"
+                        : "text-neutral-300 hover:text-white"
+                    )}
                   >
-                    {navItem.name}
-                  </span>
-
-                  {navItem.icon && (
-                    <span
-                      className="
-                        transition-transform
-                        duration-300
-                        group-hover:-translate-y-0.5
-                      "
-                    >
-                      {navItem.icon}
+                    <span className="font-vazirmatn text-sm font-medium">
+                      {navItem.name}
                     </span>
-                  )}
 
-                  {/* Hover underline */}
-                  <span
-                    className="
-                      absolute
-                      -bottom-1
-                      right-0
+                    {navItem.icon && (
+                      <span
+                        className={cn(
+                          "transition-transform duration-200 group-hover:-translate-y-0.5",
+                          isActive ? "opacity-100" : "opacity-75 group-hover:opacity-100"
+                        )}
+                      >
+                        {navItem.icon}
+                      </span>
+                    )}
 
-                      h-[2px]
-                      w-0
+                    {/* Active / Hover underline */}
+                    <span
+                      className={cn(
+                        `
+                        absolute
+                        -bottom-0.5
+                        right-0
 
-                      rounded-full
-                      bg-white
+                        h-px
 
-                      transition-all
-                      duration-300
+                        bg-white
 
-                      group-hover:w-full
-                    "
-                  />
-                </Link>
-              ))}
+                        transition-all
+                        duration-200
+                      `,
+                        isActive ? "w-full opacity-90" : "w-0 opacity-60 group-hover:w-full"
+                      )}
+                    />
+                  </Link>
+                );
+              })}
             </nav>
 
             {/* =========================

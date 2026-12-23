@@ -25,8 +25,20 @@
 *.zip
 
 # misc
-.DS_Store   
+.DS_Store
 *.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.jks
+id_rsa*
+id_ed25519*
+credentials*.json
+*.sql
+*.bak
+*.tar.gz
+*.tgz
 
 # debug
 npm-debug.log*
@@ -36,6 +48,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel

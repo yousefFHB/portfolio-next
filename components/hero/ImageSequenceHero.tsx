@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
+import Preloader from "./Preloader";
+import styles from "./ImageSequenceHero.module.css";
 import {
   FaArrowLeft,
   FaArrowUpRightFromSquare,
@@ -11,8 +12,6 @@ import {
   FaLinkedinIn,
   FaTelegram,
 } from "react-icons/fa6";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const FRAME_COUNT = 306;
 const FRAME_PATH = "/frames/frame_";
@@ -104,8 +103,10 @@ export default function ImageSequenceHero() {
   const canvasSizeRef = useRef({ width: 0, height: 0, dpr: 1 });
   const imagesRef = useRef<(HTMLImageElement | null)[]>([]);
   const currentFrameRef = useRef(0);
-  const activeChapterRef = useRef(0);
   const rafRef = useRef<number | null>(null);
+  const decodingRef = useRef<HTMLImageElement | null>(null);
+  const lastDrawnRef = useRef<HTMLImageElement | null>(null);
+  const activeChapterRef = useRef(0);
 
   const [loadProgress, setLoadProgress] = useState(0);
   const [isLoaded, setIsLoaded] = useState(false);
@@ -125,7 +126,8 @@ export default function ImageSequenceHero() {
 
     const targetW = Math.round(width * dpr);
     const targetH = Math.round(height * dpr);
-    if (canvas.width !== targetW || canvas.height !== targetH) {
+    const resized = canvas.width !== targetW || canvas.height !== targetH;
+    if (resized) {
       canvas.width = targetW;
       canvas.height = targetH;
     }
@@ -133,6 +135,7 @@ export default function ImageSequenceHero() {
     if (!ctxRef.current) {
       ctxRef.current = canvas.getContext("2d", { alpha: false });
     }
+    return resized;
   }, []);
 
   // Find the requested frame or the nearest already-loaded fallback frame
@@ -156,70 +159,47 @@ export default function ImageSequenceHero() {
     return null;
   }, []);
 
-  // Draw frame to canvas maintaining cover mode aspect ratio
-  const drawFrame = useCallback(
-    (frameIndex: number) => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
+  // Cover the viewport with the most recently decoded frame.
+  const drawFrame = useCallback((image: HTMLImageElement) => {
+    const ctx = ctxRef.current;
+    const { width, height, dpr } = canvasSizeRef.current;
+    if (!ctx || !width || !height) return;
 
-      let ctx = ctxRef.current;
-      if (!ctx) {
-        ctx = canvas.getContext("2d", { alpha: false });
-        ctxRef.current = ctx;
+    const fit = Math.max(width / image.naturalWidth, height / image.naturalHeight);
+    const drawWidth = image.naturalWidth * fit;
+    const drawHeight = image.naturalHeight * fit;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.drawImage(image, (width - drawWidth) / 2, (height - drawHeight) / 2, drawWidth, drawHeight);
+    lastDrawnRef.current = image;
+  }, []);
+
+  const scheduleDraw = useCallback(function queueDraw() {
+    if (rafRef.current !== null || decodingRef.current) return;
+
+    rafRef.current = window.requestAnimationFrame(async () => {
+      rafRef.current = null;
+      const image = getReadyImage(currentFrameRef.current);
+      if (!image || image === lastDrawnRef.current) return;
+
+      // Keep at most one decode in flight while the scroll target changes.
+      decodingRef.current = image;
+      try {
+        await image.decode();
+        if (decodingRef.current === image) drawFrame(image);
+      } catch {
+        // Keep the previous frame visible if decoding fails.
+      } finally {
+        if (decodingRef.current === image) {
+          decodingRef.current = null;
+          if (getReadyImage(currentFrameRef.current) !== image) queueDraw();
+        }
       }
-      if (!ctx) return;
+    });
+  }, [drawFrame, getReadyImage]);
 
-      const img = getReadyImage(frameIndex);
-      if (!img) return;
-
-      const { width, height } = canvasSizeRef.current;
-      if (width === 0 || height === 0) {
-        updateCanvasSize();
-      }
-      const drawW = canvasSizeRef.current.width;
-      const drawH = canvasSizeRef.current.height;
-      const scale = canvasSizeRef.current.dpr;
-
-      const imgRatio = img.naturalWidth / img.naturalHeight;
-      const canvasRatio = drawW / drawH;
-
-      let drawWidth: number;
-      let drawHeight: number;
-      let offsetX: number;
-      let offsetY: number;
-
-      if (imgRatio > canvasRatio) {
-        drawHeight = drawH;
-        drawWidth = drawH * imgRatio;
-        offsetX = (drawW - drawWidth) / 2;
-        offsetY = 0;
-      } else {
-        drawWidth = drawW;
-        drawHeight = drawW / imgRatio;
-        offsetX = 0;
-        offsetY = (drawH - drawHeight) / 2;
-      }
-
-      ctx.setTransform(scale, 0, 0, scale, 0, 0);
-      ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
-    },
-    [getReadyImage, updateCanvasSize]
-  );
-
-  // Schedule canvas redraw on the next animation frame
-  const scheduleDraw = useCallback(
-    (frameIndex: number) => {
-      if (rafRef.current !== null) return;
-      rafRef.current = window.requestAnimationFrame(() => {
-        rafRef.current = null;
-        drawFrame(frameIndex);
-      });
-    },
-    [drawFrame]
-  );
-
-  // Progressively preload frames: unlock after the first batch, then stream
-  // keyframes followed by remaining frames with bounded concurrency.
+  // Show the sequence as soon as a frame is available, then stream the rest
+  // with bounded concurrency.
   useEffect(() => {
     let cancelled = false;
     let initialLoaded = 0;
@@ -263,22 +243,22 @@ export default function ImageSequenceHero() {
           img.onerror = null;
           inFlight--;
 
-          if (frameIdx < INITIAL_PRELOAD_COUNT) {
+          if (!readyTriggered && frameIdx < INITIAL_PRELOAD_COUNT) {
             initialLoaded++;
-            if (!readyTriggered) {
+            if (img.naturalWidth > 0 || initialLoaded === INITIAL_PRELOAD_COUNT) {
+              readyTriggered = true;
+              setLoadProgress(100);
+              setIsLoaded(true);
+            } else {
               const pct = Math.round((initialLoaded / INITIAL_PRELOAD_COUNT) * 100);
               if (pct !== lastReportedPct) {
                 lastReportedPct = pct;
                 setLoadProgress(pct);
               }
-              if (initialLoaded >= INITIAL_PRELOAD_COUNT) {
-                readyTriggered = true;
-                setIsLoaded(true);
-              }
             }
-          } else if (frameIdx === currentFrameRef.current) {
-            scheduleDraw(frameIdx);
           }
+
+          if (img.naturalWidth > 0) scheduleDraw();
 
           pump();
         };
@@ -304,388 +284,112 @@ export default function ImageSequenceHero() {
           img.onerror = null;
         }
       }
+      decodingRef.current = null;
+      lastDrawnRef.current = null;
       imagesRef.current = [];
     };
   }, [scheduleDraw]);
 
-  // Orchestrate GSAP Editorial Transitions
   useEffect(() => {
-    if (!isLoaded || !containerRef.current || !canvasRef.current) return;
+    const container = containerRef.current;
+    const canvas = canvasRef.current;
+    if (!container || !canvas) return;
+
+    let scrollFrame: number | null = null;
+    let handoff: gsap.core.Timeline | undefined;
+    const clampProgress = gsap.utils.clamp(0, 1);
+
+    const syncScroll = () => {
+      scrollFrame = null;
+      const { top, height } = container.getBoundingClientRect();
+      const stageHeight = canvasSizeRef.current.height;
+      const releasePoint = height - stageHeight;
+      const handoffStart = releasePoint - stageHeight * 0.16;
+      const progress = clampProgress(-top / Math.max(1, handoffStart));
+      const percent = Math.round(progress * 100);
+      const chapterIndex = chapters.findIndex(
+        ({ range }) => percent >= range[0] && percent <= range[1]
+      );
+
+      if (chapterIndex !== activeChapterRef.current) {
+        activeChapterRef.current = chapterIndex;
+        setActiveChapter(chapterIndex);
+      }
+
+      const nextFrame = Math.floor(progress * (FRAME_COUNT - 1));
+      if (nextFrame !== currentFrameRef.current) {
+        currentFrameRef.current = nextFrame;
+        scheduleDraw();
+      }
+
+      // Let the final frame settle into navy as the sticky viewport releases.
+      handoff?.progress(clampProgress((-top - handoffStart) / Math.max(1, stageHeight * 0.5)));
+    };
+
+    const requestScrollSync = () => {
+      if (scrollFrame === null) scrollFrame = window.requestAnimationFrame(syncScroll);
+    };
+
+    const motion = gsap.matchMedia(container);
+    motion.add("(prefers-reduced-motion: no-preference)", () => {
+      handoff = gsap.timeline({ paused: true })
+        .to("[data-sequence-veil]", { opacity: 1, duration: 1, ease: "sine.inOut" })
+        .to("[data-sequence-signoff]", { opacity: 0, y: -10, duration: 0.55, ease: "power1.in" }, 0.08);
+      requestScrollSync();
+
+      return () => { handoff = undefined; };
+    });
+
+    const resizeObserver = new ResizeObserver(() => {
+      if (updateCanvasSize() && lastDrawnRef.current) {
+        drawFrame(lastDrawnRef.current);
+      }
+      scheduleDraw();
+      requestScrollSync();
+    });
+    resizeObserver.observe(canvas);
+    resizeObserver.observe(container);
+    window.addEventListener("scroll", requestScrollSync, { passive: true });
 
     updateCanvasSize();
-    drawFrame(currentFrameRef.current);
-
-    const ctx = gsap.context(() => {
-      // ─── MASTER CANVAS FRAME CONTROLLER ───
-      ScrollTrigger.create({
-        trigger: containerRef.current,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 1,
-        onUpdate: (self) => {
-          const currentPct = Math.round(self.progress * 100);
-
-          const chapterIdx = chapters.findIndex(
-            (ch) => currentPct >= ch.range[0] && currentPct <= ch.range[1]
-          );
-          if (chapterIdx !== -1 && chapterIdx !== activeChapterRef.current) {
-            activeChapterRef.current = chapterIdx;
-            setActiveChapter(chapterIdx);
-          }
-
-          const targetFrame = Math.min(
-            FRAME_COUNT - 1,
-            Math.max(0, Math.floor(self.progress * (FRAME_COUNT - 1)))
-          );
-          if (targetFrame !== currentFrameRef.current) {
-            currentFrameRef.current = targetFrame;
-            scheduleDraw(targetFrame);
-          }
-        },
-      });
-
-      // ──────────────────────────────────────────────
-      // CHAPTER 01: INTRO (0% - 16%)
-      // ──────────────────────────────────────────────
-      const heroTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top top",
-          end: "16% top",
-          scrub: 1,
-        },
-      });
-
-      heroTl
-        .to(".ch-hero-right", { y: -20, x: -10, duration: 0.6, ease: "none" })
-        .to(".ch-hero-left", { y: -20, x: 10, duration: 0.6, ease: "none" }, "<")
-        .to(".ch-hero-mobile", { y: -20, duration: 0.6, ease: "none" }, "<")
-        .to(".chapter-hero-group", {
-          opacity: 0,
-          y: -40,
-          duration: 0.4,
-          ease: "power2.inOut",
-        });
-
-      // ──────────────────────────────────────────────
-      // CHAPTER 02: ABOUT (17% - 33%)
-      // ──────────────────────────────────────────────
-      const aboutTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "16% top",
-          end: "33% top",
-          scrub: 1,
-        },
-      });
-
-      aboutTl
-        .fromTo(
-          ".chapter-about-group",
-          { opacity: 0, y: 40 },
-          { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }
-        )
-        .fromTo(
-          ".ch-about-right",
-          { x: 30 },
-          { x: 0, duration: 0.35, ease: "power2.out" },
-          "<"
-        )
-        .fromTo(
-          ".ch-about-left",
-          { x: -30 },
-          { x: 0, duration: 0.35, ease: "power2.out" },
-          "<"
-        )
-        .to(".ch-about-right", { y: -20, x: -10, duration: 0.35, ease: "none" })
-        .to(".ch-about-left", { y: -20, x: 10, duration: 0.35, ease: "none" }, "<")
-        .to(".ch-about-mobile", { y: -20, duration: 0.35, ease: "none" }, "<")
-        .to(".chapter-about-group", {
-          opacity: 0,
-          y: -40,
-          duration: 0.3,
-          ease: "power2.inOut",
-        });
-
-      // ──────────────────────────────────────────────
-      // CHAPTER 03: EXPERTISE (34% - 50%)
-      // ──────────────────────────────────────────────
-      const expTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "33% top",
-          end: "50% top",
-          scrub: 1,
-        },
-      });
-
-      expTl
-        .fromTo(
-          ".chapter-exp-group",
-          { opacity: 0, y: 40 },
-          { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }
-        )
-        .fromTo(
-          ".ch-exp-right",
-          { x: 30 },
-          { x: 0, duration: 0.35, ease: "power2.out" },
-          "<"
-        )
-        .fromTo(
-          ".ch-exp-left",
-          { x: -30 },
-          { x: 0, duration: 0.35, ease: "power2.out" },
-          "<"
-        )
-        .to(".ch-exp-right", { y: -20, x: -10, duration: 0.35, ease: "none" })
-        .to(".ch-exp-left", { y: -20, x: 10, duration: 0.35, ease: "none" }, "<")
-        .to(".ch-exp-mobile", { y: -20, duration: 0.35, ease: "none" }, "<")
-        .to(".chapter-exp-group", {
-          opacity: 0,
-          y: -40,
-          duration: 0.3,
-          ease: "power2.inOut",
-        });
-
-      // ──────────────────────────────────────────────
-      // CHAPTER 04: SELECTED WORK (51% - 67%)
-      // ──────────────────────────────────────────────
-      const projTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "50% top",
-          end: "67% top",
-          scrub: 1,
-        },
-      });
-
-      projTl
-        .fromTo(
-          ".chapter-proj-group",
-          { opacity: 0, y: 40 },
-          { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }
-        )
-        .fromTo(
-          ".ch-proj-right",
-          { x: 30 },
-          { x: 0, duration: 0.35, ease: "power2.out" },
-          "<"
-        )
-        .fromTo(
-          ".ch-proj-left",
-          { x: -30 },
-          { x: 0, duration: 0.35, ease: "power2.out" },
-          "<"
-        )
-        .to(".ch-proj-right", { y: -20, x: -10, duration: 0.35, ease: "none" })
-        .to(".ch-proj-left", { y: -20, x: 10, duration: 0.35, ease: "none" }, "<")
-        .to(".ch-proj-mobile", { y: -20, duration: 0.35, ease: "none" }, "<")
-        .to(".chapter-proj-group", {
-          opacity: 0,
-          y: -40,
-          duration: 0.3,
-          ease: "power2.inOut",
-        });
-
-      // ──────────────────────────────────────────────
-      // CHAPTER 05: APPROACH (68% - 82%)
-      // ──────────────────────────────────────────────
-      const procTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "67% top",
-          end: "82% top",
-          scrub: 1,
-        },
-      });
-
-      procTl
-        .fromTo(
-          ".chapter-proc-group",
-          { opacity: 0, y: 40 },
-          { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }
-        )
-        .fromTo(
-          ".ch-proc-right",
-          { x: 30 },
-          { x: 0, duration: 0.35, ease: "power2.out" },
-          "<"
-        )
-        .fromTo(
-          ".ch-proc-left",
-          { x: -30 },
-          { x: 0, duration: 0.35, ease: "power2.out" },
-          "<"
-        )
-        .to(".ch-proc-right", { y: -20, x: -10, duration: 0.35, ease: "none" })
-        .to(".ch-proc-left", { y: -20, x: 10, duration: 0.35, ease: "none" }, "<")
-        .to(".ch-proc-mobile", { y: -20, duration: 0.35, ease: "none" }, "<")
-        .to(".chapter-proc-group", {
-          opacity: 0,
-          y: -40,
-          duration: 0.3,
-          ease: "power2.inOut",
-        });
-
-      // ──────────────────────────────────────────────
-      // CHAPTER 06: CONTACT (83% - 100%)
-      // ──────────────────────────────────────────────
-      const contactTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "82% top",
-          end: "90% top",
-          scrub: 0.6,
-        },
-      });
-
-      contactTl
-        .fromTo(
-          ".chapter-contact-group",
-          { opacity: 0, y: 40 },
-          { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }
-        )
-        .fromTo(
-          ".ch-contact-right",
-          { x: 30 },
-          { x: 0, duration: 0.6, ease: "power2.out" },
-          "<"
-        )
-        .fromTo(
-          ".ch-contact-left",
-          { x: -30 },
-          { x: 0, duration: 0.6, ease: "power2.out" },
-          "<"
-        )
-        .fromTo(
-          ".ch-contact-mobile",
-          { y: 30, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" },
-          "<"
-        );
-    }, containerRef);
-
-    const handleResize = () => {
-      updateCanvasSize();
-      drawFrame(currentFrameRef.current);
-      ScrollTrigger.refresh();
-    };
-    window.addEventListener("resize", handleResize);
+    requestScrollSync();
 
     return () => {
-      ctx.revert();
-      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("scroll", requestScrollSync);
+      resizeObserver.disconnect();
+      motion.revert();
+      if (scrollFrame !== null) window.cancelAnimationFrame(scrollFrame);
     };
-  }, [isLoaded, drawFrame, scheduleDraw, updateCanvasSize]);
+  }, [drawFrame, scheduleDraw, updateCanvasSize]);
+
+  const chapterProps = (index: number) => {
+    const visible = isLoaded && activeChapter === index;
+    return {
+      className: styles.chapter,
+      "data-active": visible,
+      "aria-hidden": !visible,
+      inert: !visible,
+    };
+  };
 
   return (
     <>
-      {/* ─── EDITORIAL PRELOADER ─── */}
-      {!isLoaded && (
-        <div className="fixed inset-0 z-[9999] overflow-hidden bg-[#050817] text-[#F5F5F2]">
-          {/* Subtle grid */}
-          <div
-            className="pointer-events-none absolute inset-0 opacity-[0.03]"
-            style={{
-              backgroundImage: `
-                linear-gradient(rgba(255,255,255,0.8) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,0.8) 1px, transparent 1px)
-              `,
-              backgroundSize: "60px 60px",
-            }}
-          />
+      <Preloader progress={loadProgress} isLoaded={isLoaded} />
 
-          {/* Top branding */}
-          <div className="absolute left-8 top-8 flex items-center gap-3 md:left-12 md:top-10">
-            <div className="flex h-8 w-8 items-center justify-center border border-white/10">
-              <span className="font-mono text-[11px] font-medium tracking-tight text-[#F5F5F2]">
-                YF
-              </span>
-            </div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.35em] text-[#5E606B]">
-              PORTFOLIO
-            </p>
+      <div ref={containerRef} className={styles.sequence}>
+        <div className={styles.stage}>
+          <div className={styles.frame} aria-hidden="true">
+            <canvas
+              ref={canvasRef}
+              className={styles.canvas}
+              data-loaded={isLoaded}
+            />
           </div>
 
-          {/* Main content */}
-          <div className="relative z-10 flex h-full flex-col items-center justify-center px-6">
-            <div className="mb-8 flex items-center gap-3">
-              <span className="h-1.5 w-1.5 bg-[#55E6E6]" />
-              <span className="font-mono text-[10px] uppercase tracking-[0.4em] text-[#5E606B]">
-                INITIALIZING
-              </span>
-            </div>
+          <div className={styles.contrast} aria-hidden="true" />
+          <div className={styles.handoffVeil} data-sequence-veil aria-hidden="true" />
 
-            <div className="text-center">
-              <h1 className="font-vazirmatn text-3xl font-bold tracking-tight text-[#F5F5F2] sm:text-5xl md:text-6xl">
-                Yousef Farahbakhsh
-              </h1>
-              <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.45em] text-[#55E6E6] sm:text-xs">
-                Full-Stack Developer
-              </p>
-            </div>
-
-            {/* Progress line */}
-            <div className="mt-14 w-full max-w-sm">
-              <div className="mb-2.5 flex items-end justify-between font-mono text-[11px]">
-                <span className="font-vazirmatn text-[#5E606B]">
-                  در حال آماده‌سازی تجربه
-                </span>
-                <span className="tabular-nums text-[#A6A7B0]">
-                  {String(loadProgress).padStart(3, "0")}
-                  <span className="ml-1 text-[#5E606B]">%</span>
-                </span>
-              </div>
-
-              <div className="relative h-px w-full bg-white/10">
-                <div
-                  className="absolute left-0 top-0 h-full bg-[#55E6E6] transition-all duration-300 ease-out"
-                  style={{ width: `${loadProgress}%` }}
-                />
-              </div>
-            </div>
-
-            {/* Technical metadata */}
-            <div className="mt-8 flex items-center gap-5 font-mono text-[9px] uppercase tracking-[0.3em] text-[#5E606B]">
-              <span>React</span>
-              <span className="h-1 w-1 bg-white/20" />
-              <span>Next.js</span>
-              <span className="h-1 w-1 bg-white/20" />
-              <span>TypeScript</span>
-              <span className="h-1 w-1 bg-white/20" />
-              <span>GSAP</span>
-            </div>
-          </div>
-
-          <div className="absolute bottom-8 left-8 font-mono text-[9px] uppercase tracking-[0.3em] text-[#5E606B] md:left-12">
-            © 2026 YF
-          </div>
-          <div className="absolute bottom-8 right-8 font-mono text-[9px] uppercase tracking-[0.3em] text-[#5E606B] md:right-12">
-            01 / 06
-          </div>
-        </div>
-      )}
-
-      {/* ─── SCROLL CONTAINER (750vh for smooth unhurried journey) ─── */}
-      <div
-        ref={containerRef}
-        className="relative w-full bg-[#050817]"
-        style={{ height: "750vh" }}
-      >
-        {/* ─── STICKY VIEWPORT WITH CENTRAL IMAGE SEQUENCE ─── */}
-        <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#050817]">
-          {/* Main sequence canvas (Unobstructed central protagonist) */}
-          <canvas
-            ref={canvasRef}
-            className="absolute inset-0 h-full w-full object-cover"
-            style={{
-              opacity: isLoaded ? 1 : 0,
-              transition: "opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1)",
-            }}
-          />
-
-          {/* ─── MINIMAL VERTICAL EDITORIAL RAIL (Desktop Left Side) ─── */}
-          <div className="pointer-events-none fixed left-8 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-3.5 lg:flex">
+          <div className={`${styles.rail} pointer-events-none absolute left-2 top-1/2 z-40 -translate-y-1/2 flex-col gap-3.5`}>
             {chapters.map((ch, index) => {
               const isActive = activeChapter === index;
               return (
@@ -711,24 +415,18 @@ export default function ImageSequenceHero() {
             })}
           </div>
 
-          {/* ─── SUBTLE AMBIENT GRADIENT ONLY ON MOBILE BOTTOM (FOR CONTRAST) ─── */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t from-[#050817] via-[#050817]/70 to-transparent md:hidden" />
-
           {/* ═══════════════════════════════════════════════════════════ */}
           {/* ─── CHAPTER 01: INTRO (0% - 16%) ───────────────────────── */}
           {/* ═══════════════════════════════════════════════════════════ */}
-          <div
-            className="chapter-hero-group pointer-events-none absolute inset-0 z-20 grid grid-cols-1 items-end px-6 pb-12 md:grid-cols-[1fr_auto] md:items-center md:px-10 md:pb-0 lg:grid-cols-[minmax(180px,1fr)_minmax(420px,760px)_minmax(180px,1fr)] lg:gap-8 lg:px-16 xl:px-24"
-            dir="rtl"
-          >
+          <div {...chapterProps(0)} dir="rtl">
             {/* RIGHT COLUMN: Desktop Identity */}
-            <div className="ch-hero-right pointer-events-auto hidden lg:block">
+            <div className={styles.right}>
               <div className="max-w-[380px]">
                 <span className="font-mono text-[11px] tracking-[0.35em] text-[#55E6E6]">
                   FULL-STACK DEVELOPER
                 </span>
 
-                <h1 className="mt-5 font-rezvan text-6xl font-black leading-[0.9] text-[#F5F5F2] xl:text-7xl">
+                <h1 className="mt-5 font-rezvan text-[clamp(2rem,22cqi,4.5rem)] font-black leading-[0.9] text-[#F5F5F2]">
                   یوسف
                   <br />
                   فرح‌بخش
@@ -752,11 +450,8 @@ export default function ImageSequenceHero() {
               </div>
             </div>
 
-            {/* CENTER: Empty negative space for image */}
-            <div />
-
             {/* LEFT COLUMN: Metadata */}
-            <div className="ch-hero-left pointer-events-auto hidden lg:block">
+            <div className={styles.left}>
               <div className="border-r border-white/10 pr-5">
                 <span className="font-mono text-[10px] tracking-[0.3em] text-[#5E606B]">
                   01 / 06
@@ -775,7 +470,7 @@ export default function ImageSequenceHero() {
             </div>
 
             {/* MOBILE DEDICATED LAYOUT */}
-            <div className="ch-hero-mobile pointer-events-auto w-full md:hidden">
+            <div className={styles.compact}>
               <div className="flex items-center justify-between font-mono text-[10px] text-[#5E606B] pb-2">
                 <span className="text-[#55E6E6] tracking-[0.25em]">01 / INTRO</span>
                 <span>01 / 06</span>
@@ -785,7 +480,7 @@ export default function ImageSequenceHero() {
                 <span className="font-mono text-[9px] tracking-[0.3em] text-[#55E6E6]">
                   FULL-STACK DEVELOPER
                 </span>
-                <h1 className="mt-1 font-rezvan text-4xl font-black text-[#F5F5F2]">
+                <h1 className="mt-1 font-rezvan text-[clamp(1.875rem,8vw,2.375rem)] font-black text-[#F5F5F2]">
                   یوسف فرح‌بخش
                 </h1>
                 <p className="mt-2 font-vazirmatn text-xs leading-6 text-[#A6A7B0]">
@@ -801,15 +496,11 @@ export default function ImageSequenceHero() {
           </div>
 
           {/* ═══════════════════════════════════════════════════════════ */}
-          {/* ─── CHAPTER 02: ABOUT (17% - 36%) ──────────────────────── */}
+          {/* ─── CHAPTER 02: ABOUT (17% - 33%) ──────────────────────── */}
           {/* ═══════════════════════════════════════════════════════════ */}
-          <div
-            className="chapter-about-group pointer-events-none absolute inset-0 z-20 grid grid-cols-1 items-end px-6 pb-12 md:grid-cols-[1fr_auto] md:items-center md:px-10 md:pb-0 lg:grid-cols-[minmax(180px,1fr)_minmax(420px,760px)_minmax(180px,1fr)] lg:gap-8 lg:px-16 xl:px-24"
-            dir="rtl"
-            style={{ opacity: 0 }}
-          >
+          <div {...chapterProps(1)} dir="rtl">
             {/* RIGHT COLUMN: Desktop About Content */}
-            <div className="ch-about-right pointer-events-auto hidden lg:block max-w-[400px]">
+            <div className={`${styles.right} max-w-[400px]`}>
               <span className="font-mono text-[11px] tracking-[0.35em] text-[#A78BFA]">
                 02 / ABOUT
               </span>
@@ -831,11 +522,8 @@ export default function ImageSequenceHero() {
               </div>
             </div>
 
-            {/* CENTER: Empty negative space for image */}
-            <div />
-
             {/* LEFT COLUMN: Large Numerical Facts (NO CARDS) */}
-            <div className="ch-about-left pointer-events-auto hidden lg:block">
+            <div className={styles.left}>
               <div className="border-r border-white/10 pr-6 space-y-6">
                 <div>
                   <div className="font-mono text-4xl font-light text-[#F5F5F2]">
@@ -867,7 +555,7 @@ export default function ImageSequenceHero() {
             </div>
 
             {/* MOBILE DEDICATED LAYOUT */}
-            <div className="ch-about-mobile pointer-events-auto w-full md:hidden">
+            <div className={styles.compact}>
               <div className="flex items-center justify-between font-mono text-[10px] text-[#5E606B] pb-2">
                 <span className="text-[#A78BFA] tracking-[0.25em]">02 / ABOUT</span>
                 <span>02 / 06</span>
@@ -895,15 +583,11 @@ export default function ImageSequenceHero() {
           </div>
 
           {/* ═══════════════════════════════════════════════════════════ */}
-          {/* ─── CHAPTER 03: EXPERTISE (37% - 56%) ───────────────────── */}
+          {/* ─── CHAPTER 03: EXPERTISE (34% - 50%) ───────────────────── */}
           {/* ═══════════════════════════════════════════════════════════ */}
-          <div
-            className="chapter-exp-group pointer-events-none absolute inset-0 z-20 grid grid-cols-1 items-end px-6 pb-12 md:grid-cols-[1fr_auto] md:items-center md:px-10 md:pb-0 lg:grid-cols-[minmax(180px,1fr)_minmax(420px,760px)_minmax(180px,1fr)] lg:gap-8 lg:px-16 xl:px-24"
-            dir="rtl"
-            style={{ opacity: 0 }}
-          >
+          <div {...chapterProps(2)} dir="rtl">
             {/* RIGHT COLUMN: Desktop 2-Column Editorial Tech List */}
-            <div className="ch-exp-right pointer-events-auto hidden lg:block max-w-[440px]">
+            <div className={`${styles.right} max-w-[440px]`}>
               <span className="font-mono text-[11px] tracking-[0.35em] text-[#B7F34A]">
                 03 / EXPERTISE
               </span>
@@ -914,11 +598,11 @@ export default function ImageSequenceHero() {
                 ساخت بهتر.
               </h2>
 
-              <div className="mt-8 grid grid-cols-2 gap-x-8 gap-y-2">
+              <div className="mt-8 grid grid-cols-2 gap-x-2 gap-y-2 xl:gap-x-5">
                 {techStack.map((tech, index) => (
                   <div
                     key={tech.name}
-                    className="group flex items-center gap-3 border-b border-white/10 py-2.5 transition-colors"
+                    className="group flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 border-b border-white/10 py-2.5 transition-colors"
                   >
                     <span className="font-mono text-[9px] text-[#5E606B]">
                       0{index + 1}
@@ -937,11 +621,8 @@ export default function ImageSequenceHero() {
               </div>
             </div>
 
-            {/* CENTER: Empty space */}
-            <div />
-
             {/* LEFT COLUMN: Disciplinary Structure */}
-            <div className="ch-exp-left pointer-events-auto hidden lg:block">
+            <div className={styles.left}>
               <div className="border-r border-white/10 pr-6 space-y-6">
                 <div>
                   <span className="font-mono text-[10px] tracking-[0.25em] text-[#B7F34A]">
@@ -973,7 +654,7 @@ export default function ImageSequenceHero() {
             </div>
 
             {/* MOBILE DEDICATED LAYOUT */}
-            <div className="ch-exp-mobile pointer-events-auto w-full md:hidden">
+            <div className={styles.compact}>
               <div className="flex items-center justify-between font-mono text-[10px] text-[#5E606B] pb-2">
                 <span className="text-[#B7F34A] tracking-[0.25em]">03 / EXPERTISE</span>
                 <span>03 / 06</span>
@@ -997,15 +678,11 @@ export default function ImageSequenceHero() {
           </div>
 
           {/* ═══════════════════════════════════════════════════════════ */}
-          {/* ─── CHAPTER 04: SELECTED WORK (57% - 76%) ───────────────── */}
+          {/* ─── CHAPTER 04: SELECTED WORK (51% - 67%) ───────────────── */}
           {/* ═══════════════════════════════════════════════════════════ */}
-          <div
-            className="chapter-proj-group pointer-events-none absolute inset-0 z-20 grid grid-cols-1 items-end px-6 pb-12 md:grid-cols-[1fr_auto] md:items-center md:px-10 md:pb-0 lg:grid-cols-[minmax(180px,1fr)_minmax(420px,760px)_minmax(180px,1fr)] lg:gap-8 lg:px-16 xl:px-24"
-            dir="rtl"
-            style={{ opacity: 0 }}
-          >
+          <div {...chapterProps(3)} dir="rtl">
             {/* RIGHT COLUMN: Project 01 */}
-            <div className="ch-proj-right pointer-events-auto hidden lg:block max-w-[390px]">
+            <div className={`${styles.right} max-w-[390px]`}>
               <span className="font-mono text-[11px] tracking-[0.35em] text-[#FF8A4C]">
                 04 / SELECTED WORK
               </span>
@@ -1043,15 +720,12 @@ export default function ImageSequenceHero() {
               </div>
             </div>
 
-            {/* CENTER: Empty space */}
-            <div />
-
             {/* LEFT COLUMN: Project 02 */}
-            <div className="ch-proj-left pointer-events-auto hidden lg:block max-w-[360px]">
+            <div className={`${styles.left} max-w-[360px]`}>
               <div className="border-r border-white/10 pr-6">
                 <span className="font-mono text-3xl font-light text-[#5E606B]">02</span>
                 <h3 className="mt-1 font-vazirmatn text-xl font-bold text-[#F5F5F2]">
-                  پیام‌رسان بلادرنگ
+                  پیام‌رسان
                 </h3>
                 <p className="font-mono text-[11px] tracking-wider text-[#FF8A4C] mt-1">
                   Socket.IO / React / Redux / Docker
@@ -1073,7 +747,7 @@ export default function ImageSequenceHero() {
             </div>
 
             {/* MOBILE DEDICATED LAYOUT */}
-            <div className="ch-proj-mobile pointer-events-auto w-full md:hidden">
+            <div className={styles.compact}>
               <div className="flex items-center justify-between font-mono text-[10px] text-[#5E606B] pb-2">
                 <span className="text-[#FF8A4C] tracking-[0.25em]">04 / WORK</span>
                 <span>04 / 06</span>
@@ -1098,15 +772,11 @@ export default function ImageSequenceHero() {
           </div>
 
           {/* ═══════════════════════════════════════════════════════════ */}
-          {/* ─── CHAPTER 05: APPROACH (77% - 90%) ────────────────────── */}
+          {/* ─── CHAPTER 05: APPROACH (68% - 82%) ────────────────────── */}
           {/* ═══════════════════════════════════════════════════════════ */}
-          <div
-            className="chapter-proc-group pointer-events-none absolute inset-0 z-20 grid grid-cols-1 items-end px-6 pb-12 md:grid-cols-[1fr_auto] md:items-center md:px-10 md:pb-0 lg:grid-cols-[minmax(180px,1fr)_minmax(420px,760px)_minmax(180px,1fr)] lg:gap-8 lg:px-16 xl:px-24"
-            dir="rtl"
-            style={{ opacity: 0 }}
-          >
+          <div {...chapterProps(4)} dir="rtl">
             {/* RIGHT COLUMN: Steps 01 & 02 */}
-            <div className="ch-proc-right pointer-events-auto hidden lg:block max-w-[400px]">
+            <div className={`${styles.right} max-w-[400px]`}>
               <span className="font-mono text-[11px] tracking-[0.35em] text-[#F472B6]">
                 05 / APPROACH
               </span>
@@ -1138,11 +808,8 @@ export default function ImageSequenceHero() {
               </div>
             </div>
 
-            {/* CENTER: Empty space */}
-            <div />
-
             {/* LEFT COLUMN: Steps 03 & 04 */}
-            <div className="ch-proc-left pointer-events-auto hidden lg:block max-w-[360px]">
+            <div className={`${styles.left} max-w-[360px]`}>
               <div className="border-r border-white/10 pr-6 space-y-5">
                 <div>
                   <span className="font-mono text-[10px] text-[#F472B6]">03 / BUILD</span>
@@ -1171,7 +838,7 @@ export default function ImageSequenceHero() {
             </div>
 
             {/* MOBILE DEDICATED LAYOUT */}
-            <div className="ch-proc-mobile pointer-events-auto w-full md:hidden">
+            <div className={styles.compact}>
               <div className="flex items-center justify-between font-mono text-[10px] text-[#5E606B] pb-2">
                 <span className="text-[#F472B6] tracking-[0.25em]">05 / APPROACH</span>
                 <span>05 / 06</span>
@@ -1194,18 +861,14 @@ export default function ImageSequenceHero() {
           {/* ═══════════════════════════════════════════════════════════ */}
           {/* ─── CHAPTER 06: CONTACT (83% - 100%) ────────────────────── */}
           {/* ═══════════════════════════════════════════════════════════ */}
-          <div
-            className="chapter-contact-group pointer-events-none absolute inset-0 z-20 grid grid-cols-1 items-end px-6 pb-12 md:grid-cols-[1fr_auto] md:items-center md:px-10 md:pb-0 lg:grid-cols-[minmax(180px,1fr)_minmax(420px,760px)_minmax(180px,1fr)] lg:gap-8 lg:px-16 xl:px-24"
-            dir="rtl"
-            style={{ opacity: 0 }}
-          >
+          <div {...chapterProps(5)} data-sequence-signoff dir="rtl">
             {/* RIGHT COLUMN: Main Call */}
-            <div className="ch-contact-right pointer-events-auto hidden lg:block max-w-[420px]">
+            <div className={`${styles.right} max-w-[420px]`}>
               <span className="font-mono text-[11px] tracking-[0.35em] text-[#F5C451]">
                 06 / CONTACT
               </span>
 
-              <h2 className="mt-4 font-rezvan text-5xl font-black leading-[0.95] text-[#F5F5F2] xl:text-6xl">
+              <h2 className="mt-4 text-[clamp(1.25rem,13cqi,3.75rem)] font-black leading-[0.95] text-[#F5F5F2]">
                 LET&apos;S BUILD
                 <br />
                 SOMETHING.
@@ -1238,11 +901,8 @@ export default function ImageSequenceHero() {
               </div>
             </div>
 
-            {/* CENTER: Empty space */}
-            <div />
-
             {/* LEFT COLUMN: Networks & Restrained Sign-off */}
-            <div className="ch-contact-left pointer-events-auto hidden lg:block max-w-[320px]">
+            <div className={`${styles.left} max-w-[320px]`}>
               <div className="border-r border-white/10 pr-6 space-y-6">
                 <div>
                   <span className="font-mono text-[10px] tracking-[0.25em] text-[#5E606B]">
@@ -1287,14 +947,14 @@ export default function ImageSequenceHero() {
             </div>
 
             {/* MOBILE DEDICATED LAYOUT */}
-            <div className="ch-contact-mobile pointer-events-auto w-full md:hidden">
+            <div className={styles.compact}>
               <div className="flex items-center justify-between font-mono text-[10px] text-[#5E606B] pb-2">
                 <span className="text-[#F5C451] tracking-[0.25em]">06 / CONTACT</span>
                 <span>06 / 06</span>
               </div>
               <div className="h-px w-full bg-white/10" />
               <div className="mt-4">
-                <h2 className="font-rezvan text-3xl font-black text-[#F5F5F2]">
+                <h2 className="font-rezvan text-[clamp(1.5rem,6vw,1.875rem)] font-black text-[#F5F5F2]">
                   LET&apos;S BUILD SOMETHING.
                 </h2>
                 <p className="mt-2 font-vazirmatn text-xs leading-6 text-[#A6A7B0]">

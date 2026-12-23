@@ -1,9 +1,10 @@
-import { FaMobileScreenButton, FaPaintbrush, FaRocket, FaCode, FaLayerGroup, FaWandMagicSparkles } from "react-icons/fa6";
+import { FaMobileScreenButton, FaPaintbrush, FaRocket, FaCode, FaLayerGroup } from "react-icons/fa6";
 import { FaEnvelope, FaGithub, FaLinkedinIn, FaPhone, FaTelegram, FaCircleCheck } from 'react-icons/fa6';
 import FullstackEcommerceImage from "../public/images/Immersive.png";
 import QuizImage from "../public/images/Quiz.png";
 import Heart from "../public/images/Heart.png";
 import ChatImage from "../public/images/Chat.png";
+import SafirAppLogo from "./assets/safir-app.png";
 import b5Img from "../public/b5.webp";
 
 
@@ -56,9 +57,35 @@ export const navItems = [
   { name: "درباره من", link: "about" },
   { name: "تماس بگیرید", link: "#contact" },
 ];
+const safirProject = {
+  id: 1,
+  title: "اپلیکیشن سفیر",
+  category: "Safir App",
+  slug: "safir-app",
+  description:
+    "پلتفرم چندزبانهٔ خدمات سفر برای وب و اندروید با بخش‌های جست‌وجوی پرواز و هتل، پیگیری رزروها و مشاهدهٔ کیف پول. سهم من در پروژه، راه‌اندازی زیرساخت اولیهٔ بک‌اند مبتنی بر ریزخدمت‌ها و افزودن ابزار آزمون بار بود.",
+  stack: ["React", "TypeScript", "Vite", "Capacitor", "Node.js", "Express.js"],
+  highlights: [
+    "رابط‌های جست‌وجوی پرواز و هتل، نمایش نتایج و مراحل رزرو",
+    "نمایش کیف پول، تاریخچهٔ تراکنش‌ها و پیگیری رزروها",
+    "پشتیبانی از فارسی، عربی و انگلیسی با چیدمان راست‌به‌چپ و چپ‌به‌راست",
+    "مشارکت در راه‌اندازی درگاه API و ساختار ریزخدمت‌ها و افزودن ابزار آزمون بار",
+  ],
+  accent: "from-yellow-300 via-amber-500 to-slate-950",
+  status: "پروژهٔ تیمی",
+  previewLabel: "Travel · Booking · Wallet",
+  liveLink: "",
+  repoLink: "",
+  image: SafirAppLogo,
+  video: "",
+};
+
 export const projects = [
+  safirProject,
   {
-    id: 1,
+
+    
+    id: 6,
     title: "فروشگاه فول‌استک",
     category: "Full-Stack E-commerce",
     slug: "fullstack-e-commerce-app",
@@ -92,7 +119,7 @@ export const projects = [
   },
 
   {
-    id: 2,
+    id: 5,
     title: "اپلیکیشن برگزاری آزمون",
     category: "Quiz App",
     slug: "quiz-app",
@@ -119,7 +146,7 @@ export const projects = [
   },
 
   {
-    id: 3,
+    id: 2,
     title: "پیش‌بینی حمله قلبی",
     category: "ML Heart Disease Prediction",
     slug: "heart-disease-prediction",
@@ -175,8 +202,8 @@ export const projects = [
   },
 
   {
-    id: 5,
-    title: "پیام‌رسان بلادرنگ",
+    id: 3,
+    title: "پیام‌رسان ",
     category: "Full-Stack Real-Time Chat",
     slug: "fullstack-chat",
     description:
@@ -209,9 +236,71 @@ export const projects = [
     repoLink: "https://github.com/yousefFHB/Full-stack-chat",
     image: ChatImage,
   },
+  
 ];
 
 export const projectShowcase = [
+  safirProject,
+
+  {
+    id: 5,
+    title: "پیام‌رسان ",
+    category: "Full-Stack Real-Time Chat",
+    slug: "fullstack-chat",
+    description:
+      "پلتفرم چت و پیام‌رسانی بلادرنگ با معماری سریع و کم‌تاخیر مبتنی بر Socket.IO، همراه با احراز هویت چندمرحله‌ای OTP، رابط کاربری شیشه‌ای مدرن (Glassmorphism)، پیش‌نمایش رسانه‌ها با Lightbox و حذف لحظه‌ای پیام‌ها.",
+    stack: [
+      "React 18",
+      "Vite",
+      "Tailwind CSS",
+      "Redux Toolkit",
+      "Zustand",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Socket.IO",
+      "Docker",
+    ],
+    highlights: [
+      "پیام‌رسانی بلادرنگ دوطرفه با Socket.IO و نمایش وضعیت آنلاین/آفلاین لحظه‌ای",
+      "احراز هویت چندمرحله‌ای با شماره موبایل و کد یکبار مصرف (OTP) و رزرو نام کاربری",
+      "پشتیبانی از چت خصوصی و گروهی همراه با جستجوی یکپارچه مخاطبین و گفتگوها",
+      "کارت‌های ضمیمه رسانه با مودال Lightbox تمام‌صفحه و دانلود مستقیم",
+      "حذف دوطرفه لحظه‌ای پیام‌ها برای فرستنده و گیرنده",
+      "موتور تم پیشرفته با ۱۰+ پالت رنگی اختصاصی و پشتیبانی از تم تاریک/روشن",
+      "استقرار آسان و کانتینریزه شده با Docker و Docker Compose",
+    ],
+    accent: "from-violet-400 via-indigo-600 to-slate-950",
+    status: "آماده نمایش",
+    previewLabel: "Real-Time Chat + Socket.IO + Media",
+    liveLink: "",
+    repoLink: "https://github.com/yousefFHB/Full-stack-chat",
+    image: ChatImage,
+    video: "/videos/fell-chatapp.webm",
+  },
+
+  {
+    id: 3,
+    title: "پیش‌بینی حمله قلبی",
+    category: "ML Heart Disease Prediction",
+    slug: "heart-disease-prediction",
+    description:
+      "پروژه دانشگاهی مبتنی بر داده‌های بیماران برای بررسی احتمال حمله قلبی با تمرکز روی ورودی‌های ساده و خروجی قابل فهم.",
+    stack: ["Python", "HTML", "JavaScript", "CSS"],
+    highlights: [
+      "پیش‌بینی بر اساس داده‌های ورودی کاربر",
+      "تحلیل داده‌ها با کمک Python",
+      "طراحی ظاهری ساده برای تجربه بهتر کاربر",
+    ],
+    accent: "from-rose-400 via-red-500 to-slate-950",
+    status: "قابل توسعه",
+    previewLabel: "Prediction + Health + Data",
+    liveLink: "",
+    repoLink: "https://github.com/yousefFHB/ML-Heart-Disease-Prediction",
+    image: Heart,
+    video: "/videos/Heart.webm",
+  },
+
   {
     id: 1,
     title: "فروشگاه فول‌استک",
@@ -276,28 +365,6 @@ export const projectShowcase = [
   },
 
   {
-    id: 3,
-    title: "پیش‌بینی حمله قلبی",
-    category: "ML Heart Disease Prediction",
-    slug: "heart-disease-prediction",
-    description:
-      "پروژه دانشگاهی مبتنی بر داده‌های بیماران برای بررسی احتمال حمله قلبی با تمرکز روی ورودی‌های ساده و خروجی قابل فهم.",
-    stack: ["Python", "HTML", "JavaScript", "CSS"],
-    highlights: [
-      "پیش‌بینی بر اساس داده‌های ورودی کاربر",
-      "تحلیل داده‌ها با کمک Python",
-      "طراحی ظاهری ساده برای تجربه بهتر کاربر",
-    ],
-    accent: "from-rose-400 via-red-500 to-slate-950",
-    status: "قابل توسعه",
-    previewLabel: "Prediction + Health + Data",
-    liveLink: "",
-    repoLink: "https://github.com/yousefFHB/ML-Heart-Disease-Prediction",
-    image: Heart,
-    video: "/videos/Heart.webm",
-  },
-
-  {
     id: 4 ,
     title: "مدیریت اشتراک‌ها",
     category: "React Native App",
@@ -331,42 +398,61 @@ export const projectShowcase = [
     image: '',
     video: "/videos/native.webm",
   },
-
   {
-    id: 5,
-    title: "پیام‌رسان بلادرنگ",
-    category: "Full-Stack Real-Time Chat",
-    slug: "fullstack-chat",
-    description:
-      "پلتفرم چت و پیام‌رسانی بلادرنگ با معماری سریع و کم‌تاخیر مبتنی بر Socket.IO، همراه با احراز هویت چندمرحله‌ای OTP، رابط کاربری شیشه‌ای مدرن (Glassmorphism)، پیش‌نمایش رسانه‌ها با Lightbox و حذف لحظه‌ای پیام‌ها.",
-    stack: [
-      "React 18",
-      "Vite",
-      "Tailwind CSS",
-      "Redux Toolkit",
-      "Zustand",
-      "Node.js",
-      "Express.js",
-      "MongoDB",
-      "Socket.IO",
-      "Docker",
-    ],
-    highlights: [
-      "پیام‌رسانی بلادرنگ دوطرفه با Socket.IO و نمایش وضعیت آنلاین/آفلاین لحظه‌ای",
-      "احراز هویت چندمرحله‌ای با شماره موبایل و کد یکبار مصرف (OTP) و رزرو نام کاربری",
-      "پشتیبانی از چت خصوصی و گروهی همراه با جستجوی یکپارچه مخاطبین و گفتگوها",
-      "کارت‌های ضمیمه رسانه با مودال Lightbox تمام‌صفحه و دانلود مستقیم",
-      "حذف دوطرفه لحظه‌ای پیام‌ها برای فرستنده و گیرنده",
-      "موتور تم پیشرفته با ۱۰+ پالت رنگی اختصاصی و پشتیبانی از تم تاریک/روشن",
-      "استقرار آسان و کانتینریزه شده با Docker و Docker Compose",
-    ],
-    accent: "from-violet-400 via-indigo-600 to-slate-950",
-    status: "آماده نمایش",
-    previewLabel: "Real-Time Chat + Socket.IO + Media",
+    id: 7,
+    title: "لیما",
+    category: "Lima",
+    slug: "lima",
+    role: "توسعه‌دهندهٔ بک‌اند",
+    description: "پروژه‌ای در حوزهٔ کشتی‌رانی و حمل‌ونقل محموله‌های دریایی که در تیم علیرضا آقایی روی آن کار کردم.",
+    stack: [],
+    highlights: [],
+    accent: "from-violet-400 via-fuchsia-500 to-indigo-950",
+    status: "پروژهٔ تیمی",
+    previewLabel: "",
     liveLink: "",
-    repoLink: "https://github.com/yousefFHB/Full-stack-chat",
-    image: ChatImage,
-    video: "/videos/fell-chatapp.webm",
+    repoLink: "",
+    image: "",
+    video: "",
+  },
+  {
+    id: 8,
+    title: "راما",
+    category: "Rama",
+    slug: "rama",
+    role: "توسعه‌دهندهٔ React Native",
+    description:
+      "پلتفرم خدمات با اپلیکیشن‌های جداگانه برای مشتریان و ارائه‌دهندگان خدمات. در تیم علیرضا آقایی، روی بخش دسته‌بندی خدمات در اپلیکیشن‌های موبایل راما کار کردم.",
+    stack: ["React Native", "Expo", "Redux Toolkit", "Node.js", "Express.js", "MongoDB"],
+    highlights: [
+      "مرور دسته‌بندی‌ها، ثبت نشانی و ارسال درخواست خدمات در اپلیکیشن مشتری",
+      "مشاهدهٔ پیشنهادها و انتخاب ارائه‌دهندهٔ خدمات",
+      "اپلیکیشن جداگانه برای ارائه‌دهندگان و بک‌اند مبتنی بر ریزخدمت‌ها",
+    ],
+    accent: "from-emerald-400 via-teal-500 to-slate-950",
+    status: "پروژهٔ تیمی",
+    previewLabel: "",
+    liveLink: "",
+    repoLink: "",
+    image: "",
+    video: "",
+  },
+  {
+    id: 9,
+    title: "آب و فاضلاب",
+    category: "Water and Wastewater",
+    slug: "water-and-wastewater",
+    role: "توسعه‌دهندهٔ فرانت‌اند",
+    description: "پروژه‌ای دولتی در حوزهٔ آب و فاضلاب که در تیم علیرضا آقایی روی آن کار کردم.",
+    stack: [],
+    highlights: [],
+    accent: "from-sky-400 via-blue-600 to-slate-950",
+    status: "پروژهٔ تیمی",
+    previewLabel: "",
+    liveLink: "",
+    repoLink: "",
+    image: "",
+    video: "",
   },
 ];
 
@@ -399,15 +485,15 @@ const quickStats = [
 
 export const aboutIntro = {
   eyebrow: "درباره من",
-  title: "یوسف فرح بخش توسعه دهنده فرانت اند",
+  title: "یوسف فرح بخش توسعه‌دهنده فرانت‌اند",
   roles: ["React", "Next.js", "TypeScript", "Responsive UI", "GSAP"],
   description:
-    "به ساخت رابط هایی علاقه دارم که هم زیبا باشند و هم قابل استفاده؛ تجربه هایی سریع، شفاف و خوش حرکت که ایده های پیچیده را برای کاربر ساده می کنند.",
+    "به ساخت رابط‌هایی علاقه دارم که هم زیبا باشند و هم قابل استفاده؛ تجربه‌هایی سریع، شفاف و خوش‌حرکت که ایده‌های پیچیده را برای کاربر ساده می‌کنند.",
   cta: "شروع گفتگو",
   image: "/images/About-image1.webp",
   stats: [
     { value: "6+", label: "پروژه انجام شده" },
-    { value: "100%", label: "طراحی واکنش گرا" },
+    { value: "100%", label: "طراحی واکنش‌گرا" },
     { value: "UI/UX", label: "تمرکز اصلی" },
   ],
 };
@@ -445,7 +531,7 @@ export const aboutGridItems = [
   },
   {
     id: 4,
-    title: "علاقه مند به طراحی تمیز و توسعه دقیق",
+    title: "علاقه‌مند به طراحی تمیز و توسعه دقیق",
     description: "ترکیب زیبایی بصری، جزئیات تعاملی و کد قابل نگهداری.",
     className: "lg:col-span-2 md:col-span-3 md:row-span-1",
     imgClassName: "",
@@ -455,7 +541,7 @@ export const aboutGridItems = [
   },
   {
     id: 5,
-    title: "در حال ساخت تجربه های نرم تر با GSAP و React",
+    title: "در حال ساخت تجربه‌های نرم‌تر با GSAP و React",
     description: "پشت صحنه",
     className: "md:col-span-3 md:row-span-2",
     imgClassName: "absolute right-0 bottom-0 md:w-96 w-60",
@@ -465,7 +551,7 @@ export const aboutGridItems = [
   },
   {
     id: 6,
-    title: "برای شروع همکاری آماده ای؟",
+    title: "برای شروع همکاری آماده‌ای؟",
     description: "",
     className: "lg:col-span-2 md:col-span-3 md:row-span-1",
     imgClassName: "",
@@ -546,37 +632,45 @@ export const companies = [
 
 export const workExperience = [
   {
-    id: 1,
-    title: "طراحی رابط های واکنش گرا",
-    desc: "ساخت صفحه ها و کامپوننت هایی که در موبایل، تبلت و دسکتاپ ظاهر منظم و تجربه یکدست داشته باشند.",
+    id: 5,
+    title: "توسعه‌دهندهٔ بک‌اند",
+    company: "Safir App",
+    period: "اکتبر ۲۰۲۶ تا اکنون",
+    desc: "مشارکت در توسعهٔ بک‌اند اپلیکیشن سفیر با Node.js و Express، راه‌اندازی ساختار اولیهٔ ریزخدمت‌ها و درگاه API و افزودن ابزار آزمون بار.",
     className: "md:col-span-2",
     thumbnail: "/exp1.svg",
-    icon: FaMobileScreenButton,
+    icon: FaLayerGroup,
   },
   {
-    id: 2,
-    title: "توسعه با React و Next.js",
-    desc: "پیاده سازی ساختارهای قابل نگهداری، صفحات سریع و تعامل های نرم با تمرکز روی کیفیت کد.",
+    id: 6,
+    title: "همکاری در توسعهٔ نرم‌افزار",
+    company: "تیم علیرضا آقایی",
+    desc: "همکاری در توسعهٔ پروژه‌های لیما (Lima)، راما (Rama) و آب و فاضلاب.",
     className: "md:col-span-2",
-    thumbnail: "/exp2.svg",
+    thumbnail: "/exp3.svg",
     icon: FaCode,
   },
   {
     id: 3,
-    title: "ساخت پروژه های کاربردی",
-    desc: "تجربه در ساخت داشبورد، فروشگاه، آزمون آنلاین و رابط های تعاملی با داده واقعی و مسیر کاربر مشخص.",
+    title: "توسعه‌دهندهٔ فرانت‌اند",
+    company: "freelancer",
+    period: "۲۰۲۵ تا ۲۰۲۶",
+    desc: "ساخت رابط‌های واکنش‌گرا با React، توسعهٔ کامپوننت‌های قابل استفادهٔ مجدد، بهبود تجربهٔ کاربری و اتصال رابط‌ها به APIهای REST.",
     className: "md:col-span-2",
     thumbnail: "/exp3.svg",
-    icon: FaLayerGroup,
+    icon: FaMobileScreenButton,
   },
   {
     id: 4,
-    title: "حرکت، جزئیات و تجربه کاربری",
-    desc: "استفاده از GSAP، Framer Motion و الگوهای UI برای ساخت تجربه هایی زنده، تمیز و حرفه ای.",
+    title: "توسعه‌دهندهٔ فرانت‌اند",
+    company: "Rashed Institute",
+    period: "ژوئیهٔ ۲۰۲۵ تا مهٔ ۲۰۲۶",
+    desc: "توسعه و بهبود وب‌اپلیکیشن‌ها، از ایده‌پردازی و بررسی نیازمندی‌ها تا پیاده‌سازی. همکاری تمام‌وقت و حضوری در مشهد.",
     className: "md:col-span-2",
     thumbnail: "/exp4.svg",
-    icon: FaWandMagicSparkles,
+    icon: FaPaintbrush,
   },
+  
 ];
 
 export const approachPhases = [

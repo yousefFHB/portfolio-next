@@ -684,7 +684,7 @@ export const StaggeredMenu = ({
         aria-label="Main navigation header"
         style={{
           position: "fixed",
-          top: "1.25rem",
+          top: "1rem",
           left: "50%",
           transform: "translateX(-50%)",
 
@@ -696,16 +696,19 @@ export const StaggeredMenu = ({
           alignItems: "center",
           justifyContent: "space-between",
 
-          minHeight: "4.5rem",
-          padding: "0.5rem 1rem",
-          borderRadius: "1rem",
+          minHeight: "3.75rem",
+          padding: "0.4rem 0.9rem",
+          borderRadius: "0.75rem",
 
           ...(!open && {
-            border: "1px solid rgba(255,255,255,0.10)",
-            background: "rgba(255,255,255,0.08)",
-            backdropFilter: "blur(18px)",
-            WebkitBackdropFilter: "blur(18px)",
-            boxShadow: "0 8px 30px rgba(0,0,0,0.12)",
+            border: "1px solid rgba(255,255,255,0.12)",
+            background:
+              menuButtonColor === "#000233"
+                ? "rgba(254,240,213,0.88)"
+                : "rgba(5,8,23,0.72)",
+            backdropFilter: "blur(14px)",
+            WebkitBackdropFilter: "blur(14px)",
+            boxShadow: "0 6px 20px rgba(0,0,0,0.12)",
           }),
 
           boxSizing: "border-box",
@@ -722,7 +725,6 @@ export const StaggeredMenu = ({
             justifyContent: "center",
             flexShrink: 0,
             textDecoration: "none",
-
           }}
         >
           <img
@@ -730,23 +732,19 @@ export const StaggeredMenu = ({
             alt="لوگوی یوسف فرح بخش"
             className="sm-logo-img"
             draggable={false}
-            width={64}
-            height={64}
+            width={44}
+            height={44}
             style={{
-              width: "3.5rem",
-              height: "3.5rem",
+              width: "2.5rem",
+              height: "2.5rem",
               objectFit: "contain",
               display: "block",
-              filter: "brightness(1.1)",
               ...(open && {
-                backgroundColor: "#002F49",
-                borderRadius: "16px",
-                backdropFilter: "blur(18px)",
-                WebkitBackdropFilter: "blur(18px)",
-                boxShadow: "0 8px 30px rgba(0,0,0,0.12)",
+                backgroundColor: "#000233",
+                borderRadius: "0.625rem",
+                padding: "0.2rem",
               }),
-              transition:
-                "transform 300ms ease, filter 300ms ease",
+              transition: "opacity 200ms ease",
             }}
           />
         </Link>
@@ -810,7 +808,12 @@ export const StaggeredMenu = ({
             {items && items.length ? (
               items.map((it, idx) => (
                 <li className="sm-panel-itemWrap" key={it.label + idx}>
-                  <a className="sm-panel-item" href={it.link} aria-label={it.ariaLabel}>
+                  <a
+                    className="sm-panel-item font-vazirmatn"
+                    href={it.link}
+                    aria-label={it.ariaLabel}
+                    onClick={closeMenu}
+                  >
 
                     <span className="sm-panel-itemLabel">{it.label}</span>
                     <span className="sm-panel-itemIcon">{it.icon}</span>

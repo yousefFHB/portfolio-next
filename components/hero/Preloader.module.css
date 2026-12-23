@@ -1,0 +1,444 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #000221;
+  color: #f5f5f2;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.72s cubic-bezier(0.77, 0, 0.175, 1);
+  will-change: clip-path;
+}
+
+.preloader[data-exiting="true"] {
+  clip-path: inset(0 0 100% 0);
+  transition-delay: 0.16s;
+}
+
+/* Soft atmospheric radial depth (no neon glow) */
+.glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(56, 98, 176, 0.16) 0%,
+    rgba(12, 24, 72, 0.08) 36%,
+    transparent 68%
+  );
+  opacity: 0;
+  animation: fadeIn 0.8s ease forwards;
+}
+
+/* Minimal corner crop marks */
+.corners {
+  position: absolute;
+  inset: clamp(1.25rem, 3.5vw, 2.5rem);
+  opacity: 0;
+  transition:
+    opacity 0.3s ease,
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: fadeIn 0.6s ease 0.1s forwards;
+}
+
+.preloader[data-exiting="true"] .corners {
+  animation: cornersOut 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes cornersOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+}
+
+.corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: rgba(245, 245, 242, 0.22);
+  border-style: solid;
+  border-width: 0;
+}
+
+.cornerTL {
+  top: 0;
+  left: 0;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.cornerTR {
+  top: 0;
+  right: 0;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.cornerBL {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+.cornerBR {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+/* Quiet top metadata bar */
+.topBar {
+  position: absolute;
+  top: clamp(2.25rem, 5vw, 3.5rem);
+  inset-inline: clamp(2.25rem, 5vw, 3.75rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  direction: ltr;
+  opacity: 0;
+  transform: translateY(-6px);
+  animation: slideDownFade 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.16s forwards;
+  transition:
+    opacity 0.3s ease,
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.preloader[data-exiting="true"] .topBar {
+  animation: topBarOut 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes topBarOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.metaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.625rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 242, 0.45);
+}
+
+.metaDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: rgba(245, 245, 242, 0.55);
+  animation: subtlePulse 2.2s ease-in-out infinite;
+}
+
+@keyframes subtlePulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes slideDownFade {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Subtle top edge hairline as the curtain wipes up */
+.edgeLine {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(245, 245, 242, 0.28) 50%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.preloader[data-exiting="true"] .edgeLine {
+  opacity: 1;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0 1.5rem;
+  transition:
+    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.preloader[data-exiting="true"] .content {
+  opacity: 0;
+  transform: translateY(-16px);
+}
+
+/* Brand mark SVG stroke-draw entrance */
+.mark {
+  width: clamp(5.5rem, 15vw, 7rem);
+  height: auto;
+  overflow: visible;
+}
+
+.stroke {
+  fill: none;
+  stroke: #f5f5f2;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: drawStroke 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.bracketLeft {
+  animation-delay: 0.04s;
+}
+
+.bracketRight {
+  animation-delay: 0.04s;
+}
+
+.stem {
+  animation-delay: 0.16s;
+  animation-duration: 0.78s;
+}
+
+.arm {
+  animation-delay: 0.34s;
+  animation-duration: 0.5s;
+}
+
+.crossbar {
+  animation-delay: 0.44s;
+  animation-duration: 0.45s;
+}
+
+@keyframes drawStroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Identity stack */
+.identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nameMask {
+  overflow: hidden;
+  padding-bottom: 0.1em;
+}
+
+.name {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgba(245, 245, 242, 0.88);
+  opacity: 0;
+  transform: translateY(100%);
+  animation: revealUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
+}
+
+.role {
+  margin: 0;
+  font-size: 0.625rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 242, 0.44);
+  opacity: 0;
+  transform: translateY(100%);
+  animation: revealUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.38s forwards;
+}
+
+@keyframes revealUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Minimal hairline progress bar */
+.progressWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(11.5rem, 62vw);
+  margin-top: 0.25rem;
+  opacity: 0;
+  animation: fadeIn 0.45s ease 0.22s forwards;
+}
+
+.track {
+  position: relative;
+  width: 100%;
+  height: 1.5px;
+  overflow: hidden;
+  background-color: rgba(245, 245, 242, 0.14);
+  transform-origin: center;
+  transform: scaleX(0);
+  animation: expandTrack 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  background-color: #f5f5f2;
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Bottom status + editorial counter */
+.bottomBar {
+  position: absolute;
+  bottom: clamp(2rem, 4.5vw, 3.25rem);
+  inset-inline: clamp(2.25rem, 5vw, 3.75rem);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  direction: rtl;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: revealUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.24s forwards;
+  transition:
+    opacity 0.3s ease,
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.preloader[data-exiting="true"] .bottomBar {
+  animation: bottomBarOut 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes bottomBarOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.status {
+  font-size: 0.75rem;
+  color: rgba(245, 245, 242, 0.5);
+  padding-bottom: 0.35rem;
+}
+
+.bigCounter {
+  direction: ltr;
+  font-size: clamp(2.5rem, 6.5vw, 4.5rem);
+  font-weight: 300;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(245, 245, 242, 0.85);
+}
+
+.bigPercent {
+  margin-left: 0.15em;
+  font-size: 0.32em;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: rgba(245, 245, 242, 0.4);
+  vertical-align: super;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes expandTrack {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .metaItem {
+    font-size: 0.5625rem;
+    letter-spacing: 0.14em;
+  }
+
+  .bigCounter {
+    font-size: 2.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader {
+    clip-path: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .preloader[data-exiting="true"] {
+    clip-path: none;
+    opacity: 0;
+    transition-delay: 0s;
+  }
+
+  .content,
+  .corners,
+  .topBar,
+  .bottomBar,
+  .preloader[data-exiting="true"] .content,
+  .preloader[data-exiting="true"] .corners,
+  .preloader[data-exiting="true"] .topBar,
+  .preloader[data-exiting="true"] .bottomBar {
+    animation: none;
+    transform: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .stroke {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+
+  .glow,
+  .corners,
+  .topBar,
+  .bottomBar,
+  .name,
+  .role,
+  .progressWrap,
+  .track,
+  .metaDot {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}

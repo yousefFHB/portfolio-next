@@ -1,41 +1,19 @@
+import type { Metadata } from "next";
 import ImageSequenceHero from "@/components/hero/ImageSequenceHero";
+import WorkExperience from "@/components/experience/WorkExperience";
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "یوسف فرح بخش",
-  alternateName: "Yousef Farahbakhsh",
-  url: "https://yousef-fhb.ir",
-  jobTitle: "توسعه‌دهنده فول استک (Full-Stack Developer)",
-  sameAs: [
-    "https://github.com/yousefFHB",
-    "https://www.linkedin.com/in/yousef-farahbakhsh",
-    "https://t.me/Yousef_fhb",
-  ],
-  knowsAbout: [
-    "React",
-    "Next.js",
-    "TypeScript",
-    "JavaScript",
-    "Node.js",
-    "Express.js",
-    "MongoDB",
-    "MERN Stack",
-    "GSAP",
-    "Tailwind CSS",
-    "Full-Stack Development",
-  ],
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://yousef-fhb.ir/",
+  },
 };
 
 export default function Home() {
   return (
-    <main className="relative flex min-h-screen w-full flex-col bg-brand-navy">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+    <div data-native-scroll className="relative flex min-h-screen w-full flex-col bg-brand-navy">
       <ImageSequenceHero />
-    </main>
+      <WorkExperience fromSequence />
+    </div>
   );
 }
 

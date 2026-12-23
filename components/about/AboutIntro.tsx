@@ -102,31 +102,28 @@ export default function AboutIntro() {
       dir="rtl"
       className="
         relative
-        min-h-screen
         overflow-hidden
         bg-[#FEF0D5]
         px-6
-        pt-32
-        pb-20
+        pt-28
+        pb-12
         text-[#181511]
         sm:px-10
+        md:pt-32
+        md:pb-16
         lg:px-16
         xl:px-24
       "
     >
-      {/* Subtle warm background ambient gradients */}
-      <div className="pointer-events-none absolute -left-20 top-1/4 h-96 w-96 rounded-full bg-orange-400/10 blur-[130px]" />
-      <div className="pointer-events-none absolute -right-20 bottom-1/4 h-96 w-96 rounded-full bg-amber-500/10 blur-[140px]" />
-
-      {/* Grid Pattern Background in warm tone */}
+      {/* Subtle architectural grid in warm paper tone */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.06]"
+        className="pointer-events-none absolute inset-0 opacity-[0.045]"
         style={{
           backgroundImage: `
             linear-gradient(rgba(24, 21, 17, 0.7) 1px, transparent 1px),
             linear-gradient(90deg, rgba(24, 21, 17, 0.7) 1px, transparent 1px)
           `,
-          backgroundSize: "48px 48px",
+          backgroundSize: "52px 52px",
         }}
       />
 
@@ -156,7 +153,7 @@ export default function AboutIntro() {
 
             {/* Main Title with Masked Lines */}
             <div className="overflow-hidden">
-              <h1 className="font-rezvan text-5xl font-black leading-[1.05] tracking-tight text-[#181511] sm:text-6xl lg:text-7xl xl:text-8xl">
+              <h1 className="font-rezvan text-4xl font-bold leading-[1.22] tracking-tight text-[#181511] sm:text-5xl lg:text-6xl">
                 <span className="about-title-line block">
                   درباره من
                 </span>
@@ -181,20 +178,20 @@ export default function AboutIntro() {
             </p>
 
             {/* Highlights Bar with Stat Items */}
-            <div className="about-role mt-8 grid max-w-lg grid-cols-2 gap-4 border-y border-[#181511]/15 py-4 font-mono sm:grid-cols-3">
-              <div className="about-stat transition-transform duration-300 hover:-translate-y-1">
+            <div className="about-role mt-8 grid max-w-lg grid-cols-2 gap-4 border-y border-[#181511]/12 py-4 font-mono tabular-nums sm:grid-cols-3">
+              <div className="about-stat">
                 <span className="block text-2xl font-bold text-[#181511]">06+</span>
                 <span className="text-[10px] uppercase tracking-wider text-[#786F62]">
                   Projects
                 </span>
               </div>
-              <div className="about-stat transition-transform duration-300 hover:-translate-y-1">
+              <div className="about-stat">
                 <span className="block text-2xl font-bold text-[#EA580C]">100%</span>
                 <span className="text-[10px] uppercase tracking-wider text-[#786F62]">
                   Responsive
                 </span>
               </div>
-              <div className="about-stat col-span-2 transition-transform duration-300 sm:col-span-1 hover:-translate-y-1">
+              <div className="about-stat col-span-2 sm:col-span-1">
                 <span className="block text-2xl font-bold text-[#181511]">03+</span>
                 <span className="text-[10px] uppercase tracking-wider text-[#786F62]">
                   Years Exp
@@ -207,9 +204,9 @@ export default function AboutIntro() {
               IMAGE COLUMN (GSAP Parallax)
           ========================================= */}
           <div className="about-image-wrapper z-10 lg:col-span-5">
-            <div className="relative mx-auto w-full max-w-[460px]">
+            <div className="relative mx-auto w-full max-w-[420px]">
               {/* Outer decorative frame */}
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-[#181511]/15 bg-[#181511] shadow-[0_25px_60px_rgba(40,25,10,0.18)]">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-[#181511]/12 bg-[#181511] shadow-[0_18px_40px_rgba(24,21,17,0.12)]">
                 <div className="about-image-inner relative h-[112%] w-full">
                   <Image
                     src="/images/about.webp"
@@ -222,16 +219,16 @@ export default function AboutIntro() {
                 </div>
 
                 {/* Subtle vignette gradient */}
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#181511]/60 via-transparent to-transparent" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#181511]/55 via-transparent to-transparent" />
 
                 {/* Badge inside frame */}
-                <div className="absolute bottom-4 right-4 z-10 font-mono text-[9px] uppercase tracking-[0.25em] text-[#FEF0D5]">
+                <div className="absolute bottom-4 right-4 z-10 font-mono text-[9px] uppercase tracking-[0.22em] text-[#FEF0D5]">
                   PORTRAIT / 02
                 </div>
               </div>
 
               {/* Accent corner line */}
-              <div className="absolute -bottom-2 -left-2 h-16 w-16 rounded-bl-3xl border-b-2 border-l-2 border-[#EA580C]" />
+              <div className="absolute -bottom-2 -left-2 h-14 w-14 rounded-bl-2xl border-b-2 border-l-2 border-[#EA580C]" />
             </div>
           </div>
         </div>
@@ -239,7 +236,7 @@ export default function AboutIntro() {
         {/* =========================================
             SCROLL INDICATOR
         ========================================= */}
-        <div className="about-scroll mt-16 flex items-center gap-4 text-[#786F62]">
+        <div className="about-scroll mt-12 flex items-center gap-4 text-[#786F62]">
           <div className="flex h-7 w-4 items-start justify-center rounded-full border border-[#181511]/25 pt-1">
             <span className="h-1.5 w-px animate-bounce bg-[#EA580C]" />
           </div>

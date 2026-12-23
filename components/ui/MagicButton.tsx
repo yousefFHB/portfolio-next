@@ -1,13 +1,5 @@
 import React from "react";
 
-/**
- *  UI: border magic from tailwind css btns
- *  Link: https://ui.aceternity.com/components/tailwindcss-buttons
- *
- *  change border radius to rounded-lg
- *  add margin of md:mt-10
- *  remove focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50
- */
 const MagicButton = ({
   title,
   icon,
@@ -24,20 +16,13 @@ const MagicButton = ({
   return (
     <button
       aria-label={title}
-      className="relative inline-flex h-12 w-full md:w-60 md:mt-10 overflow-hidden hover:scale-105 transition-all duration-600 rounded-lg p-px focus:outline-none"
+      type="button"
       onClick={handleClick}
+      className={`inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl border border-white/15 bg-[#101633] px-6 text-sm font-medium text-white transition-colors duration-200 hover:border-white/30 hover:bg-[#172047] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 md:w-auto md:min-w-48 ${otherClasses ?? ""}`}
     >
-      <span className="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]" />
-
-      {/* remove px-3 py-1, add px-5 gap-2 */}
-      <span
-        className={`inline-flex h-full w-full cursor-pointer items-center justify-center rounded-lg
-             bg-slate-950 px-7 text-sm font-medium text-white backdrop-blur-3xl gap-4 ${otherClasses}`}
-      >
-        {position === "left" && icon}
-        {title}
-        {position === "right" && icon}
-      </span>
+      {position === "left" && icon}
+      <span>{title}</span>
+      {position === "right" && icon}
     </button>
   );
 };

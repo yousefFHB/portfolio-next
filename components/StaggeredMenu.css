@@ -264,36 +264,37 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.25rem;
 }
 
 .sm-panel-item {
   display: flex;
   justify-content: space-between;
-  /* یا flex */
   align-items: center;
-  /* تراز عمودی */
-  gap: 0.5rem;
-  /* فاصله بین آیکون و متن (اختیاری) */
-  /* بقیه استایل‌های قبلی */
-  color: #780001;
-  font-weight: 600;
-  font-size: 3.5rem;
+  gap: 0.75rem;
+  color: #000233;
+  font-weight: 700;
+  font-size: clamp(1.75rem, 6vw, 2.5rem);
   cursor: pointer;
-  line-height: 1;
-  letter-spacing: -2px;
-  text-transform: uppercase;
-  transition: background 0.25s, color 0.25s;
+  line-height: 1.35;
+  letter-spacing: 0;
+  transition: color 0.2s ease, opacity 0.2s ease;
   text-decoration: none;
-  padding-right: 1.4em;
-  /* در صورت نیاز */
+  padding: 0.55rem 0;
+  border-bottom: 1px solid rgba(0, 2, 51, 0.08);
+}
+
+.sm-panel-item:focus-visible {
+  outline: 2px solid var(--sm-accent, #002F49);
+  outline-offset: 4px;
+  border-radius: 6px;
 }
 
 .sm-panel-itemIcon svg {
-  width: 1.6rem;
-  /* Match the font-size */
-  height: 1.6rem;
+  width: 1.35rem;
+  height: 1.35rem;
   flex-shrink: 0;
+  opacity: 0.8;
 }
 
 .sm-panel-itemIcon {
@@ -356,10 +357,6 @@
     left: 0;
     right: 0;
   }
-
-  .staggered-menu-wrapper[data-open] .sm-logo-img {
-    filter: invert(100%);
-  }
 }
 
 @media (max-width: 640px) {
@@ -367,9 +364,5 @@
     width: 100%;
     left: 0;
     right: 0;
-  }
-
-  .staggered-menu-wrapper[data-open] .sm-logo-img {
-    filter: invert(100%);
   }
 }

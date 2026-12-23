@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -12,9 +13,13 @@ export default function SmoothScroll({
 }: {
   children: React.ReactNode;
 }) {
-  const lenisRef = useRef<Lenis | null>(null);
+  const pathname = usePathname().replace(/\/$/, "");
+  const usesNativeScroll = pathname === "" || pathname === "/project";
 
   useEffect(() => {
+    // Home and the project showcase follow the browser viewport's scroll events.
+    if (usesNativeScroll) return;
+
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
@@ -25,8 +30,6 @@ export default function SmoothScroll({
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       touchMultiplier: 2,
     });
-
-    lenisRef.current = lenis;
 
     // Sync Lenis scroll position with GSAP ScrollTrigger
     lenis.on("scroll", ScrollTrigger.update);
@@ -42,9 +45,8 @@ export default function SmoothScroll({
       gsap.ticker.remove(update);
       lenis.off("scroll", ScrollTrigger.update);
       lenis.destroy();
-      lenisRef.current = null;
     };
-  }, []);
+  }, [usesNativeScroll]);
 
   return <>{children}</>;
 }

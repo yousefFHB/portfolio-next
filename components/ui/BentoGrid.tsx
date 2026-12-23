@@ -35,8 +35,7 @@ export const BentoGrid = ({
   return (
     <div
       className={cn(
-        // change gap-4 to gap-8, change grid-cols-3 to grid-cols-5, remove md:auto-rows-[18rem], add responsive code
-        "grid grid-cols-1 md:grid-cols-6 lg:grid-cols-5 md:grid-row-7 gap-4 lg:gap-8 mx-auto",
+        "grid grid-cols-1 md:grid-cols-6 lg:grid-cols-5 gap-4 lg:gap-5 mx-auto",
         className
       )}
     >
@@ -91,14 +90,9 @@ export const BentoGridItem = ({
   return (
     <div dir="rtl"
       className={cn(
-        "row-span-1 relative overflow-hidden rounded-3xl border font-vazirmatn border-white/10 text-white group/bento hover:shadow-xl transition duration-200 shadow-input dark:shadow-none justify-between flex flex-col space-y-4",
+        "row-span-1 relative overflow-hidden rounded-2xl border font-vazirmatn border-[#181511]/15 bg-[#090D24] text-white group/bento shadow-[0_8px_28px_rgba(24,21,17,0.08)] hover:border-white/25 transition-colors duration-200 justify-between flex flex-col",
         className
       )}
-      style={{
-        background: "rgb(4,7,29)",
-        backgroundColor:
-          "linear-gradient(90deg, rgba(4,7,29,1) 0%, rgba(12,14,35,1) 100%)",
-      }}
     >
       {/* add img divs */}
       <div className={`${id === 6 && "flex justify-center"} h-full`}>
@@ -140,14 +134,14 @@ export const BentoGridItem = ({
         <div
           className={cn(
             titleClassName,
-            "group-hover/bento:translate-x-2 font-vazirmatn transition duration-200 relative md:h-full min-h-40 flex flex-col px-5 p-5 lg:p-10 text-white"
+            "font-vazirmatn relative md:h-full min-h-44 flex flex-col gap-1.5 p-6 lg:p-8 text-white"
           )}
         >
-          <div className="font-vazirmatn font-extralight md:max-w-32 md:text-xs lg:text-base text-sm text-slate-200 z-10">
+          <div className="font-vazirmatn font-normal md:max-w-44 text-xs md:text-sm leading-6 text-slate-300 z-10">
             {description}
           </div>
           <div
-            className={`font-vazirmatn text-lg lg:text-3xl max-w-96 font-bold z-10 text-white`}
+            className="font-vazirmatn text-xl lg:text-2xl max-w-sm font-bold leading-[1.35] z-10 text-white"
           >
             {title}
           </div>
@@ -157,27 +151,22 @@ export const BentoGridItem = ({
 
           {/* Tech stack list div */}
           {id === 3 && (
-            <div className="flex gap-1 lg:gap-5 w-fit absolute -left-3 lg:-left-2">
-              {/* tech stack lists */}
-              <div className="flex flex-col font-vazirmatn gap-3 md:gap-3 lg:gap-8">
+            <div className="flex gap-2 lg:gap-3 w-fit absolute -left-2 lg:left-2 top-1/2 -translate-y-1/2">
+              <div className="flex flex-col font-vazirmatn gap-2 lg:gap-3">
                 {leftLists.map((item, i) => (
                   <span
                     key={i}
-                    className="lg:py-4 lg:px-3 py-2 px-3 text-xs lg:text-base text-white opacity-90 
-                    lg:opacity-100 rounded-lg text-center bg-[#10132E]"
+                    className="py-2 px-3 lg:py-2.5 lg:px-4 text-xs lg:text-sm font-medium text-slate-100 rounded-lg border border-white/10 text-center bg-[#12183A]"
                   >
                     {item}
                   </span>
                 ))}
-                <span className="lg:py-4 lg:px-3 py-4 px-3  rounded-lg text-center bg-[#10132E]"></span>
               </div>
-              <div className="flex flex-col gap-3 md:gap-3 lg:gap-8">
-                <span className="lg:py-4 lg:px-3 py-4 px-3  rounded-lg text-center bg-[#10132E]"></span>
+              <div className="flex flex-col gap-2 lg:gap-3 mt-5">
                 {rightLists.map((item, i) => (
                   <span
                     key={i}
-                    className="lg:py-4 lg:px-3 py-2 px-3 text-xs lg:text-base text-white opacity-90 
-                    lg:opacity-100 rounded-lg text-center bg-[#10132E]"
+                    className="py-2 px-3 lg:py-2.5 lg:px-4 text-xs lg:text-sm font-medium text-slate-100 rounded-lg border border-white/10 text-center bg-[#12183A]"
                   >
                     {item}
                   </span>
@@ -186,11 +175,7 @@ export const BentoGridItem = ({
             </div>
           )}
           {id === 6 && (
-            <div className="mt-5 relative">
-              {/* button border magic from tailwind css buttons  */}
-              {/* add rounded-md h-8 md:h-8, remove rounded-full */}
-              {/* remove focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50 */}
-              {/* add handleCopy() for the copy the text */}
+            <div className="mt-5 relative flex justify-center">
               {copied && confettiState && (
                 <div className="pointer-events-none absolute -bottom-5 right-0">
                   <confettiState.Component
@@ -209,11 +194,11 @@ export const BentoGridItem = ({
               )}
 
               <MagicButton
-                title={copied ? "Email is Copied!" : "Copy my email address"}
+                title={copied ? "ایمیل کپی شد!" : "کپی ایمیل من"}
                 icon={<IoCopyOutline />}
                 position="left"
                 handleClick={handleCopy}
-                otherClasses="!bg-[#161A31]"
+                otherClasses="bg-[#12183A] hover:bg-[#192250]"
               />
             </div>
           )}

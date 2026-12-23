@@ -21,6 +21,24 @@ export const metadata: Metadata = {
     description:
       "مجموعه پروژه‌های فرانت‌اند، فول‌استک MERN، اپلیکیشن‌های موبایل React Native و تجربیات تعاملی یوسف فرح‌بخش.",
     url: "https://yousef-fhb.ir/project/",
+    siteName: "Yousef Farahbakhsh",
+    locale: "fa_IR",
+    type: "website",
+    images: [
+      {
+        url: "/images/profile.webp",
+        width: 1233,
+        height: 1811,
+        alt: "Yousef Farahbakhsh",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "پروژه‌ها و نمونه‌کارها | یوسف فرح‌بخش",
+    description:
+      "مجموعه پروژه‌های فرانت‌اند، فول‌استک MERN، اپلیکیشن‌های موبایل React Native و تجربیات تعاملی یوسف فرح‌بخش.",
+    images: ["/images/profile.webp"],
   },
 };
 

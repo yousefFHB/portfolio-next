@@ -7,27 +7,50 @@ import SmoothScroll from "@/components/SmoothScroll";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
-const personSchema = {
+const structuredData = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Yousef Farahbakhsh",
-  alternateName: "یوسف فرح بخش",
-  url: "https://yousef-fhb.ir",
-  image: "https://yousef-fhb.ir/images/profile.webp",
-  jobTitle: "Full Stack MERN Developer",
-  knowsAbout: [
-    "React",
-    "Next.js",
-    "Node.js",
-    "MongoDB",
-    "JavaScript",
-    "TypeScript",
-    "Tailwind CSS"
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://yousef-fhb.ir/#person",
+      name: "Yousef Farahbakhsh",
+      alternateName: "یوسف فرح بخش",
+      url: "https://yousef-fhb.ir/",
+      image: "https://yousef-fhb.ir/images/profile.webp",
+      jobTitle: "Full-Stack MERN Developer",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Mashhad",
+        addressCountry: "IR",
+      },
+      knowsAbout: [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "JavaScript",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "MERN Stack",
+        "GSAP",
+        "Tailwind CSS",
+        "Full-Stack Development",
+      ],
+      sameAs: [
+        "https://github.com/yousefFHB",
+        "https://www.linkedin.com/in/yousef-farahbakhsh",
+        "https://t.me/Yousef_fhb",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://yousef-fhb.ir/#website",
+      url: "https://yousef-fhb.ir/",
+      name: "Yousef Farahbakhsh",
+      inLanguage: "fa-IR",
+      publisher: { "@id": "https://yousef-fhb.ir/#person" },
+    },
   ],
-  sameAs: [
-    "https://github.com/yousefFHB",
-    "https://linkedin.com/in/yousef-farahbakhsh"
-  ]
 };
 
 export const metadata: Metadata = {
@@ -67,18 +90,18 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Yousef Farahbakhsh",
+    title: "Yousef Farahbakhsh | توسعه‌دهنده فول استک",
     description:
       "پورتفولیو و نمونه کارهای یوسف فرح بخش، توسعه‌دهنده فول استک مسلط به MERN Stack و طراحی رابط کاربری.",
-    url: "https://yousef-fhb.ir",
+    url: "https://yousef-fhb.ir/",
     siteName: "Yousef Farahbakhsh",
     locale: "fa_IR",
     type: "website",
     images: [
       {
         url: "/images/profile.webp",
-        width: 1200,
-        height: 630,
+        width: 1233,
+        height: 1811,
         alt: "Yousef Farahbakhsh",
       },
     ],
@@ -90,14 +113,18 @@ export const metadata: Metadata = {
       "پورتفولیو و نمونه کارهای یوسف فرح بخش، توسعه‌دهنده فول استک مسلط به MERN Stack و طراحی رابط کاربری.",
     images: ["/images/profile.webp"],
   },
+  manifest: "/site.webmanifest",
   icons: {
     icon: [
-      {
-        url: "/Logo.webp",
-        type: "image/webp",
-      },
+      { url: "/favicon.ico", sizes: "48x48", type: "image/x-icon" },
+      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
     ],
-    apple: "/Logo.webp",
+    shortcut: "/favicon.ico",
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
   },
 };
 
@@ -117,7 +144,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(personSchema),
+            __html: JSON.stringify(structuredData),
           }}
         />
         <SmoothScroll>

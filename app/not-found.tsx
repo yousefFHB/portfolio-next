@@ -4,30 +4,33 @@ import { FaLocationArrow } from "react-icons/fa6";
 
 export default function NotFound() {
   return (
-    <main className="relative flex min-h-[80vh] w-full flex-col items-center justify-center bg-brand-navy px-4 text-center text-white">
-      {/* Background radial gradient glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(59,130,246,0.15)_0,transparent_70%)] pointer-events-none" />
-
-      <div className="relative z-10 flex max-w-xl flex-col items-center gap-6">
-        <h1 className="text-8xl font-extrabold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-500 to-blue-500 md:text-9xl">
+    <div
+      dir="rtl"
+      className="relative flex min-h-[75vh] w-full flex-col items-center justify-center bg-brand-navy px-6 text-center font-vazirmatn text-white"
+    >
+      <div className="relative z-10 flex max-w-md flex-col items-center gap-5">
+        <p className="font-mono text-xs uppercase tracking-[0.26em] text-slate-500">
+          Error
+        </p>
+        <h1 className="font-mono text-7xl font-bold tracking-tight text-white/95 md:text-8xl">
           404
         </h1>
-        <div className="h-1 w-24 rounded-full bg-gradient-to-r from-purple-500 to-blue-500" />
-        <h2 className="text-2xl font-bold md:text-3xl text-white">
-          صفحه مورد نظر یافت نشد!
+        <div className="h-px w-16 bg-white/20" />
+        <h2 className="text-xl font-bold text-white md:text-2xl">
+          صفحه مورد نظر یافت نشد
         </h2>
-        <p className="text-sm md:text-base text-gray-300 leading-relaxed max-w-md">
-          متأسفانه صفحه‌ای که به دنبال آن هستید وجود ندارد یا آدرس آن تغییر کرده است.
+        <p className="text-sm leading-7 text-slate-400">
+          صفحه‌ای که به دنبال آن هستید وجود ندارد یا آدرس آن تغییر کرده است.
         </p>
 
-        <Link href="/" className="mt-4">
+        <Link href="/" className="mt-2">
           <MagicButton
             title="بازگشت به صفحه اصلی"
-            icon={<FaLocationArrow />}
+            icon={<FaLocationArrow className="text-xs" />}
             position="right"
           />
         </Link>
       </div>
-    </main>
+    </div>
   );
 }
