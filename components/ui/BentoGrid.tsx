@@ -1,18 +1,29 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ComponentType } from "react";
 import { IoCopyOutline } from "react-icons/io5";
-
-// Also install this npm i --save-dev @types/react-lottie
-import Lottie from "react-lottie";
 
 import { cn } from "@/lib/utils";
 
-
 import { BackgroundGradientAnimation } from "./GradientBg";
 import GridGlobe from "./GridGlobe";
-import animationData from "@/data/confetti.json";
 import MagicButton from "./MagicButton";
+
+type LottieProps = {
+  options: {
+    loop: boolean;
+    autoplay: boolean;
+    animationData: object;
+    rendererSettings: {
+      preserveAspectRatio: string;
+    };
+  };
+  height: number;
+  width: number;
+};
+
+const leftLists = ["ReactJS", "Restful API", "Typescript"];
+const rightLists = ["Express", "NextJS", "MongoDB"];
 
 export const BentoGrid = ({
   className,
@@ -54,24 +65,27 @@ export const BentoGridItem = ({
   titleClassName?: string;
   spareImg?: string | any;
 }) => {
-  const leftLists = ["ReactJS", "Restful API", "Typescript"];
-  const rightLists = ["Express", "NextJS", "MongoDB"];
-
   const [copied, setCopied] = useState(false);
-
-  const defaultOptions = {
-    loop: copied,
-    autoplay: copied,
-    animationData: animationData,
-    rendererSettings: {
-      preserveAspectRatio: "xMidYMid slice",
-    },
-  };
+  const [confettiState, setConfettiState] = useState<{
+    Component: ComponentType<LottieProps>;
+    animationData: object;
+  } | null>(null);
 
   const handleCopy = () => {
     const text = "youseffhbcc@gmail.com";
-    navigator.clipboard.writeText(text);
+    navigator.clipboard?.writeText(text);
     setCopied(true);
+
+    if (!confettiState) {
+      Promise.all([import("react-lottie"), import("@/data/confetti.json")])
+        .then(([lottieMod, jsonMod]) => {
+          setConfettiState({
+            Component: lottieMod.default as unknown as ComponentType<LottieProps>,
+            animationData: jsonMod.default,
+          });
+        })
+        .catch(() => {});
+    }
   };
 
   return (
@@ -94,6 +108,8 @@ export const BentoGridItem = ({
             <img
               src={typeof img === "string" ? img : img?.src}
               alt={"grid image"}
+              loading="lazy"
+              decoding="async"
               className={cn(imgClassName, "object-cover object-center ")}
             />
           )}
@@ -107,6 +123,8 @@ export const BentoGridItem = ({
             <img
               src={typeof spareImg === "string" ? spareImg : spareImg?.src}
               alt={"spare image"}
+              loading="lazy"
+              decoding="async"
               //   width={220}
               className="object-cover object-center w-full h-full"
             />
@@ -173,13 +191,22 @@ export const BentoGridItem = ({
               {/* add rounded-md h-8 md:h-8, remove rounded-full */}
               {/* remove focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50 */}
               {/* add handleCopy() for the copy the text */}
-              <div
-                className={`absolute -bottom-5 right-0 ${copied ? "block" : "block"
-                  }`}
-              >
-                {/* <img src="/confetti.gif" alt="confetti" /> */}
-                <Lottie options={defaultOptions} height={200} width={400} />
-              </div>
+              {copied && confettiState && (
+                <div className="pointer-events-none absolute -bottom-5 right-0">
+                  <confettiState.Component
+                    options={{
+                      loop: true,
+                      autoplay: true,
+                      animationData: confettiState.animationData,
+                      rendererSettings: {
+                        preserveAspectRatio: "xMidYMid slice",
+                      },
+                    }}
+                    height={200}
+                    width={400}
+                  />
+                </div>
+              )}
 
               <MagicButton
                 title={copied ? "Email is Copied!" : "Copy my email address"}

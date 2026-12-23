@@ -16,6 +16,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 const FRAME_COUNT = 306;
 const FRAME_PATH = "/frames/frame_";
+const INITIAL_PRELOAD_COUNT = 20;
+const MAX_CONCURRENT_LOADS = 6;
 
 // Chapter metadata with discrete accents
 interface ChapterMeta {
@@ -98,94 +100,220 @@ function getFrameSrc(index: number): string {
 export default function ImageSequenceHero() {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const imagesRef = useRef<HTMLImageElement[]>([]);
+  const ctxRef = useRef<CanvasRenderingContext2D | null>(null);
+  const canvasSizeRef = useRef({ width: 0, height: 0, dpr: 1 });
+  const imagesRef = useRef<(HTMLImageElement | null)[]>([]);
   const currentFrameRef = useRef(0);
+  const activeChapterRef = useRef(0);
+  const rafRef = useRef<number | null>(null);
 
   const [loadProgress, setLoadProgress] = useState(0);
   const [isLoaded, setIsLoaded] = useState(false);
   const [activeChapter, setActiveChapter] = useState(0);
 
-  // Draw frame to canvas maintaining cover mode aspect ratio
-  const drawFrame = useCallback((frameIndex: number) => {
+  // Sync canvas backing size only on mount/resize (never per scroll tick)
+  const updateCanvasSize = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
 
-    const img = imagesRef.current[frameIndex];
-    if (!img || !img.complete) return;
-
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = canvas.getBoundingClientRect();
+    const width = Math.max(1, Math.round(rect.width));
+    const height = Math.max(1, Math.round(rect.height));
 
-    if (canvas.width !== rect.width * dpr || canvas.height !== rect.height * dpr) {
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
+    canvasSizeRef.current = { width, height, dpr };
+
+    const targetW = Math.round(width * dpr);
+    const targetH = Math.round(height * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
     }
 
-    ctx.save();
-    ctx.scale(dpr, dpr);
-    ctx.clearRect(0, 0, rect.width, rect.height);
-
-    const imgRatio = img.naturalWidth / img.naturalHeight;
-    const canvasRatio = rect.width / rect.height;
-
-    let drawWidth: number;
-    let drawHeight: number;
-    let offsetX: number;
-    let offsetY: number;
-
-    if (imgRatio > canvasRatio) {
-      drawHeight = rect.height;
-      drawWidth = rect.height * imgRatio;
-      offsetX = (rect.width - drawWidth) / 2;
-      offsetY = 0;
-    } else {
-      drawWidth = rect.width;
-      drawHeight = rect.width / imgRatio;
-      offsetX = 0;
-      offsetY = (rect.height - drawHeight) / 2;
+    if (!ctxRef.current) {
+      ctxRef.current = canvas.getContext("2d", { alpha: false });
     }
-
-    ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
-    ctx.restore();
   }, []);
 
-  // Preload frames into memory
+  // Find the requested frame or the nearest already-loaded fallback frame
+  const getReadyImage = useCallback((frameIndex: number): HTMLImageElement | null => {
+    const images = imagesRef.current;
+    const direct = images[frameIndex];
+    if (direct && direct.complete && direct.naturalWidth > 0) return direct;
+
+    for (let offset = 1; offset < FRAME_COUNT; offset++) {
+      const prev = frameIndex - offset;
+      if (prev >= 0) {
+        const img = images[prev];
+        if (img && img.complete && img.naturalWidth > 0) return img;
+      }
+      const next = frameIndex + offset;
+      if (next < FRAME_COUNT) {
+        const img = images[next];
+        if (img && img.complete && img.naturalWidth > 0) return img;
+      }
+    }
+    return null;
+  }, []);
+
+  // Draw frame to canvas maintaining cover mode aspect ratio
+  const drawFrame = useCallback(
+    (frameIndex: number) => {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+
+      let ctx = ctxRef.current;
+      if (!ctx) {
+        ctx = canvas.getContext("2d", { alpha: false });
+        ctxRef.current = ctx;
+      }
+      if (!ctx) return;
+
+      const img = getReadyImage(frameIndex);
+      if (!img) return;
+
+      const { width, height } = canvasSizeRef.current;
+      if (width === 0 || height === 0) {
+        updateCanvasSize();
+      }
+      const drawW = canvasSizeRef.current.width;
+      const drawH = canvasSizeRef.current.height;
+      const scale = canvasSizeRef.current.dpr;
+
+      const imgRatio = img.naturalWidth / img.naturalHeight;
+      const canvasRatio = drawW / drawH;
+
+      let drawWidth: number;
+      let drawHeight: number;
+      let offsetX: number;
+      let offsetY: number;
+
+      if (imgRatio > canvasRatio) {
+        drawHeight = drawH;
+        drawWidth = drawH * imgRatio;
+        offsetX = (drawW - drawWidth) / 2;
+        offsetY = 0;
+      } else {
+        drawWidth = drawW;
+        drawHeight = drawW / imgRatio;
+        offsetX = 0;
+        offsetY = (drawH - drawHeight) / 2;
+      }
+
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
+    },
+    [getReadyImage, updateCanvasSize]
+  );
+
+  // Schedule canvas redraw on the next animation frame
+  const scheduleDraw = useCallback(
+    (frameIndex: number) => {
+      if (rafRef.current !== null) return;
+      rafRef.current = window.requestAnimationFrame(() => {
+        rafRef.current = null;
+        drawFrame(frameIndex);
+      });
+    },
+    [drawFrame]
+  );
+
+  // Progressively preload frames: unlock after the first batch, then stream
+  // keyframes followed by remaining frames with bounded concurrency.
   useEffect(() => {
-    let loaded = 0;
-    const images: HTMLImageElement[] = [];
+    let cancelled = false;
+    let initialLoaded = 0;
+    let lastReportedPct = 0;
+    let readyTriggered = false;
 
-    for (let i = 1; i <= FRAME_COUNT; i++) {
-      const img = new window.Image();
-      img.src = getFrameSrc(i);
-      img.onload = () => {
-        loaded++;
-        const pct = Math.round((loaded / FRAME_COUNT) * 100);
-        setLoadProgress(pct);
-        if (loaded === FRAME_COUNT) {
-          setIsLoaded(true);
-        }
-      };
-      img.onerror = () => {
-        loaded++;
-        const pct = Math.round((loaded / FRAME_COUNT) * 100);
-        setLoadProgress(pct);
-        if (loaded === FRAME_COUNT) {
-          setIsLoaded(true);
-        }
-      };
-      images.push(img);
-    }
-
+    const images: (HTMLImageElement | null)[] = new Array(FRAME_COUNT).fill(null);
     imagesRef.current = images;
-  }, []);
+
+    // Build prioritized load order:
+    // 1. First batch (smooth initial reveal & intro)
+    // 2. Stride-4 keyframes (smooth coarse scrubbing anywhere)
+    // 3. Remaining in-between frames
+    const queue: number[] = [];
+    const seen = new Set<number>();
+    const enqueue = (idx: number) => {
+      if (!seen.has(idx)) {
+        seen.add(idx);
+        queue.push(idx);
+      }
+    };
+
+    for (let i = 0; i < INITIAL_PRELOAD_COUNT; i++) enqueue(i);
+    for (let i = INITIAL_PRELOAD_COUNT; i < FRAME_COUNT; i += 4) enqueue(i);
+    for (let i = INITIAL_PRELOAD_COUNT; i < FRAME_COUNT; i++) enqueue(i);
+
+    let cursor = 0;
+    let inFlight = 0;
+
+    const pump = () => {
+      while (!cancelled && inFlight < MAX_CONCURRENT_LOADS && cursor < queue.length) {
+        const frameIdx = queue[cursor++];
+        inFlight++;
+
+        const img = new window.Image();
+        img.decoding = "async";
+
+        const finish = () => {
+          if (cancelled) return;
+          img.onload = null;
+          img.onerror = null;
+          inFlight--;
+
+          if (frameIdx < INITIAL_PRELOAD_COUNT) {
+            initialLoaded++;
+            if (!readyTriggered) {
+              const pct = Math.round((initialLoaded / INITIAL_PRELOAD_COUNT) * 100);
+              if (pct !== lastReportedPct) {
+                lastReportedPct = pct;
+                setLoadProgress(pct);
+              }
+              if (initialLoaded >= INITIAL_PRELOAD_COUNT) {
+                readyTriggered = true;
+                setIsLoaded(true);
+              }
+            }
+          } else if (frameIdx === currentFrameRef.current) {
+            scheduleDraw(frameIdx);
+          }
+
+          pump();
+        };
+
+        img.onload = finish;
+        img.onerror = finish;
+        img.src = getFrameSrc(frameIdx + 1);
+        images[frameIdx] = img;
+      }
+    };
+
+    pump();
+
+    return () => {
+      cancelled = true;
+      if (rafRef.current !== null) {
+        window.cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+      for (const img of images) {
+        if (img) {
+          img.onload = null;
+          img.onerror = null;
+        }
+      }
+      imagesRef.current = [];
+    };
+  }, [scheduleDraw]);
 
   // Orchestrate GSAP Editorial Transitions
   useEffect(() => {
     if (!isLoaded || !containerRef.current || !canvasRef.current) return;
 
-    drawFrame(0);
+    updateCanvasSize();
+    drawFrame(currentFrameRef.current);
 
     const ctx = gsap.context(() => {
       // ─── MASTER CANVAS FRAME CONTROLLER ───
@@ -200,7 +328,8 @@ export default function ImageSequenceHero() {
           const chapterIdx = chapters.findIndex(
             (ch) => currentPct >= ch.range[0] && currentPct <= ch.range[1]
           );
-          if (chapterIdx !== -1) {
+          if (chapterIdx !== -1 && chapterIdx !== activeChapterRef.current) {
+            activeChapterRef.current = chapterIdx;
             setActiveChapter(chapterIdx);
           }
 
@@ -210,7 +339,7 @@ export default function ImageSequenceHero() {
           );
           if (targetFrame !== currentFrameRef.current) {
             currentFrameRef.current = targetFrame;
-            drawFrame(targetFrame);
+            scheduleDraw(targetFrame);
           }
         },
       });
@@ -437,6 +566,7 @@ export default function ImageSequenceHero() {
     }, containerRef);
 
     const handleResize = () => {
+      updateCanvasSize();
       drawFrame(currentFrameRef.current);
       ScrollTrigger.refresh();
     };
@@ -446,7 +576,7 @@ export default function ImageSequenceHero() {
       ctx.revert();
       window.removeEventListener("resize", handleResize);
     };
-  }, [isLoaded, drawFrame]);
+  }, [isLoaded, drawFrame, scheduleDraw, updateCanvasSize]);
 
   return (
     <>
@@ -1067,6 +1197,7 @@ export default function ImageSequenceHero() {
           <div
             className="chapter-contact-group pointer-events-none absolute inset-0 z-20 grid grid-cols-1 items-end px-6 pb-12 md:grid-cols-[1fr_auto] md:items-center md:px-10 md:pb-0 lg:grid-cols-[minmax(180px,1fr)_minmax(420px,760px)_minmax(180px,1fr)] lg:gap-8 lg:px-16 xl:px-24"
             dir="rtl"
+            style={{ opacity: 0 }}
           >
             {/* RIGHT COLUMN: Main Call */}
             <div className="ch-contact-right pointer-events-auto hidden lg:block max-w-[420px]">

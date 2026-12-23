@@ -1,10 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
-  AnimatePresence,
   motion,
   useMotionValueEvent,
   useScroll,
@@ -31,6 +30,17 @@ export const FloatingNav = ({
 
   const { scrollYProgress } = useScroll();
   const [visible, setVisible] = useState(true);
+  const visibleRef = useRef(true);
+
+  const mobileItems = useMemo(
+    () =>
+      navItems.map((item) => ({
+        label: item.name,
+        link: item.link,
+        icon: item.icon,
+      })),
+    [navItems]
+  );
 
   useMotionValueEvent(scrollYProgress, "change", (current) => {
     if (typeof current !== "number") return;
@@ -38,12 +48,11 @@ export const FloatingNav = ({
     const direction =
       current - (scrollYProgress.getPrevious() ?? 0);
 
-    if (scrollYProgress.get() < 0.05) {
-      setVisible(true);
-      return;
+    const nextVisible = scrollYProgress.get() < 0.05 ? true : direction < 0;
+    if (nextVisible !== visibleRef.current) {
+      visibleRef.current = nextVisible;
+      setVisible(nextVisible);
     }
-
-    setVisible(direction < 0);
   });
 
   const githubButton = (
@@ -83,11 +92,7 @@ export const FloatingNav = ({
         <StaggeredMenu
           isFixed={true}
           logoUrl="/Logo.webp"
-          items={navItems.map((item) => ({
-            label: item.name,
-            link: item.link,
-            icon: item.icon,
-          }))}
+          items={mobileItems}
           socialItems={[
             {
               label: "GitHub",
@@ -110,8 +115,7 @@ export const FloatingNav = ({
       {/* =========================
           DESKTOP NAVIGATION
       ========================== */}
-      <AnimatePresence mode="wait">
-        <motion.div
+      <motion.div
           initial={{ opacity: 1, y: 0 }}
           animate={{
             y: visible ? 0 : -100,
@@ -286,7 +290,6 @@ export const FloatingNav = ({
             </div>
           </div>
         </motion.div>
-      </AnimatePresence>
     </>
   );
 };

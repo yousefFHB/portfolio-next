@@ -15,10 +15,12 @@ function ProjectVideoPlayer({
   src,
   poster,
   title,
+  priority = false,
 }: {
   src: string;
   poster?: string;
   title: string;
+  priority?: boolean;
 }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
@@ -29,16 +31,38 @@ function ProjectVideoPlayer({
     video.muted = true;
     video.defaultMuted = true;
 
-    const playVideo = () => {
-      const playPromise = video.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          // Retry on user interaction or next frame if initial autoplay was deferred
-        });
+    const tryPlay = () => {
+      if (video.preload === "none") {
+        video.preload = "metadata";
       }
+      video.play().catch(() => {
+        // Autoplay may be deferred until user interaction
+      });
     };
 
-    playVideo();
+    if (typeof IntersectionObserver === "undefined") {
+      tryPlay();
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            tryPlay();
+          } else {
+            video.pause();
+          }
+        }
+      },
+      { rootMargin: "200px 0px" }
+    );
+
+    observer.observe(video);
+
+    return () => {
+      observer.disconnect();
+    };
   }, [src]);
 
   return (
@@ -46,23 +70,13 @@ function ProjectVideoPlayer({
       ref={videoRef}
       className="h-full w-full object-contain"
       poster={poster}
-      autoPlay
       muted
       loop
       playsInline
-      preload="auto"
+      preload={priority ? "metadata" : "none"}
       aria-label={title}
-      onLoadedData={(e) => {
-        e.currentTarget.muted = true;
-        e.currentTarget.play().catch(() => {});
-      }}
-      onCanPlay={(e) => {
-        e.currentTarget.muted = true;
-        e.currentTarget.play().catch(() => {});
-      }}
     >
       <source src={src} type="video/webm" />
-      <source src={src} type="video/mp4" />
       Your browser does not support the video tag.
     </video>
   );
@@ -207,6 +221,7 @@ export default function ProjectShowcase() {
                         src={project.video}
                         poster={posterSrc}
                         title={project.title}
+                        priority={index === 0}
                       />
                     ) : (
                       <Image

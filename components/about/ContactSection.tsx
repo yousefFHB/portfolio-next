@@ -27,6 +27,7 @@ const ContactSection = () => {
           scrollTrigger: {
             trigger: sectionRef.current,
             start: "top 80%",
+            once: true,
           },
         }
       );
@@ -43,6 +44,7 @@ const ContactSection = () => {
           scrollTrigger: {
             trigger: ".contact-card",
             start: "top 85%",
+            once: true,
           },
         }
       );
@@ -59,6 +61,7 @@ const ContactSection = () => {
           scrollTrigger: {
             trigger: ".social-link",
             start: "top 90%",
+            once: true,
           },
         }
       );

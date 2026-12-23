@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
       "framer-motion",
       "gsap",
       "lucide-react",
+      "three",
+      "@react-three/drei",
     ],
   },
 };

@@ -1,13 +1,9 @@
 import { FaMobileScreenButton, FaPaintbrush, FaRocket, FaCode, FaLayerGroup, FaWandMagicSparkles } from "react-icons/fa6";
-import { FaEnvelope, FaGithub, FaLinkedinIn, FaLocationDot, FaPhone, FaTelegram, FaCircleCheck } from 'react-icons/fa6';
+import { FaEnvelope, FaGithub, FaLinkedinIn, FaPhone, FaTelegram, FaCircleCheck } from 'react-icons/fa6';
 import FullstackEcommerceImage from "../public/images/Immersive.png";
 import QuizImage from "../public/images/Quiz.png";
 import Heart from "../public/images/Heart.png";
-import cart from "../public/images/cart.png";
 import ChatImage from "../public/images/Chat.png";
-import DashboardImage from "../public/images/Dashboard.png";
-import porsche from "../public/images/Porsche.png";
-import bs from "../public/images/BootsTrap.png";
 import b5Img from "../public/b5.webp";
 
 
@@ -464,7 +460,7 @@ export const aboutGridItems = [
     className: "md:col-span-3 md:row-span-2",
     imgClassName: "absolute right-0 bottom-0 md:w-96 w-60",
     titleClassName: "justify-center md:justify-start lg:justify-center",
-    img: "/b5.svg ",
+    img: "/b5.svg",
     spareImg: "/grid.svg",
   },
   {

@@ -67,8 +67,6 @@ interface WorldProps {
   data: Position[];
 }
 
-let numbersOfRings = [0];
-
 export function Globe({ globeConfig, data }: WorldProps) {
   const [globeData, setGlobeData] = useState<GlobePoint[] | null>(null);
 
@@ -205,15 +203,13 @@ export function Globe({ globeConfig, data }: WorldProps) {
     if (!globeRef.current || !globeData) return;
 
     const interval = setInterval(() => {
-      if (!globeRef.current || !globeData) return;
-      numbersOfRings = genRandomNumbers(
-        0,
-        data.length,
-        Math.floor((data.length * 4) / 5)
+      if (!globeRef.current || !globeData || document.hidden) return;
+      const ringIndices = new Set(
+        genRandomNumbers(0, data.length, Math.floor((data.length * 4) / 5))
       );
 
       globeRef.current.ringsData(
-        globeData.filter((d, i) => numbersOfRings.includes(i))
+        globeData.filter((_, i) => ringIndices.has(i))
       );
     }, 2000);
 
@@ -233,13 +229,17 @@ export function WebGLRendererConfig() {
   const { gl, size } = useThree();
 
   useEffect(() => {
-    gl.setPixelRatio(window.devicePixelRatio);
+    gl.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     gl.setSize(size.width, size.height);
     gl.setClearColor(0xffaaff, 0);
   }, [gl, size.height, size.width]);
 
   return null;
 }
+
+const LEFT_LIGHT_POS = new Vector3(-400, 100, 400);
+const TOP_LIGHT_POS = new Vector3(-200, 500, 200);
+const POINT_LIGHT_POS = new Vector3(-200, 500, 200);
 
 export function World(props: WorldProps) {
   const { globeConfig } = props;
@@ -254,20 +254,20 @@ export function World(props: WorldProps) {
   );
 
   return (
-    <Canvas scene={scene} camera={camera}>
+    <Canvas scene={scene} camera={camera} dpr={[1, 2]}>
       <WebGLRendererConfig />
       <ambientLight color={globeConfig.ambientLight} intensity={0.6} />
       <directionalLight
         color={globeConfig.directionalLeftLight}
-        position={new Vector3(-400, 100, 400)}
+        position={LEFT_LIGHT_POS}
       />
       <directionalLight
         color={globeConfig.directionalTopLight}
-        position={new Vector3(-200, 500, 200)}
+        position={TOP_LIGHT_POS}
       />
       <pointLight
         color={globeConfig.pointLight}
-        position={new Vector3(-200, 500, 200)}
+        position={POINT_LIGHT_POS}
         intensity={0.8}
       />
       <Globe {...props} />
@@ -302,11 +302,10 @@ export function hexToRgb(hex: string) {
 }
 
 export function genRandomNumbers(min: number, max: number, count: number) {
-  const arr = [];
-  while (arr.length < count) {
-    const r = Math.floor(Math.random() * (max - min)) + min;
-    if (arr.indexOf(r) === -1) arr.push(r);
+  const set = new Set<number>();
+  while (set.size < count) {
+    set.add(Math.floor(Math.random() * (max - min)) + min);
   }
 
-  return arr;
+  return Array.from(set);
 }

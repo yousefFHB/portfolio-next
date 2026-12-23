@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
-import { atila, btitr, mosalas, pen, rezvan, vazirmatn } from "./font";
+import { rezvan, vazirmatn } from "./font";
 import PageTransition from "@/app/page-transition";
 import Footer from "@/components/footer/Footer";
 import SiteNav from "@/components/navbar/SiteNav";
 import SmoothScroll from "@/components/SmoothScroll";
 import "./globals.css";
-import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
-
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 const personSchema = {
   "@context": "https://schema.org",
@@ -114,7 +111,7 @@ export default function RootLayout({
       lang="fa"
       dir="rtl"
       suppressHydrationWarning
-      className={cn("h-full", "antialiased", "dark", vazirmatn.variable, btitr.variable, mosalas.variable, rezvan.variable, atila.variable, pen.variable, "font-sans", geist.variable)}
+      className={cn("h-full", "antialiased", "dark", vazirmatn.variable, rezvan.variable, "font-sans")}
     >
       <body className="min-h-screen flex flex-col">
         <script
